@@ -7,6 +7,10 @@ export type FederationCreationInput = {
   id_entite_internationale: string; date_affiliation_internationale: string; observations: string
 }
 
+export function projectFederationCreationReferences(rows: Record<string, Record<string, string>[]>) {
+  return { categories: rows.CATEGORIES_ENTITES.filter(row => row.id_categorie_entite).map(row => ({ id: row.id_categorie_entite, label: row.nom_categorie_entite })), sports: rows.SPORTS.filter(row => row.id_sport).map(row => ({ id: row.id_sport, label: row.nom_sport })), entities: rows.ENTITES.filter(row => row.id_entite).map(row => ({ id: row.id_entite, categoryId: row.id_categorie_entite, name: row.nom_officiel, acronym: row.sigle })) }
+}
+
 const text = (value: unknown) => String(value ?? "").trim()
 export function normalizeFederationCreation(input: Record<string, unknown>): FederationCreationInput {
   return {

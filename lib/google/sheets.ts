@@ -481,6 +481,33 @@ export async function updateSheetCells(params: {
   }))
 }
 
+// Opt-in multi-record update. Existing single-record consumers are unchanged.
+// Validate every target before sending one RAW batch; never silently skip a column.
+export async function updateSheetRecords(params: {
+  spreadsheetId: string
+  records: { sheetName: string; idColumn: string; idValue: string; updates: {column:string;value:string}[] }[]
+}): Promise<void> {
+  if (!params.records.length) return
+  const {spreadsheetId} = getSheetCredentials(params.spreadsheetId)
+  const names = [...new Set(params.records.map(record=>record.sheetName))]
+  const tables = await getSheetsTables({spreadsheetId,sheetNames:names})
+  const data = params.records.flatMap(record=>{
+    const table = tables[record.sheetName]
+    if (table.headers.filter(header=>header===record.idColumn).length !== 1) throw new Error("Schéma de modification indisponible")
+    const matches = table.rows.map((row,index)=>({row,index})).filter(({row})=>String(row[record.idColumn]??"").trim()===record.idValue)
+    if (matches.length !== 1) throw new Error("Enregistrement absent ou ambigu")
+    return record.updates.map(update=>{
+      const col = table.headers.indexOf(update.column)
+      if(col<0 || table.headers.filter(header=>header===update.column).length !== 1) throw new Error("Colonne de modification indisponible")
+      return {range:"'"+record.sheetName.replace(/'/g,"''")+"'!"+columnToLetter(col)+(matches[0].index+2),values:[[update.value]]}
+    })
+  })
+  const auth = getGoogleAuth(["https://www.googleapis.com/auth/spreadsheets"])
+  const sheets = google.sheets({version:"v4",auth})
+  try { await runSheetMutation(spreadsheetId,names[0],()=>sheets.spreadsheets.values.batchUpdate({spreadsheetId,requestBody:{valueInputOption:"RAW",data}})) }
+  finally { for(const name of names.slice(1)) clearSheetCache(spreadsheetId,name) }
+}
+
 // Opt-in placement for editorial templates. Other SaaS append callers keep
 // Google's existing append semantics. Queue scope is one Node process only.
 type FirstAvailablePlacement = { idColumn: string; falseColumns: string[] }

@@ -1,7 +1,7 @@
 import "server-only"
 import { getActeursAffiliationsSpreadsheetId, getActeursSpreadsheetId } from "./config"
 import { getReferentialSpreadsheetId } from "@/lib/federations/config"
-import { appendSheetRow, getSheetHeaders, getSheetRows, updateSheetCells } from "@/lib/google/sheets"
+import { appendSheetRow, getSheetsTables, getSheetRows, updateSheetCells } from "@/lib/google/sheets"
 
 export const OFFICIAL_AFFILIATIONS_SHEET = "OFFICIELS_AFFILIATIONS"
 export const OFFICIAL_AFFILIATION_HEADERS = ["id_affiliation", "id_officiel_coc", "id_entite", "id_fonction", "date_debut", "date_fin", "statut", "observations"] as const
@@ -12,15 +12,15 @@ const clean = (row: Record<string, unknown>) => ({ id_affiliation: String(row.id
 
 async function readRows() {
   const spreadsheetId = getActeursAffiliationsSpreadsheetId()
-  const headers = await getSheetHeaders({ sheetName: OFFICIAL_AFFILIATIONS_SHEET, spreadsheetId })
+  const { headers, rows } = (await getSheetsTables({ sheetNames: [OFFICIAL_AFFILIATIONS_SHEET], spreadsheetId }))[OFFICIAL_AFFILIATIONS_SHEET]
   const missing = SHEET_HEADERS.filter((header) => !headers.includes(header))
   if (missing.length) throw new Error(`En-têtes manquants dans ${OFFICIAL_AFFILIATIONS_SHEET} : ${missing.join(", ")}`)
-  return getSheetRows({ sheetName: OFFICIAL_AFFILIATIONS_SHEET, spreadsheetId, bypassCache: true })
+  return rows
 }
 
 export async function getOfficialAffiliations(officialId: string): Promise<OfficialAffiliation[]> {
   const rows = await readRows()
-  return rows.map(clean).filter((row) => row.id_officiel_coc === officialId).sort((a, b) => b.date_debut.localeCompare(a.date_debut))
+  return rows.filter(row => String(row.id_officiel_coc ?? row.id_officiel ?? "").trim() === officialId).map(clean).sort((a, b) => b.date_debut.localeCompare(a.date_debut))
 }
 
 export async function getAllOfficialAffiliations(): Promise<OfficialAffiliation[]> {

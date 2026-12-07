@@ -17,7 +17,9 @@ function requestKey(input: RequestInfo | URL, init: RequestInit) {
 }
 
 async function execute(input: RequestInfo | URL, options: ApiFetchOptions, safe: boolean) {
-  const { fetcher = fetch, retry, deduplicate, timeoutMs = 12_000, ...init } = options
+  // Aborting a write does not cancel its server-side effects. Keep waiting for
+  // its result rather than inviting a second submission of an ongoing write.
+  const { fetcher = fetch, retry, deduplicate, timeoutMs = safe ? 12_000 : 0, ...init } = options
   void deduplicate
   const attempts = safe ? retry?.attempts ?? 3 : 1
 
@@ -25,10 +27,10 @@ async function execute(input: RequestInfo | URL, options: ApiFetchOptions, safe:
     const controller = new AbortController()
     const abort = () => controller.abort(options.signal?.reason)
     options.signal?.addEventListener("abort", abort, { once: true })
-    const timeoutId = setTimeout(
+    const timeoutId = timeoutMs > 0 ? setTimeout(
       () => controller.abort(Object.assign(new Error("API request timeout"), { code: "ETIMEDOUT" })),
       timeoutMs,
-    )
+    ) : undefined
     try {
       const response = await fetcher(input, { ...init, signal: controller.signal })
       if (safe && attempt < attempts && isRetryableStatus(response.status)) {
@@ -37,7 +39,7 @@ async function execute(input: RequestInfo | URL, options: ApiFetchOptions, safe:
       }
       return response
     } finally {
-      clearTimeout(timeoutId)
+      if (timeoutId !== undefined) clearTimeout(timeoutId)
       options.signal?.removeEventListener("abort", abort)
     }
   }, { ...retry, attempts })

@@ -4,11 +4,12 @@ import { useCanWrite } from "@/components/dashboard/access-context"
 
 import { apiFetch } from "@/lib/api/client"
 
-import { Contact, Fingerprint, Info, User } from "lucide-react"
+import { Building2, CalendarDays, Contact, Fingerprint, Info, Shield, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
-import { ActorInfoCard, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { ActorFieldSection, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { actorInitials, formatActorDate, formatActorSex, shownValue } from "@/lib/acteurs/detail-presentation"
 import { getAthleteAge } from "@/lib/athletes/presentation"
 import { ActorActivities } from "@/components/dashboard/actor-activities"
 import { ActorNationalTeams } from "@/components/dashboard/actor-national-teams"
@@ -22,7 +23,6 @@ export type FederationOption = { id: string; sigle: string; nom: string }
 export type CoachDetail = { id: string; idFederation: string; idNational: string; idFederal: string; idInternational: string; nomComplet: string; sexe: string; dateNaissance: string; lieuNaissance: string; nationalite: string; federation: string; telephone: string; email: string; adresse: string; observations?: string; statut: "actif" | "inactif"; avatarUrl: string | null; urlPasseport: string | null; numeroPasseport: string; dateDelivrancePasseport: string; dateExpirationPasseport: string }
 type Form = { id_coach_federation: string; id_federation: string; id_national: string; id_international: string; nom_complet: string; id_sexe: string; date_de_naissance: string; lieu_de_naissance: string; nationalite: string; telephone: string; email: string; adresse: string; numero_passeport: string; date_de_delivrance_passeport: string; date_expiration_passeport: string; statut: string }
 const sexId = (v: string) => ["f", "femme", "féminin", "feminin"].includes(v.toLowerCase()) ? "F" : "M"
-const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase()
 
 export function EntraineurDetailClient({ coach: initial, federations }: { coach: CoachDetail; federations: FederationOption[] }) {
   const canWrite = useCanWrite("AUT-SPT")
@@ -43,33 +43,42 @@ export function EntraineurDetailClient({ coach: initial, federations }: { coach:
   ]
   return <><ActorRecordLayout
     backHref="/dashboard/acteurs/entraineurs" backLabel="Retour aux entraîneurs"
+    categoryLabel="Entraîneur"
     title={coach.nomComplet} subtitle={coach.federation || undefined}
-    avatarInitials={initials(coach.nomComplet)} avatarUrl={coach.avatarUrl} status={coach.statut}
+    birthDate={coach.dateNaissance}
+    avatarInitials={actorInitials(coach.nomComplet, "EN")} avatarUrl={coach.avatarUrl} status={coach.statut}
+    summaryItems={[
+      { label: "Fédération", value: coach.federation },
+      { label: "ID national", value: coach.idNational, mono: true },
+      { label: "ID fédéral", value: coach.idFederal, mono: true },
+    ]}
     onEdit={() => setOpen(true)}
-    generalContent={<div className="grid gap-6 md:grid-cols-2">
-      <ActorInfoCard title="Identité" icon={User} fields={[
+    generalContent={<div className="min-w-0 space-y-6">
+      <ActorFieldSection id="identite" title="Identité" icon={User} fields={[
         { label: "Nom complet", value: coach.nomComplet },
-        { label: "Sexe", value: coach.sexe },
-        { label: "Date de naissance", value: coach.dateNaissance },
-        { label: "Âge", value: age === null ? "—" : `${age} ans` },
+        { label: "Sexe", value: formatActorSex(coach.sexe) },
+        { label: "Date de naissance", value: formatActorDate(coach.dateNaissance) },
+        { label: "Âge", value: age === null ? "Non renseigné" : `${age} ans` },
         { label: "Lieu de naissance", value: coach.lieuNaissance },
         { label: "Nationalité", value: coach.nationalite },
       ]} />
-      <ActorInfoCard title="Contact" icon={Contact} fields={[
+      <ActorFieldSection id="coordonnees" title="Coordonnées" icon={Contact} borderTop fields={[
         { label: "Téléphone", value: coach.telephone },
         { label: "E-mail", value: coach.email },
-        { label: "Adresse", value: coach.adresse },
+        { label: "Adresse", value: coach.adresse, fullWidth: true },
       ]} />
-      <ActorInfoCard title="Identifiants" icon={Fingerprint} fields={[
-        { label: "ID national", value: coach.idNational },
-        { label: "ID fédéral", value: coach.idFederal },
-        { label: "ID international", value: coach.idInternational },
+      <ActorFieldSection id="identifiants" title="Identifiants" icon={Fingerprint} borderTop fields={[
+        { label: "ID national", value: coach.idNational, mono: true },
+        { label: "ID fédéral", value: coach.idFederal, mono: true },
+        { label: "ID international", value: coach.idInternational, mono: true },
+      ]} />
+      <ActorFieldSection id="rattachement" title="Rattachement sportif" icon={Building2} borderTop fields={[
         { label: "Fédération", value: coach.federation },
       ]} />
-      <ActorInfoCard title="Observations" icon={Info} fields={[{ label: "Remarques", value: coach.observations || "Aucune observation enregistrée." }]} />
     </div>}
-    documents={<ActorPassportCard actorType="entraineurs" actorId={coach.id} number={coach.numeroPasseport} issued={coach.dateDelivrancePasseport} expires={coach.dateExpirationPasseport} url={coach.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setCoach(current => ({ ...current, urlPasseport: url })); router.refresh() }} />}
+    documents={<ActorPassportCard actorType="entraineurs" actorId={coach.id} number={coach.numeroPasseport} issued={coach.dateDelivrancePasseport} expires={coach.dateExpirationPasseport} url={coach.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setCoach((current) => ({ ...current, urlPasseport: url })); router.refresh() }} />}
     additionalSections={activitySections(coach.id)}
+    observations={<ActorFieldSection id="observations" title="Informations complémentaires" icon={Info} borderTop fields={[{ label: "Observations", value: shownValue(coach.observations, "Non renseignée"), multiline: true, fullWidth: true }]} />}
   />
     <Sheet open={canWrite && open} onOpenChange={setOpen}><SheetContent className="w-full overflow-y-auto sm:max-w-2xl"><SheetHeader><SheetTitle>Modifier le coach</SheetTitle><SheetDescription>Les nouveaux médias remplaceront les fichiers Drive existants.</SheetDescription></SheetHeader><div className="grid gap-4 px-4 sm:grid-cols-2">
       <div className="space-y-2 sm:col-span-2"><Label>Nom complet *</Label><Input value={form.nom_complet} onChange={(e) => update("nom_complet", e.target.value)} /></div><div className="space-y-2"><Label>Date de naissance</Label><Input type="date" value={form.date_de_naissance} onChange={(e) => update("date_de_naissance", e.target.value)} /></div><div className="space-y-2"><Label>Lieu de naissance</Label><Input value={form.lieu_de_naissance} onChange={(e) => update("lieu_de_naissance", e.target.value)} /></div><div className="space-y-2"><Label>Sexe *</Label><Select value={form.id_sexe} onValueChange={(v) => update("id_sexe", v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="M">Homme</SelectItem><SelectItem value="F">Femme</SelectItem></SelectContent></Select></div><div className="space-y-2"><Label>Fédération *</Label><Select value={form.id_federation} onValueChange={(v) => update("id_federation", v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{federations.map((f) => <SelectItem key={f.id} value={f.id}>{f.sigle ? `${f.sigle} — ` : ""}{f.nom}</SelectItem>)}</SelectContent></Select></div>
@@ -78,6 +87,6 @@ export function EntraineurDetailClient({ coach: initial, federations }: { coach:
 }
 
 const activitySections = (actorId: string) => [
-  { id: "equipes-nationales", label: "Équipes nationales", content: <ActorNationalTeams actorId={actorId} /> },
-  { id: "activites", label: "Activités", content: <ActorActivities actorId={actorId} /> },
+  { id: "equipes-nationales", label: "Équipes nationales", icon: Shield, content: <ActorNationalTeams actorId={actorId} /> },
+  { id: "activites", label: "Activités", icon: CalendarDays, content: <ActorActivities actorId={actorId} /> },
 ]

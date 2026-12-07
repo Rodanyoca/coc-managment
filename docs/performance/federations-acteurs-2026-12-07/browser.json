@@ -1,0 +1,60 @@
+{
+  "views": [
+    {
+      "width": 1440,
+      "visibleContacts": true,
+      "displayOnly": true,
+      "noHorizontalOverflow": true,
+      "localPagination": true
+    },
+    {
+      "width": 1024,
+      "visibleContacts": true,
+      "displayOnly": true,
+      "noHorizontalOverflow": true,
+      "localPagination": true
+    },
+    {
+      "width": 390,
+      "visibleContacts": true,
+      "displayOnly": true,
+      "noHorizontalOverflow": true,
+      "localPagination": true
+    },
+    {
+      "width": 320,
+      "visibleContacts": true,
+      "displayOnly": true,
+      "noHorizontalOverflow": true,
+      "localPagination": true
+    }
+  ],
+  "requests": [
+    {
+      "width": 1440,
+      "method": "GET",
+      "path": "/api/federations/contacts",
+      "display": true
+    },
+    {
+      "width": 1024,
+      "method": "GET",
+      "path": "/api/federations/contacts",
+      "display": true
+    },
+    {
+      "width": 390,
+      "method": "GET",
+      "path": "/api/federations/contacts",
+      "display": true
+    },
+    {
+      "width": 320,
+      "method": "GET",
+      "path": "/api/federations/contacts",
+      "display": true
+    }
+  ],
+  "errors": [],
+  "writes": 0
+}

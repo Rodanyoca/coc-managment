@@ -3,13 +3,13 @@ import { deleteDriveFile, uploadFileToDrive } from "@/lib/google/drive"
 import { appendSheetRow, deleteSheetRow, getSheetsRows } from "@/lib/google/sheets"
 import { getFederationLogosFolderId, getReferentialSpreadsheetId } from "./config"
 import { hasValidFederationLogoSignature, validateFederationLogo } from "./logo"
-import { FederationCreationError, nextSequentialId, normalizeFederationCreation, validateFederationCreation } from "./creation-model"
+import { FederationCreationError, nextSequentialId, normalizeFederationCreation, validateFederationCreation, projectFederationCreationReferences } from "./creation-model"
 
 const queues = new Map<string, Promise<unknown>>()
 const completed = new Map<string, Awaited<ReturnType<typeof createFederationRecord>>>()
 export async function getFederationCreationReferences() {
   const rows = await getSheetsRows({ sheetNames: ["CATEGORIES_ENTITES", "SPORTS", "ENTITES"], spreadsheetId: getReferentialSpreadsheetId(), cacheTtlMs: 5000 })
-  return { categories: rows.CATEGORIES_ENTITES.filter((r) => r.id_categorie_entite).map((r) => ({ id: r.id_categorie_entite, label: r.nom_categorie_entite })), sports: rows.SPORTS.filter((r) => r.id_sport).map((r) => ({ id: r.id_sport, label: r.nom_sport })), entities: rows.ENTITES.filter((r) => r.id_entite).map((r) => ({ id: r.id_entite, categoryId: r.id_categorie_entite, name: r.nom_officiel, acronym: r.sigle })) }
+  return projectFederationCreationReferences(rows)
 }
 
 async function createFederationRecord(input: Record<string, unknown>, logo?: File) {

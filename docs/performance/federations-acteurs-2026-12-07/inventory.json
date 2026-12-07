@@ -1,0 +1,126 @@
+{
+  "createdAt": "2026-12-07T06:30:59.745Z",
+  "source": "static route files, not traffic or live requests",
+  "routes": [
+    {
+      "block": "Fédérations",
+      "path": "/api/federations/contacts",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Fédérations",
+      "path": "/api/federations/logo/[id]",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "block": "Fédérations",
+      "path": "/api/federations/organismes",
+      "methods": [
+        "GET",
+        "POST"
+      ]
+    },
+    {
+      "block": "Fédérations",
+      "path": "/api/federations",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "block": "Fédérations",
+      "path": "/api/federations/[resource]",
+      "methods": [
+        "POST",
+        "PUT",
+        "DELETE"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/athletes",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/athletes/[id]/sport-history",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/coachs",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/arbitres",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/officiels/affiliations",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/officiels",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/medecins",
+      "methods": [
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "block": "Acteurs",
+      "path": "/api/autres",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ]
+    }
+  ],
+  "counts": {
+    "routeFiles": 13,
+    "exportedMethods": 26
+  },
+  "sharedReadEndpoints": [
+    "/api/federations/contacts?entityId=...&mode=display",
+    "/api/activites/acteurs/[id]",
+    "/api/equipes-nationales/acteurs/[id]",
+    "/api/upload-media"
+  ],
+  "invariants": [
+    "No auth/proxy/cache-invalidation changes",
+    "Google writes mocked only in tests",
+    "Client filters/pagination are local, not server-side pagination",
+    "No polling or infrastructure added"
+  ]
+}

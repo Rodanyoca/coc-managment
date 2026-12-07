@@ -22,7 +22,7 @@ async function loadOtherActorReferences() {
   }
 }
 
-export async function loadOtherActors(): Promise<{ actors: OtherActorView[]; references: OtherActorReferences }> {
+export async function loadOtherActors(actorId?: string): Promise<{ actors: OtherActorView[]; references: OtherActorReferences }> {
   const [rows, refs] = await Promise.all([
     getSheetRows({ sheetName: ACTOR_SHEETS.AUTRE, spreadsheetId: getActeursSpreadsheetId(), bypassCache: true }),
     loadOtherActorReferences(),
@@ -32,12 +32,13 @@ export async function loadOtherActors(): Promise<{ actors: OtherActorView[]; ref
   const entityById = new Map(entities.map((entity) => [entity.id, entity]))
   const federations = refs.FEDERATIONS.filter((row) => row.id_federation).map((row) => { const entity = entityById.get(row.id_entite); return { id: row.id_federation, entityId: row.id_entite || "", name: entity?.name || "", acronym: entity?.acronym || "" } })
   const federationByEntity = new Map(federations.map((federation) => [federation.entityId, federation]))
-  const mapped = rows.map(mapOtherActorRow).filter((row) => row.id_autre_acteur_coc || row.nom_complet)
+  const validRows = rows.filter(row => String(row.id_autre_acteur_coc ?? "").trim() || String(row.nom_complet ?? "").trim())
+  const mapped = (actorId === undefined ? validRows : validRows.filter(row => String(row.id_autre_acteur_coc ?? "").trim() === actorId)).map(mapOtherActorRow)
   const actors = mapped.map((row) => { const entity = entityById.get(row.id_entite); const federation = federationByEntity.get(row.id_entite); return { ...row, entiteNom: entity?.name || "", entiteSigle: entity?.acronym || "", federationId: federation?.id || "", federationNom: federation?.name || "", federationSigle: federation?.acronym || "" } }).sort((a, b) => a.nom_complet.localeCompare(b.nom_complet, "fr"))
-  return { actors, references: { entities, federations, functions: [...new Set(mapped.map((row) => row.type_autre_acteur).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")), sexes: refs.SEXES.filter((row) => row.id_sexe).map((row) => ({ id: row.id_sexe, label: row.nom_sexe || row.id_sexe })), statuses: [...new Set(["ACTIF", "INACTIF", ...mapped.map((row) => row.statut).filter(Boolean)])] } }
+  return { actors, references: { entities, federations, functions: [...new Set(validRows.map(row => String(row.type_autre_acteur ?? "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")), sexes: refs.SEXES.filter((row) => row.id_sexe).map((row) => ({ id: row.id_sexe, label: row.nom_sexe || row.id_sexe })), statuses: [...new Set(["ACTIF", "INACTIF", ...validRows.map(row => String(row.statut ?? "").trim()).filter(Boolean)])] } }
 }
 
 export async function loadOtherActor(id: string) {
-  const data = await loadOtherActors()
+  const data = await loadOtherActors(id)
   return { actor: data.actors.find((actor) => actor.id_autre_acteur_coc === id), references: data.references }
 }

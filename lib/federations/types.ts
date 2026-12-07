@@ -1,6 +1,7 @@
 export interface Federation {
   id_federation: string
   id_entite: string
+  id_categorie_entite?: string
   id_sport: string
   nom_federation: string
   sigle_federation: string
@@ -82,6 +83,7 @@ export interface RelationHierarchique {
 }
 
 export interface FederationData {
+  editReferences?: import("./edit-model").FederationEditReferences
   federations: Federation[]; typesStructure: TypeStructure[]
   provinces: Province[]; villes: Ville[]; ligues: Ligue[]
   categoriesClub: CategorieClub[]; ententes: Entente[]; cercles: Cercle[]; clubs: Club[]; equipes: Equipe[]; hierarchie: RelationHierarchique[]

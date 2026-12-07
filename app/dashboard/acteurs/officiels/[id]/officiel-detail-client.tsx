@@ -4,12 +4,13 @@ import { useCanWrite } from "@/components/dashboard/access-context"
 
 import { apiFetch } from "@/lib/api/client"
 
-import { Contact, Fingerprint, Info, User } from "lucide-react"
+import { Briefcase, Building2, CalendarDays, Contact, Fingerprint, Info, Shield, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
-import { ActorInfoCard, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { ActorFieldSection, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { actorInitials, formatActorDate, formatActorSex, shownValue } from "@/lib/acteurs/detail-presentation"
 import { getAthleteAge as getActorAge } from "@/lib/athletes/presentation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -67,10 +68,6 @@ type EditForm = {
 
 function sexId(value: string) {
   return ["f", "femme", "féminin", "feminin"].includes(value.trim().toLowerCase()) ? "F" : "M"
-}
-
-function initials(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase()
 }
 
 export function OfficielDetailClient({
@@ -199,33 +196,42 @@ export function OfficielDetailClient({
   return <>
     <ActorRecordLayout
       backHref="/dashboard/acteurs/officiels" backLabel="Retour aux officiels"
+      categoryLabel="Officiel"
       title={officiel.nomComplet} subtitle={initialOfficiel.organisation || undefined}
-      avatarUrl={officiel.avatarUrl} avatarInitials={initials(officiel.nomComplet)} status={officiel.statut}
+      birthDate={officiel.dateNaissance}
+      avatarUrl={officiel.avatarUrl} avatarInitials={actorInitials(officiel.nomComplet, "OF")} status={officiel.statut}
+      summaryItems={[
+        { label: "Organisation", value: initialOfficiel.organisation },
+        { label: "ID national", value: officiel.idNational, mono: true },
+        { label: "ID fédéral", value: officiel.idFederal, mono: true },
+      ]}
       onEdit={() => setOpen(true)}
-      generalContent={<div className="grid gap-6 md:grid-cols-2">
-        <ActorInfoCard title="Identité" icon={User} fields={[
+      generalContent={<div className="min-w-0 space-y-6">
+        <ActorFieldSection id="identite" title="Identité" icon={User} fields={[
           { label: "Nom complet", value: officiel.nomComplet },
-          { label: "Sexe", value: officiel.sexe },
-          { label: "Date de naissance", value: officiel.dateNaissance },
-          { label: "Âge", value: age === null ? "—" : `${age} ans` },
+          { label: "Sexe", value: formatActorSex(officiel.sexe) },
+          { label: "Date de naissance", value: formatActorDate(officiel.dateNaissance) },
+          { label: "Âge", value: age === null ? "Non renseigné" : `${age} ans` },
           { label: "Lieu de naissance", value: officiel.lieuNaissance },
           { label: "Nationalité", value: officiel.nationalite },
         ]} />
-        <ActorInfoCard title="Contact" icon={Contact} fields={[
+        <ActorFieldSection id="coordonnees" title="Coordonnées" icon={Contact} borderTop fields={[
           { label: "Téléphone", value: officiel.telephone },
           { label: "E-mail", value: officiel.email },
-          { label: "Adresse", value: officiel.adresse },
+          { label: "Adresse", value: officiel.adresse, fullWidth: true },
         ]} />
-        <ActorInfoCard title="Identifiants" icon={Fingerprint} fields={[
-          { label: "ID national", value: officiel.idNational },
-          { label: "ID fédéral", value: officiel.idFederal },
-          { label: "ID international", value: officiel.idInternational },
-          { label: "Organisation", value: initialOfficiel.organisation },
+        <ActorFieldSection id="identifiants" title="Identifiants" icon={Fingerprint} borderTop fields={[
+          { label: "ID national", value: officiel.idNational, mono: true },
+          { label: "ID fédéral", value: officiel.idFederal, mono: true },
+          { label: "ID international", value: officiel.idInternational, mono: true },
         ]} />
-        <ActorInfoCard title="Observations" icon={Info} fields={[{ label: "Remarques", value: officiel.observations || "Aucune observation enregistrée." }]} />
+        <ActorFieldSection id="rattachement" title="Rattachement institutionnel" icon={Building2} borderTop fields={[
+          { label: "Organisation principale", value: initialOfficiel.organisation },
+        ]} />
       </div>}
-      documents={<ActorPassportCard actorType="officiels" actorId={officiel.id} number={officiel.numeroPasseport} issued={officiel.dateDelivrancePasseport} expires={officiel.dateExpirationPasseport} url={officiel.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setOfficiel(current => ({ ...current, urlPasseport: url })); router.refresh() }} />}
-      additionalSections={[{ id: "parcours", label: "Parcours", content: <OfficialAffiliations officialId={officiel.id} initialRows={affiliations} organisations={organisations} functions={functions} loadError={affiliationsLoadError} /> }, ...activitySections(officiel.id)]}
+      documents={<ActorPassportCard actorType="officiels" actorId={officiel.id} number={officiel.numeroPasseport} issued={officiel.dateDelivrancePasseport} expires={officiel.dateExpirationPasseport} url={officiel.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setOfficiel((current) => ({ ...current, urlPasseport: url })); router.refresh() }} />}
+      additionalSections={[{ id: "parcours", label: "Parcours institutionnel", icon: Briefcase, description: "Affiliations actuelles et historiques", content: <OfficialAffiliations officialId={officiel.id} initialRows={affiliations} organisations={organisations} functions={functions} loadError={affiliationsLoadError} compact canEdit={canWrite} /> }, ...activitySections(officiel.id)]}
+      observations={<ActorFieldSection id="observations" title="Informations complémentaires" icon={Info} borderTop fields={[{ label: "Observations", value: shownValue(officiel.observations, "Non renseignée"), multiline: true, fullWidth: true }]} />}
     />
 
     <Sheet open={canWrite && open} onOpenChange={setOpen}>
@@ -250,7 +256,6 @@ export function OfficielDetailClient({
           <div className="space-y-2"><Label htmlFor="official-avatar-file">{officiel.avatarUrl ? "Remplacer la photo" : "Ajouter une photo"}</Label><Input id="official-avatar-file" type="file" accept=".png,.jpg,.jpeg,.webp" onChange={(e) => selectFile(e.target.files?.[0], "avatar")} /></div>
           <div className="space-y-2"><Label>Remplacer le passeport</Label><Input type="file" accept=".pdf,application/pdf" onChange={(e) => selectFile(e.target.files?.[0], "passeport")} /></div>
         </div>
-        <div className="border-t px-4 pt-5"><OfficialAffiliations officialId={officiel.id} initialRows={affiliations} organisations={organisations} functions={functions} loadError={affiliationsLoadError} compact canEdit={canWrite} /></div>
         <SheetFooter><Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button><Button onClick={save} disabled={saving}>{saving ? "Enregistrement..." : "Enregistrer"}</Button></SheetFooter>
       </SheetContent>
     </Sheet>
@@ -258,6 +263,6 @@ export function OfficielDetailClient({
 }
 
 const activitySections = (actorId: string) => [
-  { id: "equipes-nationales", label: "Équipes nationales", content: <ActorNationalTeams actorId={actorId} /> },
-  { id: "activites", label: "Activités", content: <ActorActivities actorId={actorId} /> },
+  { id: "equipes-nationales", label: "Équipes nationales", icon: Shield, content: <ActorNationalTeams actorId={actorId} /> },
+  { id: "activites", label: "Activités", icon: CalendarDays, content: <ActorActivities actorId={actorId} /> },
 ]

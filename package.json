@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint app components lib proxy.ts --cache --cache-location .cache/eslint/.eslintcache",
     "test:e2e": "playwright test",
-    "test:unit": "node --test tests/unit/*.test.ts",
+    "test:unit": "node --experimental-vm-modules --test tests/unit/*.test.ts",
     "test:integration": "node --test tests/integration/*.test.ts",
     "test:cpu": "node --experimental-vm-modules --test tests/cpu/*.test.mjs",
     "bootstrap:super-admin": "node scripts/bootstrap-first-super-admin.ts",

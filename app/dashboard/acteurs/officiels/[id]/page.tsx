@@ -60,7 +60,7 @@ export default async function OfficielDetailPage({ params }: { params: Promise<{
     urlPasseport: row.passeport_drive_url || null,
     numeroPasseport: row.numero_passeport || "",
     dateDelivrancePasseport: row.date_de_delivrance_passeport || "",
-    dateExpirationPasseport: row["date_expiration passeport"] || "",
+    dateExpirationPasseport: row.date_expiration_passeport || row["date_expiration passeport"] || "",
   }
 
   const organisations: OrganisationOption[] = entityRows

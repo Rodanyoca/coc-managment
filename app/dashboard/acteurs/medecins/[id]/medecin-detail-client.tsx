@@ -3,11 +3,12 @@
 import { useCanWrite } from "@/components/dashboard/access-context"
 
 import { apiFetch } from "@/lib/api/client"
-import { Contact, Fingerprint, Info, User } from "lucide-react"
+import { Building2, CalendarDays, Contact, Fingerprint, Info, Shield, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
-import { ActorInfoCard, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { ActorFieldSection, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { actorInitials, formatActorDate, formatActorSex, shownValue } from "@/lib/acteurs/detail-presentation"
 import { getAthleteAge } from "@/lib/athletes/presentation"
 import { ActorActivities } from "@/components/dashboard/actor-activities"
 import { ActorNationalTeams } from "@/components/dashboard/actor-national-teams"
@@ -19,7 +20,7 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import type { EntityOption, SpecialtyOption } from "../medecins-client"
 export type MedecinDetail = { id: string; idFederation: string; idNational: string; idFederal: string; idInternational: string; nomComplet: string; sexe: string; dateNaissance: string; lieuNaissance: string; nationalite: string; federation: string; idSpecialite: string; specialite: string; telephone: string; email: string; adresse: string; observations?: string; numeroPasseport: string; dateDelivrancePasseport: string; dateExpirationPasseport: string; statut: "actif" | "inactif"; avatarUrl: string | null; urlPasseport: string | null }
 type Form = { id_medecin_entite: string; id_entite: string; id_national: string; id_international: string; nom_complet: string; id_sexe: string; date_de_naissance: string; lieu_de_naissance: string; nationalite: string; telephone: string; email: string; adresse: string; id_specialite: string; numero_passeport: string; date_de_delivrance_passeport: string; date_expiration_passeport: string; statut: string }
-const sexId = (v: string) => ["f", "femme", "féminin", "feminin"].includes(v.toLowerCase()) ? "F" : "M"; const initials = (n: string) => n.trim().split(/\s+/).slice(0, 2).map((p) => p[0]).join("").toUpperCase()
+const sexId = (v: string) => ["f", "femme", "féminin", "feminin"].includes(v.toLowerCase()) ? "F" : "M"
 export function MedecinDetailClient({ medecin: initial, organisations, specialites }: { medecin: MedecinDetail; organisations: EntityOption[]; specialites: SpecialtyOption[] }) {
  const canWrite = useCanWrite("AUT-SPT")
  const router = useRouter(); const [medecin, setMedecin] = useState(initial); const [open, setOpen] = useState(false); const [saving, setSaving] = useState(false); const [avatar, setAvatar] = useState<File | null>(null); const [passport, setPassport] = useState<File | null>(null); const [form, setForm] = useState<Form>({ id_medecin_entite: initial.idFederal, id_entite: initial.idFederation, id_national: initial.idNational, id_international: initial.idInternational, nom_complet: initial.nomComplet, id_sexe: sexId(initial.sexe), date_de_naissance: initial.dateNaissance, lieu_de_naissance: initial.lieuNaissance, nationalite: initial.nationalite, telephone: initial.telephone, email: initial.email, adresse: initial.adresse, id_specialite: initial.idSpecialite, numero_passeport: initial.numeroPasseport, date_de_delivrance_passeport: initial.dateDelivrancePasseport, date_expiration_passeport: initial.dateExpirationPasseport, statut: initial.statut === "inactif" ? "INACTIF" : "ACTIF" })
@@ -35,34 +36,43 @@ export function MedecinDetailClient({ medecin: initial, organisations, specialit
   ]
   return <><ActorRecordLayout
     backHref="/dashboard/acteurs/medecins" backLabel="Retour aux médecins"
+    categoryLabel="Médecin"
     title={medecin.nomComplet} subtitle={medecin.federation || undefined}
-    avatarInitials={initials(medecin.nomComplet)} avatarUrl={medecin.avatarUrl} status={medecin.statut}
+    birthDate={medecin.dateNaissance}
+    avatarInitials={actorInitials(medecin.nomComplet, "MD")} avatarUrl={medecin.avatarUrl} status={medecin.statut}
+    summaryItems={[
+      { label: "Organisation", value: medecin.federation },
+      { label: "Spécialité", value: medecin.specialite },
+      { label: "ID organisation", value: medecin.idFederal, mono: true },
+    ]}
     onEdit={() => setOpen(true)}
-    generalContent={<div className="grid gap-6 md:grid-cols-2">
-      <ActorInfoCard title="Identité" icon={User} fields={[
+    generalContent={<div className="min-w-0 space-y-6">
+      <ActorFieldSection id="identite" title="Identité" icon={User} fields={[
         { label: "Nom complet", value: medecin.nomComplet },
-        { label: "Sexe", value: medecin.sexe },
-        { label: "Date de naissance", value: medecin.dateNaissance },
-        { label: "Âge", value: age === null ? "—" : `${age} ans` },
+        { label: "Sexe", value: formatActorSex(medecin.sexe) },
+        { label: "Date de naissance", value: formatActorDate(medecin.dateNaissance) },
+        { label: "Âge", value: age === null ? "Non renseigné" : `${age} ans` },
         { label: "Lieu de naissance", value: medecin.lieuNaissance },
         { label: "Nationalité", value: medecin.nationalite },
-        { label: "Spécialité", value: medecin.specialite },
       ]} />
-      <ActorInfoCard title="Contact" icon={Contact} fields={[
+      <ActorFieldSection id="coordonnees" title="Coordonnées" icon={Contact} borderTop fields={[
         { label: "Téléphone", value: medecin.telephone },
         { label: "E-mail", value: medecin.email },
-        { label: "Adresse", value: medecin.adresse },
+        { label: "Adresse", value: medecin.adresse, fullWidth: true },
       ]} />
-      <ActorInfoCard title="Identifiants" icon={Fingerprint} fields={[
-        { label: "ID national", value: medecin.idNational },
-        { label: "ID organisation", value: medecin.idFederal },
-        { label: "ID international", value: medecin.idInternational },
+      <ActorFieldSection id="identifiants" title="Identifiants" icon={Fingerprint} borderTop fields={[
+        { label: "ID national", value: medecin.idNational, mono: true },
+        { label: "ID organisation", value: medecin.idFederal, mono: true },
+        { label: "ID international", value: medecin.idInternational, mono: true },
+      ]} />
+      <ActorFieldSection id="rattachement" title="Rattachement et spécialité" icon={Building2} borderTop fields={[
         { label: "Organisation", value: medecin.federation },
+        { label: "Spécialité", value: medecin.specialite },
       ]} />
-      <ActorInfoCard title="Observations" icon={Info} fields={[{ label: "Remarques", value: medecin.observations || "Aucune observation enregistrée." }]} />
     </div>}
-    documents={<ActorPassportCard actorType="medecins" actorId={medecin.id} number={medecin.numeroPasseport} issued={medecin.dateDelivrancePasseport} expires={medecin.dateExpirationPasseport} url={medecin.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setMedecin(current => ({ ...current, urlPasseport: url })); router.refresh() }} />}
+    documents={<ActorPassportCard actorType="medecins" actorId={medecin.id} number={medecin.numeroPasseport} issued={medecin.dateDelivrancePasseport} expires={medecin.dateExpirationPasseport} url={medecin.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setMedecin((current) => ({ ...current, urlPasseport: url })); router.refresh() }} />}
     additionalSections={activitySections(medecin.id)}
+    observations={<ActorFieldSection id="observations" title="Informations complémentaires" icon={Info} borderTop fields={[{ label: "Observations", value: shownValue(medecin.observations, "Non renseignée"), multiline: true, fullWidth: true }]} />}
   />
     <Sheet open={canWrite && open} onOpenChange={setOpen}><SheetContent className="w-full overflow-y-auto sm:max-w-2xl"><SheetHeader><SheetTitle>Modifier le médecin</SheetTitle><SheetDescription>Les nouveaux médias remplaceront les fichiers Drive existants.</SheetDescription></SheetHeader><div className="grid gap-4 px-4 sm:grid-cols-2">
  <div className="space-y-2 sm:col-span-2"><Label>Nom complet *</Label><Input value={form.nom_complet} onChange={(e) => update("nom_complet", e.target.value)} /></div><div className="space-y-2"><Label>Date de naissance</Label><Input type="date" value={form.date_de_naissance} onChange={(e) => update("date_de_naissance", e.target.value)} /></div><div className="space-y-2"><Label>Lieu de naissance</Label><Input value={form.lieu_de_naissance} onChange={(e) => update("lieu_de_naissance", e.target.value)} /></div><div className="space-y-2"><Label>Sexe *</Label><Select value={form.id_sexe} onValueChange={(v) => update("id_sexe", v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="M">Homme</SelectItem><SelectItem value="F">Femme</SelectItem></SelectContent></Select></div><div className="space-y-2"><Label>Organisation *</Label><Select value={form.id_entite} onValueChange={(v) => update("id_entite", v)}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{organisations.map((item) => <SelectItem key={item.id} value={item.id}>{item.sigle ? `${item.sigle} — ` : ""}{item.nom}</SelectItem>)}</SelectContent></Select></div>
@@ -71,6 +81,6 @@ export function MedecinDetailClient({ medecin: initial, organisations, specialit
 }
 
 const activitySections = (actorId: string) => [
- { id: "equipes-nationales", label: "Équipes nationales", content: <ActorNationalTeams actorId={actorId} /> },
- { id: "activites", label: "Activités", content: <ActorActivities actorId={actorId} /> },
+ { id: "equipes-nationales", label: "Équipes nationales", icon: Shield, content: <ActorNationalTeams actorId={actorId} /> },
+ { id: "activites", label: "Activités", icon: CalendarDays, content: <ActorActivities actorId={actorId} /> },
 ]

@@ -6,6 +6,9 @@ import { REFERENTIAL_SHEETS, selectSheetColumns, SHEET_COLUMNS, TERRITORIAL_RESO
 import { appendSheetRow, deleteSheetRow, getSheetRows, getSheetsRows, updateSheetCells } from "@/lib/google/sheets"
 
 export const runtime = "nodejs"
+import { FederationEditError as IdentificationValidationError } from "@/lib/federations/edit-model"
+import { updateFederationIdentification } from "@/lib/federations/edit"
+
 type Context = { params: Promise<{ resource: string }> }
 
 const clean = (row: Record<string, unknown>) => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, String(value ?? "").trim()]))
@@ -156,22 +159,20 @@ export async function PUT(request: Request, context: Context) {
   const resourceName = (await context.params).resource
   if (resourceName === "identification") {
     try {
-      const body = await request.json() as { id?: unknown; row?: Record<string, unknown> }
+      const body = await request.json().catch(() => { throw new IdentificationValidationError("Requête invalide") }) as { id?: unknown; row?: Record<string, unknown> }
+      if (!body || typeof body !== "object") throw new IdentificationValidationError("Requête invalide")
       const id = String(body.id ?? "").trim()
-      if (!id) throw new Error("Identifiant obligatoire")
-      const allowed = new Set(["statut_reconnaissance_ministere", "date_reconnaissance_nationale", "statut_affiliation_coc", "date_affiliation_coc", "id_entite_continentale", "date_affiliation_continentale", "id_entite_internationale", "date_affiliation_internationale", "statut", "observations"])
-      const input = clean(body.row ?? {})
-      const [federations, entities] = await Promise.all([getSheetRows({ sheetName: "FEDERATIONS", spreadsheetId: getReferentialSpreadsheetId(), bypassCache: true }), getSheetRows({ sheetName: "ENTITES", spreadsheetId: getReferentialSpreadsheetId() })])
-      if (!federations.some((row) => row.id_federation === id)) throw new Error("Fédération introuvable")
-      const entityIds = new Set(entities.map((row) => row.id_entite))
-      if (input.id_entite_continentale && !entityIds.has(input.id_entite_continentale)) throw new Error("Entité continentale inconnue")
-      if (input.id_entite_internationale && !entityIds.has(input.id_entite_internationale)) throw new Error("Entité internationale inconnue")
-      const updates = Object.entries(input).filter(([column]) => allowed.has(column)).map(([column, value]) => ({ column, value }))
-      if (!updates.length) throw new Error("Aucune information modifiable")
-      await updateSheetCells({ sheetName: "FEDERATIONS", idColumn: "id_federation", idValue: id, updates, spreadsheetId: getReferentialSpreadsheetId() })
-      revalidatePath(`/dashboard/federations/${id}`)
+      if (!id) throw new IdentificationValidationError("Identifiant obligatoire")
+      if (!body.row || typeof body.row !== "object" || Array.isArray(body.row)) throw new IdentificationValidationError("Requête invalide")
+      await updateFederationIdentification(id, body.row)
+      try { revalidatePath(`/dashboard/federations/${id}`) }
+      catch { return NextResponse.json({ ok: true, refreshWarning: true }) }
       return NextResponse.json({ ok: true })
-    } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : String(error) }, { status: 400 }) }
+    } catch (error) {
+      return error instanceof IdentificationValidationError
+        ? NextResponse.json({ error: error.message, field: error.field }, { status: 400 })
+        : NextResponse.json({ error: "Le service est momentanément indisponible. Réessayez dans quelques instants." }, { status: 503 })
+    }
   }
   const resource = resourceName as TerritorialResource
   const config = resourceConfig(resource)

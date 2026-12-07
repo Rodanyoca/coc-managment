@@ -4,12 +4,13 @@ import { useCanWrite } from "@/components/dashboard/access-context"
 
 import { apiFetch } from "@/lib/api/client"
 
-import { Contact, FileText, Fingerprint, ImageIcon, Info, User } from "lucide-react"
+import { Building2, Contact, FileText, Fingerprint, ImageIcon, Info, Shield, Trophy, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 
-import { ActorInfoCard, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { ActorFieldSection, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { actorInitials, formatActorDate, formatActorSex, shownValue } from "@/lib/acteurs/detail-presentation"
 import { getAthleteAge } from "@/lib/athletes/presentation"
 import { AthleteNationalTeams, AthleteSelections, useAthleteSportHistory } from "@/components/dashboard/athlete-sport-history"
 import { Button } from "@/components/ui/button"
@@ -42,6 +43,7 @@ export type AthleteDetail = {
   sexe: string
   dateNaissance: string
   lieuNaissance: string
+  nationalite?: string
   federation: string
   telephone: string
   email: string
@@ -74,10 +76,6 @@ type EditForm = {
 
 function sexId(value: string) {
   return ["f", "femme", "féminin", "feminin"].includes(value.trim().toLowerCase()) ? "F" : "M"
-}
-
-function initials(name: string) {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase()
 }
 
 export function AthleteDetailClient({
@@ -208,36 +206,94 @@ export function AthleteDetailClient({
   return (
     <>
       <ActorRecordLayout
-        backHref="/dashboard/acteurs/athletes" backLabel="Retour aux athlètes"
-        title={athlete.nomComplet} subtitle={federationLabel || undefined}
-        avatarUrl={athlete.avatarUrl} avatarInitials={initials(athlete.nomComplet)} status={athlete.statut}
-        onEdit={() => setOpen(true)}
-        generalContent={<div className="grid gap-6 md:grid-cols-2">
-                <ActorInfoCard title="Identité" icon={User} fields={[
-                  { label: "Nom complet", value: athlete.nomComplet },
-                  { label: "Sexe", value: athlete.sexe || "—" },
-                  { label: "Date de naissance", value: athlete.dateNaissance },
-                  { label: "Âge", value: age === null ? "—" : `${age} ans` },
-                  { label: "Lieu de naissance", value: athlete.lieuNaissance },
-                ]} />
-                <ActorInfoCard title="Contact" icon={Contact} fields={[
-                  { label: "Téléphone", value: athlete.telephone },
-                  { label: "E-mail", value: athlete.email },
-                  { label: "Adresse", value: athlete.adresse },
-                ]} />
-                <ActorInfoCard title="Identifiants" icon={Fingerprint} fields={[
-                  { label: "ID national", value: athlete.idNational },
-                  { label: "ID fédéral", value: athlete.idFederal },
-                  { label: "ID international", value: athlete.idInternational },
-                  { label: "Fédération", value: federationLabel },
-                ]} />
-                <ActorInfoCard title="Observations" icon={Info} fields={[{ label: "Remarques", value: athlete.observations || "Aucune observation enregistrée." }]} />
-              </div>}
-        documents={<ActorPassportCard actorType="athletes" actorId={athlete.id} number={athlete.numeroPasseport} issued={athlete.dateDelivrancePasseport} expires={athlete.dateExpirationPasseport} url={athlete.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setAthlete(current => ({ ...current, urlPasseport: url })); router.refresh() }} />}
-        additionalSections={[
-          { id: "equipes-nationales", label: "Équipes nationales", content: <AthleteNationalTeams state={sportHistory} /> },
-          { id: "selections", label: "Sélections", content: <AthleteSelections state={sportHistory} /> },
+        backHref="/dashboard/acteurs/athletes"
+        backLabel="Retour aux athlètes"
+        categoryLabel="Athlète"
+        title={athlete.nomComplet}
+        subtitle={federationLabel || undefined}
+        birthDate={athlete.dateNaissance}
+        avatarUrl={athlete.avatarUrl}
+        avatarInitials={actorInitials(athlete.nomComplet, "AT")}
+        status={athlete.statut}
+        summaryItems={[
+          { label: "Fédération", value: federationLabel },
+          { label: "ID national", value: athlete.idNational, mono: true },
+          { label: "ID fédéral", value: athlete.idFederal, mono: true },
         ]}
+        onEdit={() => setOpen(true)}
+        generalContent={
+          <div className="min-w-0 space-y-6">
+            <ActorFieldSection
+              id="identite"
+              title="Identité"
+              icon={User}
+              fields={[
+                { label: "Nom complet", value: athlete.nomComplet },
+                { label: "Sexe", value: formatActorSex(athlete.sexe) },
+                { label: "Date de naissance", value: formatActorDate(athlete.dateNaissance) },
+                { label: "Âge", value: age === null ? "Non renseigné" : `${age} ans` },
+                { label: "Lieu de naissance", value: athlete.lieuNaissance },
+                { label: "Nationalité", value: athlete.nationalite || "" },
+              ]}
+            />
+            <ActorFieldSection
+              id="coordonnees"
+              title="Coordonnées"
+              icon={Contact}
+              borderTop
+              fields={[
+                { label: "Téléphone", value: athlete.telephone },
+                { label: "E-mail", value: athlete.email },
+                { label: "Adresse", value: athlete.adresse, fullWidth: true },
+              ]}
+            />
+            <ActorFieldSection
+              id="identifiants"
+              title="Identifiants"
+              icon={Fingerprint}
+              borderTop
+              fields={[
+                { label: "ID national", value: athlete.idNational, mono: true },
+                { label: "ID fédéral", value: athlete.idFederal, mono: true },
+                { label: "ID international", value: athlete.idInternational, mono: true },
+              ]}
+            />
+            <ActorFieldSection
+              id="rattachement"
+              title="Rattachement sportif"
+              icon={Building2}
+              borderTop
+              fields={[
+                { label: "Fédération", value: federationLabel },
+              ]}
+            />
+          </div>
+        }
+        documents={
+          <ActorPassportCard
+            actorType="athletes"
+            actorId={athlete.id}
+            number={athlete.numeroPasseport}
+            issued={athlete.dateDelivrancePasseport}
+            expires={athlete.dateExpirationPasseport}
+            url={athlete.urlPasseport}
+            identityFields={identityFields}
+            onUploaded={(url) => { setAthlete((current) => ({ ...current, urlPasseport: url })); router.refresh() }}
+          />
+        }
+        additionalSections={[
+          { id: "equipes-nationales", label: "Équipes nationales", icon: Shield, content: <AthleteNationalTeams state={sportHistory} /> },
+          { id: "selections", label: "Participations aux compétitions", icon: Trophy, content: <AthleteSelections state={sportHistory} /> },
+        ]}
+        observations={
+          <ActorFieldSection
+            id="observations"
+            title="Informations complémentaires"
+            icon={Info}
+            borderTop
+            fields={[{ label: "Observations", value: shownValue(athlete.observations, "Non renseignée"), multiline: true, fullWidth: true }]}
+          />
+        }
       />
 
       <Sheet open={canWrite && open} onOpenChange={setOpen}>

@@ -31,11 +31,12 @@ export default async function AthleteDetailPage({ params }: { params: Promise<{ 
     idFederation: row.id_federation || "",
     idNational: row.id_national || "",
     idFederal: row.id_athlete_federation || "",
-    idInternational: row.id_federation_internationale || "",
+    idInternational: row.id_international || row.id_federation_internationale || "",
     nomComplet: row.nom_complet || "",
     sexe: row.nom_sexe || row.id_sexe || "",
     dateNaissance: row.date_de_naissance || "",
     lieuNaissance: row.lieu_de_naissance || "",
+    nationalite: row.nationalite || "",
     federation: federationById.get(row.id_federation) || row.sigle_federation || "",
     telephone: row.telephone || "",
     email: row.email || "",
@@ -50,7 +51,7 @@ export default async function AthleteDetailPage({ params }: { params: Promise<{ 
     urlPasseport: row.passeport_drive_url || null,
     numeroPasseport: row.numero_passeport || "",
     dateDelivrancePasseport: row.date_de_delivrance_passeport || "",
-    dateExpirationPasseport: row["date_expiration passeport"] || "",
+    dateExpirationPasseport: row.date_expiration_passeport || row["date_expiration passeport"] || "",
   }
 
   const federations: FederationOption[] = federationRows.map(({ id, sigle, nom }) => ({

@@ -4,6 +4,32 @@ import test from "node:test"
 import { apiFetch } from "../../lib/api/client.ts"
 import { runResilientRequest } from "../../lib/http/resilience.ts"
 
+test("une création lente reste en attente puis confirme le succès sans second POST", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] })
+  let calls = 0
+  let committed = false
+  const pending = apiFetch("/api/equipes-nationales", {
+    method: "POST",
+    fetcher: async (_input, init) => {
+      calls += 1
+      return new Promise<Response>((resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(init.signal?.reason), { once: true })
+        setTimeout(() => {
+          committed = true
+          resolve(Response.json({ ok: true, row: { id_equipe_nationale: "EQN-001" } }))
+        }, 15_000)
+      })
+    },
+  })
+  const verdict = pending.then((response) => ({ response }), (error: unknown) => ({ error }))
+  t.mock.timers.tick(15_000)
+  const result = await verdict
+  assert.equal(committed, true)
+  assert.ok("response" in result, "la création réussie ne doit pas être annoncée en erreur après 12 secondes")
+  assert.equal(result.response.status, 200)
+  assert.equal(calls, 1)
+})
+
 test("apiFetch absorbe un 503 transitoire sur une lecture", async () => {
   let calls = 0
   const fetcher: typeof fetch = async () => {

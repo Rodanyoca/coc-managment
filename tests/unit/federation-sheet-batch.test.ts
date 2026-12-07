@@ -1,0 +1,8 @@
+﻿import assert from "node:assert/strict"
+import test from "node:test"
+import {createRequire} from "node:module"
+const {harness}=createRequire(import.meta.url)("../helpers/federation-sheet-batch.cjs")
+const records=()=>[{sheetName:"FEDERATIONS",idColumn:"id_federation",idValue:"SYN-A",updates:[{column:"statut",value:"ACTIF"}]},{sheetName:"ENTITES",idColumn:"id_entite",idValue:"SYN-ENTITY",updates:[{column:"email",value:"new@example.invalid"}]}]
+test("écriture réelle adaptateur : une requête RAW groupée, indice physique avec ligne vide préservé",async()=>{const h=harness();await h.update({spreadsheetId:"SYNTHETIC",records:records()});assert.equal(h.state.writes.length,1);assert.deepEqual(h.state.writes[0],{spreadsheetId:"SYNTHETIC",requestBody:{valueInputOption:"RAW",data:[{range:"'FEDERATIONS'!B4",values:[["ACTIF"]]},{range:"'ENTITES'!B2",values:[["new@example.invalid"]]}]}})})
+test("colonne absente ou identifiant ambigu : toute la sauvegarde est refusée avant écriture",async()=>{for(const mode of ["column","missing","duplicate","header"]){const h=harness();if(mode==="header")h.state.tables.ENTITES[0].push("email");if(mode==="column")h.state.tables.ENTITES[0][1]="autre";if(mode==="missing")h.state.tables.ENTITES.pop();if(mode==="duplicate")h.state.tables.ENTITES.push([...h.state.tables.ENTITES[1]]);await assert.rejects(h.update({spreadsheetId:"SYNTHETIC",records:records()}));assert.equal(h.state.writes.length,0)}})
+test("réponse perdue : rejet conservé, aucun succès fictif",async()=>{const h=harness();h.state.fail=true;await assert.rejects(h.update({spreadsheetId:"SYNTHETIC",records:records()}));assert.equal(h.state.writes.length,0)})

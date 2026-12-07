@@ -20,14 +20,18 @@ const normalized = (input: string) => input.trim().toLocaleLowerCase("fr")
 async function aggregateActorsDashboardStats(): Promise<ActorsDashboardStats> {
   const rows = await getSheetsRows({ sheetNames: definitions.map((item) => item.sheet), spreadsheetId: getActeursSpreadsheetId() })
   const types = definitions.map((definition) => {
-    const actors = rows[definition.sheet].filter((row) => String(row[definition.id] || "").trim())
-    return {
-      key: definition.key, label: definition.label, total: actors.length,
-      hommes: actors.filter((row) => ["m", "h", "homme", "masculin"].includes(normalized(row.id_sexe || row.nom_sexe || ""))).length,
-      femmes: actors.filter((row) => ["f", "femme", "féminin", "feminin"].includes(normalized(row.id_sexe || row.nom_sexe || ""))).length,
-      actifs: actors.filter((row) => normalized(row.statut || "") === "actif").length,
-      inactifs: actors.filter((row) => normalized(row.statut || "") === "inactif").length,
+    const stats = { key: definition.key, label: definition.label, total: 0, hommes: 0, femmes: 0, actifs: 0, inactifs: 0 }
+    for (const row of rows[definition.sheet]) {
+      if (!String(row[definition.id] || "").trim()) continue
+      stats.total++
+      const sex = normalized(row.id_sexe || row.nom_sexe || "")
+      const status = normalized(row.statut || "")
+      if (["m", "h", "homme", "masculin"].includes(sex)) stats.hommes++
+      if (["f", "femme", "féminin", "feminin"].includes(sex)) stats.femmes++
+      if (status === "actif") stats.actifs++
+      if (status === "inactif") stats.inactifs++
     }
+    return stats
   })
   return { totalActors: types.reduce((sum, item) => sum + item.total, 0), types }
 }

@@ -1,0 +1,4545 @@
+{
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "date": "2026-12-07T06:28:53.387Z",
+    "network": "offline mocked Google; actual Sheets parser/cache and domain modules; no real credentials",
+    "metric": "process.cpuUsage user+system; not Vercel Active CPU or production latency",
+    "rounds": 5,
+    "warmups": 2,
+    "sampleMinElapsedMs": 80,
+    "order": "AB/BA alternating"
+  },
+  "scenarios": [
+    {
+      "scenario": "federation-list",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 29160,
+      "baseline": {
+        "medianCpuMs": 0.2708333333333333,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.22478386167146974,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.4629080118694362,
+            "elapsedMs": 0.23813086053412463,
+            "iterations": 337
+          },
+          {
+            "cpuMs": 0.2708333333333333,
+            "elapsedMs": 0.2783065972222223,
+            "iterations": 288
+          },
+          {
+            "cpuMs": 0.22033898305084745,
+            "elapsedMs": 0.2262601694915257,
+            "iterations": 354
+          },
+          {
+            "cpuMs": 0.27485380116959063,
+            "elapsedMs": 0.2347046783625731,
+            "iterations": 342
+          },
+          {
+            "cpuMs": 0.2254335260115607,
+            "elapsedMs": 0.2316043352601155,
+            "iterations": 346
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.24920127795527156,
+            "elapsedMs": 0.2560479233226836,
+            "iterations": 313
+          },
+          {
+            "cpuMs": 0.25,
+            "elapsedMs": 0.25360506329113913,
+            "iterations": 316
+          },
+          {
+            "cpuMs": 0.22478386167146974,
+            "elapsedMs": 0.23126397694524498,
+            "iterations": 347
+          },
+          {
+            "cpuMs": 0.22349570200573066,
+            "elapsedMs": 0.22980830945558758,
+            "iterations": 349
+          },
+          {
+            "cpuMs": 0.2154696132596685,
+            "elapsedMs": 0.22107541436464068,
+            "iterations": 362
+          }
+        ]
+      ],
+      "cpuReductionPercent": 17.0028818443804
+    },
+    {
+      "scenario": "federation-structure",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 2040,
+      "baseline": {
+        "medianCpuMs": 2.138888888888889,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 14,
+          "sourceCells": 3434,
+          "sourceJsonBytes": 28819,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.23214285714285715,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 7,
+          "sourceCells": 2533,
+          "sourceJsonBytes": 19618,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 2.138888888888889,
+            "elapsedMs": 2.2709611111111108,
+            "iterations": 36
+          },
+          {
+            "cpuMs": 1.95,
+            "elapsedMs": 2.032662499999998,
+            "iterations": 40
+          },
+          {
+            "cpuMs": 3.263157894736842,
+            "elapsedMs": 2.1572999999999998,
+            "iterations": 38
+          },
+          {
+            "cpuMs": 1.9268292682926829,
+            "elapsedMs": 1.9624463414634137,
+            "iterations": 41
+          },
+          {
+            "cpuMs": 2.2142857142857144,
+            "elapsedMs": 1.9417761904761943,
+            "iterations": 42
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.38869257950530034,
+            "elapsedMs": 0.28443427561837425,
+            "iterations": 283
+          },
+          {
+            "cpuMs": 0.29102167182662536,
+            "elapsedMs": 0.25293839009287866,
+            "iterations": 323
+          },
+          {
+            "cpuMs": 0.21606648199445982,
+            "elapsedMs": 0.22209584487534628,
+            "iterations": 361
+          },
+          {
+            "cpuMs": 0.23214285714285715,
+            "elapsedMs": 0.23849196428571418,
+            "iterations": 336
+          },
+          {
+            "cpuMs": 0.22674418604651161,
+            "elapsedMs": 0.23335523255813972,
+            "iterations": 344
+          }
+        ]
+      ],
+      "cpuReductionPercent": 89.14656771799629
+    },
+    {
+      "scenario": "other-actor-detail",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 8686,
+      "baseline": {
+        "medianCpuMs": 0.8571428571428571,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 802,
+          "sourceJsonBytes": 7438,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 505,
+          "sourceJsonBytes": 4962,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.3574144486692015,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 802,
+          "sourceJsonBytes": 7438,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 505,
+          "sourceJsonBytes": 4962,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 1.1058823529411765,
+            "elapsedMs": 0.948585882352943,
+            "iterations": 85
+          },
+          {
+            "cpuMs": 0.8666666666666667,
+            "elapsedMs": 0.9005233333333359,
+            "iterations": 90
+          },
+          {
+            "cpuMs": 0.8571428571428571,
+            "elapsedMs": 0.8846043956043934,
+            "iterations": 91
+          },
+          {
+            "cpuMs": 0.8315789473684211,
+            "elapsedMs": 0.8499052631578946,
+            "iterations": 95
+          },
+          {
+            "cpuMs": 0.8297872340425532,
+            "elapsedMs": 0.8538414893616991,
+            "iterations": 94
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.32098765432098764,
+            "elapsedMs": 0.32969794238683153,
+            "iterations": 243
+          },
+          {
+            "cpuMs": 0.36015325670498083,
+            "elapsedMs": 0.3074873563218394,
+            "iterations": 261
+          },
+          {
+            "cpuMs": 0.5117370892018779,
+            "elapsedMs": 0.3770868544600942,
+            "iterations": 213
+          },
+          {
+            "cpuMs": 0.3574144486692015,
+            "elapsedMs": 0.30430076045627436,
+            "iterations": 263
+          },
+          {
+            "cpuMs": 0.29545454545454547,
+            "elapsedMs": 0.3041287878787877,
+            "iterations": 264
+          }
+        ]
+      ],
+      "cpuReductionPercent": 58.30164765525983
+    },
+    {
+      "scenario": "other-actor-missing",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 8070,
+      "baseline": {
+        "medianCpuMs": 1.21875,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 802,
+          "sourceJsonBytes": 7438,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 505,
+          "sourceJsonBytes": 4962,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.43575418994413406,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 802,
+          "sourceJsonBytes": 7438,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 505,
+          "sourceJsonBytes": 4962,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 1.1978021978021978,
+            "elapsedMs": 0.8828890109890121,
+            "iterations": 91
+          },
+          {
+            "cpuMs": 1.0394736842105263,
+            "elapsedMs": 1.0782499999999955,
+            "iterations": 76
+          },
+          {
+            "cpuMs": 1.95,
+            "elapsedMs": 2.031312500000001,
+            "iterations": 40
+          },
+          {
+            "cpuMs": 1.21875,
+            "elapsedMs": 1.275087499999998,
+            "iterations": 64
+          },
+          {
+            "cpuMs": 2.0526315789473686,
+            "elapsedMs": 2.112110526315782,
+            "iterations": 38
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.25742574257425743,
+            "elapsedMs": 0.2648600660066,
+            "iterations": 303
+          },
+          {
+            "cpuMs": 0.2775800711743772,
+            "elapsedMs": 0.28524839857651174,
+            "iterations": 281
+          },
+          {
+            "cpuMs": 0.6554621848739496,
+            "elapsedMs": 0.676968067226892,
+            "iterations": 119
+          },
+          {
+            "cpuMs": 0.7121212121212122,
+            "elapsedMs": 0.6117325757575731,
+            "iterations": 132
+          },
+          {
+            "cpuMs": 0.43575418994413406,
+            "elapsedMs": 0.4485553072625702,
+            "iterations": 179
+          }
+        ]
+      ],
+      "cpuReductionPercent": 64.24581005586592
+    },
+    {
+      "scenario": "official-affiliations",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 539,
+      "baseline": {
+        "medianCpuMs": 0.9285714285714286,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 816,
+          "sourceJsonBytes": 7116,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 808,
+          "sourceJsonBytes": 6988,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.49375,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 808,
+          "sourceJsonBytes": 6989,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 808,
+          "sourceJsonBytes": 6989,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 1,
+            "elapsedMs": 0.8666602150537592,
+            "iterations": 93
+          },
+          {
+            "cpuMs": 0.6554621848739496,
+            "elapsedMs": 0.6738915966386552,
+            "iterations": 119
+          },
+          {
+            "cpuMs": 1.0108695652173914,
+            "elapsedMs": 0.8756597826086956,
+            "iterations": 92
+          },
+          {
+            "cpuMs": 0.9069767441860465,
+            "elapsedMs": 0.9358639534883729,
+            "iterations": 86
+          },
+          {
+            "cpuMs": 0.9285714285714286,
+            "elapsedMs": 0.9616285714285779,
+            "iterations": 84
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.41711229946524064,
+            "elapsedMs": 0.43158449197861115,
+            "iterations": 187
+          },
+          {
+            "cpuMs": 0.49375,
+            "elapsedMs": 0.5006406249999997,
+            "iterations": 160
+          },
+          {
+            "cpuMs": 0.5266666666666666,
+            "elapsedMs": 0.5359726666666665,
+            "iterations": 150
+          },
+          {
+            "cpuMs": 0.6141732283464567,
+            "elapsedMs": 0.6305133858267734,
+            "iterations": 127
+          },
+          {
+            "cpuMs": 0.4,
+            "elapsedMs": 0.4106456410256401,
+            "iterations": 195
+          }
+        ]
+      ],
+      "cpuReductionPercent": 46.82692307692308
+    },
+    {
+      "scenario": "actors-summary",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 524,
+      "baseline": {
+        "medianCpuMs": 0.3333333333333333,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 3030,
+          "sourceJsonBytes": 22624,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.254071661237785,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 3030,
+          "sourceJsonBytes": 22624,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.3333333333333333,
+            "elapsedMs": 0.33785274261603426,
+            "iterations": 237
+          },
+          {
+            "cpuMs": 0.38235294117647056,
+            "elapsedMs": 0.39297254901960815,
+            "iterations": 204
+          },
+          {
+            "cpuMs": 0.3170731707317073,
+            "elapsedMs": 0.3268865853658535,
+            "iterations": 246
+          },
+          {
+            "cpuMs": 0.30708661417322836,
+            "elapsedMs": 0.3154145669291354,
+            "iterations": 254
+          },
+          {
+            "cpuMs": 0.40625,
+            "elapsedMs": 0.41827343749999574,
+            "iterations": 192
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.38515901060070673,
+            "elapsedMs": 0.2829088339222633,
+            "iterations": 283
+          },
+          {
+            "cpuMs": 0.21709006928406466,
+            "elapsedMs": 0.18511085450346476,
+            "iterations": 433
+          },
+          {
+            "cpuMs": 0.254071661237785,
+            "elapsedMs": 0.2611589576547231,
+            "iterations": 307
+          },
+          {
+            "cpuMs": 0.17889908256880735,
+            "elapsedMs": 0.18368348623853267,
+            "iterations": 436
+          },
+          {
+            "cpuMs": 0.39166666666666666,
+            "elapsedMs": 0.3336008333333325,
+            "iterations": 240
+          }
+        ]
+      ],
+      "cpuReductionPercent": 23.778501628664493
+    },
+    {
+      "scenario": "federation-contacts",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "responseBytes": 1613,
+      "baseline": {
+        "medianCpuMs": 1.4363636363636363,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 10,
+          "sourceCells": 4836,
+          "sourceJsonBytes": 38756,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 1616,
+          "sourceJsonBytes": 13332,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.9285714285714286,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 9,
+          "sourceCells": 4832,
+          "sourceJsonBytes": 38725,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 1616,
+          "sourceJsonBytes": 13332,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.9512195121951219,
+            "elapsedMs": 0.9865182926829309,
+            "iterations": 82
+          },
+          {
+            "cpuMs": 1.9183673469387754,
+            "elapsedMs": 1.6477346938775423,
+            "iterations": 49
+          },
+          {
+            "cpuMs": 1.1142857142857143,
+            "elapsedMs": 1.1605028571428582,
+            "iterations": 70
+          },
+          {
+            "cpuMs": 1.7727272727272727,
+            "elapsedMs": 1.8344818181817986,
+            "iterations": 44
+          },
+          {
+            "cpuMs": 1.4363636363636363,
+            "elapsedMs": 1.4599109090909141,
+            "iterations": 55
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.8297872340425532,
+            "elapsedMs": 0.8584861702127629,
+            "iterations": 94
+          },
+          {
+            "cpuMs": 0.9873417721518988,
+            "elapsedMs": 1.021197468354434,
+            "iterations": 79
+          },
+          {
+            "cpuMs": 0.78,
+            "elapsedMs": 0.8047620000000006,
+            "iterations": 100
+          },
+          {
+            "cpuMs": 0.9285714285714286,
+            "elapsedMs": 0.9732761904761857,
+            "iterations": 84
+          },
+          {
+            "cpuMs": 1.0941176470588236,
+            "elapsedMs": 0.9469364705882339,
+            "iterations": 85
+          }
+        ]
+      ],
+      "cpuReductionPercent": 35.35262206148282
+    },
+    {
+      "scenario": "federation-list",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 29160,
+      "baseline": {
+        "medianCpuMs": 0.45652173913043476,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.40522875816993464,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.47560975609756095,
+            "elapsedMs": 0.4901615853658513,
+            "iterations": 164
+          },
+          {
+            "cpuMs": 0.5364806866952789,
+            "elapsedMs": 0.34412489270386565,
+            "iterations": 233
+          },
+          {
+            "cpuMs": 0.3979591836734694,
+            "elapsedMs": 0.40872551020408204,
+            "iterations": 196
+          },
+          {
+            "cpuMs": 0.45652173913043476,
+            "elapsedMs": 0.5831695652173896,
+            "iterations": 138
+          },
+          {
+            "cpuMs": 0.43820224719101125,
+            "elapsedMs": 0.4518207865168498,
+            "iterations": 178
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.4514285714285714,
+            "elapsedMs": 0.45775028571428783,
+            "iterations": 175
+          },
+          {
+            "cpuMs": 0.3132530120481928,
+            "elapsedMs": 0.32241004016064234,
+            "iterations": 249
+          },
+          {
+            "cpuMs": 0.3533834586466165,
+            "elapsedMs": 0.30185751879699274,
+            "iterations": 266
+          },
+          {
+            "cpuMs": 0.40522875816993464,
+            "elapsedMs": 0.5237849673202636,
+            "iterations": 153
+          },
+          {
+            "cpuMs": 0.4431818181818182,
+            "elapsedMs": 0.4552090909090897,
+            "iterations": 176
+          }
+        ]
+      ],
+      "cpuReductionPercent": 11.23560535325241
+    },
+    {
+      "scenario": "federation-structure",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 14785,
+      "baseline": {
+        "medianCpuMs": 39.5,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 14,
+          "sourceCells": 31334,
+          "sourceJsonBytes": 282649,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 4.157894736842105,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 7,
+          "sourceCells": 25033,
+          "sourceJsonBytes": 207748,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 39.5,
+            "elapsedMs": 42.53720000000021,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 35.09536666666645,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 67.66666666666667,
+            "elapsedMs": 35.44826666666662,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 31.096100000000053,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 31.915200000000066,
+            "iterations": 3
+          }
+        ],
+        [
+          {
+            "cpuMs": 3.5454545454545454,
+            "elapsedMs": 3.790586363636356,
+            "iterations": 22
+          },
+          {
+            "cpuMs": 5.166666666666667,
+            "elapsedMs": 4.606827777777754,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 6.111111111111111,
+            "elapsedMs": 4.639966666666674,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 3.875,
+            "elapsedMs": 3.4172000000000176,
+            "iterations": 24
+          },
+          {
+            "cpuMs": 4.157894736842105,
+            "elapsedMs": 4.260368421052638,
+            "iterations": 19
+          }
+        ]
+      ],
+      "cpuReductionPercent": 89.47368421052632
+    },
+    {
+      "scenario": "other-actor-detail",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 8687,
+      "baseline": {
+        "medianCpuMs": 18.6,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 5302,
+          "sourceJsonBytes": 53419,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 5005,
+          "sourceJsonBytes": 50943,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 4.388888888888889,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 5302,
+          "sourceJsonBytes": 53419,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 5005,
+          "sourceJsonBytes": 50943,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 18.8,
+            "elapsedMs": 19.252580000000126,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 18.6,
+            "elapsedMs": 17.997459999999773,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 15.666666666666666,
+            "elapsedMs": 15.589466666666643,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 19.5,
+            "elapsedMs": 23.883699999999862,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 18.333333333333332,
+            "elapsedMs": 15.9072499999999,
+            "iterations": 6
+          }
+        ],
+        [
+          {
+            "cpuMs": 6.2,
+            "elapsedMs": 5.455273333333389,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 4.388888888888889,
+            "elapsedMs": 4.53362222222222,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 4.333333333333333,
+            "elapsedMs": 4.554888888888955,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 4.588235294117647,
+            "elapsedMs": 4.945217647058812,
+            "iterations": 17
+          },
+          {
+            "cpuMs": 3.875,
+            "elapsedMs": 5.308631249999962,
+            "iterations": 16
+          }
+        ]
+      ],
+      "cpuReductionPercent": 76.40382317801672
+    },
+    {
+      "scenario": "other-actor-missing",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 8070,
+      "baseline": {
+        "medianCpuMs": 18.8,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 5302,
+          "sourceJsonBytes": 53419,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 5005,
+          "sourceJsonBytes": 50943,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 4.875,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 5302,
+          "sourceJsonBytes": 53419,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 5005,
+          "sourceJsonBytes": 50943,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 18.8,
+            "elapsedMs": 18.18786,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 18.8,
+            "elapsedMs": 16.521240000000034,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 9.75,
+            "elapsedMs": 10.650787500000206,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 13,
+            "elapsedMs": 13.720616666666501,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 18.8,
+            "elapsedMs": 19.969239999999992,
+            "iterations": 5
+          }
+        ],
+        [
+          {
+            "cpuMs": 3.875,
+            "elapsedMs": 5.114806250000015,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 4.875,
+            "elapsedMs": 5.144156250000037,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 5.529411764705882,
+            "elapsedMs": 5.055147058823529,
+            "iterations": 17
+          },
+          {
+            "cpuMs": 4.875,
+            "elapsedMs": 5.127581250000048,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 7.230769230769231,
+            "elapsedMs": 6.313784615384486,
+            "iterations": 13
+          }
+        ]
+      ],
+      "cpuReductionPercent": 74.06914893617021
+    },
+    {
+      "scenario": "official-affiliations",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 4551,
+      "baseline": {
+        "medianCpuMs": 7.090909090909091,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 8016,
+          "sourceJsonBytes": 70876,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 8008,
+          "sourceJsonBytes": 70748,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 5.529411764705882,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 8008,
+          "sourceJsonBytes": 70749,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 8008,
+          "sourceJsonBytes": 70749,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 9.166666666666666,
+            "elapsedMs": 6.76203333333342,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 9.909090909090908,
+            "elapsedMs": 7.552190909090893,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 5.571428571428571,
+            "elapsedMs": 6.016550000000019,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 7.090909090909091,
+            "elapsedMs": 7.501672727272804,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 5.7272727272727275,
+            "elapsedMs": 7.796427272727339,
+            "iterations": 11
+          }
+        ],
+        [
+          {
+            "cpuMs": 5.571428571428571,
+            "elapsedMs": 5.905449999999941,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 4.875,
+            "elapsedMs": 5.0810374999999794,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 4.388888888888889,
+            "elapsedMs": 4.624272222222215,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 5.8125,
+            "elapsedMs": 5.283562500000016,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 5.529411764705882,
+            "elapsedMs": 4.895805882353028,
+            "iterations": 17
+          }
+        ]
+      ],
+      "cpuReductionPercent": 22.021116138763198
+    },
+    {
+      "scenario": "actors-summary",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 550,
+      "baseline": {
+        "medianCpuMs": 3.12,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 30030,
+          "sourceJsonBytes": 232629,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 2.5161290322580645,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 30030,
+          "sourceJsonBytes": 232629,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 2.689655172413793,
+            "elapsedMs": 2.78675862068968,
+            "iterations": 29
+          },
+          {
+            "cpuMs": 3.25,
+            "elapsedMs": 3.478362500000003,
+            "iterations": 24
+          },
+          {
+            "cpuMs": 3.12,
+            "elapsedMs": 3.21385199999997,
+            "iterations": 25
+          },
+          {
+            "cpuMs": 3,
+            "elapsedMs": 3.1206923076922695,
+            "iterations": 26
+          },
+          {
+            "cpuMs": 3.9166666666666665,
+            "elapsedMs": 3.473954166666696,
+            "iterations": 24
+          }
+        ],
+        [
+          {
+            "cpuMs": 3.6153846153846154,
+            "elapsedMs": 3.1002769230768674,
+            "iterations": 26
+          },
+          {
+            "cpuMs": 2.6,
+            "elapsedMs": 2.7141066666666425,
+            "iterations": 30
+          },
+          {
+            "cpuMs": 2.5161290322580645,
+            "elapsedMs": 2.6012161290322946,
+            "iterations": 31
+          },
+          {
+            "cpuMs": 1.8,
+            "elapsedMs": 2.3058600000000298,
+            "iterations": 35
+          },
+          {
+            "cpuMs": 2.2941176470588234,
+            "elapsedMs": 2.384026470588223,
+            "iterations": 34
+          }
+        ]
+      ],
+      "cpuReductionPercent": 19.354838709677423
+    },
+    {
+      "scenario": "federation-contacts",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "responseBytes": 13382,
+      "baseline": {
+        "medianCpuMs": 31.333333333333332,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 10,
+          "sourceCells": 45336,
+          "sourceJsonBytes": 374421,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 16016,
+          "sourceJsonBytes": 135012,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 10.444444444444445,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 9,
+          "sourceCells": 45332,
+          "sourceJsonBytes": 374390,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 16016,
+          "sourceJsonBytes": 135012,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 30.529233333333348,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 33.476500000000065,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 36.666666666666664,
+            "elapsedMs": 32.70550000000003,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 36.333333333333336,
+            "elapsedMs": 35.311333333333096,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 26,
+            "elapsedMs": 27.27206666666704,
+            "iterations": 3
+          }
+        ],
+        [
+          {
+            "cpuMs": 12.222222222222221,
+            "elapsedMs": 9.998044444444329,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 5.875,
+            "elapsedMs": 10.176224999999931,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 8.666666666666666,
+            "elapsedMs": 9.77758888888881,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 10.886899999999969,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 10.444444444444445,
+            "elapsedMs": 9.997499999999896,
+            "iterations": 9
+          }
+        ]
+      ],
+      "cpuReductionPercent": 66.66666666666666
+    },
+    {
+      "scenario": "federation-list",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 29160,
+      "baseline": {
+        "medianCpuMs": 0.4936708860759494,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "CATEGORIES_ENTITES",
+            "SPORTS",
+            "ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.4642857142857143,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceCells": 295,
+          "sourceJsonBytes": 2459,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.4936708860759494,
+            "elapsedMs": 0.5083202531645551,
+            "iterations": 158
+          },
+          {
+            "cpuMs": 0.6285714285714286,
+            "elapsedMs": 0.4573628571428604,
+            "iterations": 175
+          },
+          {
+            "cpuMs": 0.4968152866242038,
+            "elapsedMs": 0.5099165605095515,
+            "iterations": 157
+          },
+          {
+            "cpuMs": 0.4406779661016949,
+            "elapsedMs": 0.4543807909604524,
+            "iterations": 177
+          },
+          {
+            "cpuMs": 0.484472049689441,
+            "elapsedMs": 0.49942111801242645,
+            "iterations": 161
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.3939393939393939,
+            "elapsedMs": 0.40529444444444085,
+            "iterations": 198
+          },
+          {
+            "cpuMs": 0.4642857142857143,
+            "elapsedMs": 0.4784755952380887,
+            "iterations": 168
+          },
+          {
+            "cpuMs": 0.5670731707317073,
+            "elapsedMs": 0.4897103658536585,
+            "iterations": 164
+          },
+          {
+            "cpuMs": 0.3868312757201646,
+            "elapsedMs": 0.3299045267489748,
+            "iterations": 243
+          },
+          {
+            "cpuMs": 0.5302013422818792,
+            "elapsedMs": 0.5389724832214737,
+            "iterations": 149
+          }
+        ]
+      ],
+      "cpuReductionPercent": 5.952380952380953
+    },
+    {
+      "scenario": "federation-structure",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 148510,
+      "baseline": {
+        "medianCpuMs": 305,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 14,
+          "sourceCells": 310334,
+          "sourceJsonBytes": 3018649,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "ENTITES",
+            "SPORTS",
+            "FEDERATIONS",
+            "PROVINCES",
+            "VILLES",
+            "TYPES_STRUCTURE",
+            "CATEGORIES_CLUB",
+            "CATEGORIES_ENTITES",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES",
+            "CERCLES",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 39,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 7,
+          "sourceCells": 250033,
+          "sourceJsonBytes": 2232748,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "TYPES_STRUCTURE",
+            "HIERARCHIE",
+            "LIGUES",
+            "ENTENTES",
+            "CERCLES",
+            "CLUBS",
+            "EQUIPES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 289,
+            "elapsedMs": 284.1637499999997,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 344,
+            "elapsedMs": 318.47709999999825,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 305,
+            "elapsedMs": 312.6651500000007,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 305,
+            "elapsedMs": 310.07134999999835,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 312.5,
+            "elapsedMs": 315.9490999999998,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 39,
+            "elapsedMs": 41.580949999999575,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 46.5,
+            "elapsedMs": 43.660899999998946,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 46.5,
+            "elapsedMs": 41.188899999999194,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 36.666666666666664,
+            "elapsedMs": 37.646933333333436,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 29.150499999999738,
+            "iterations": 3
+          }
+        ]
+      ],
+      "cpuReductionPercent": 87.21311475409837
+    },
+    {
+      "scenario": "other-actor-detail",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 8688,
+      "baseline": {
+        "medianCpuMs": 172,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 50302,
+          "sourceJsonBytes": 531170,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 50005,
+          "sourceJsonBytes": 528694,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 54.5,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 50302,
+          "sourceJsonBytes": 531170,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 50005,
+          "sourceJsonBytes": 528694,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 172,
+            "elapsedMs": 173.0281500000001,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 179.5,
+            "elapsedMs": 183.26634999999987,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 187.5,
+            "elapsedMs": 190.09000000000015,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 125,
+            "elapsedMs": 127.00940000000082,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 117,
+            "elapsedMs": 136.60824999999932,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 56.03269999999975,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 56.013600000000224,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 53.42634999999973,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 33.51663333333272,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 52.96584999999868,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 68.31395348837209
+    },
+    {
+      "scenario": "other-actor-missing",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 8070,
+      "baseline": {
+        "medianCpuMs": 156,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 50302,
+          "sourceJsonBytes": 531170,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 50005,
+          "sourceJsonBytes": 528694,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 46.5,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 5,
+          "sourceCells": 50302,
+          "sourceJsonBytes": 531170,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 50005,
+          "sourceJsonBytes": 528694,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "AUTRES",
+            "ENTITES",
+            "FEDERATIONS",
+            "CATEGORIES_ENTITES",
+            "SEXES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 125,
+            "elapsedMs": 126.79424999999901,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 195.5,
+            "elapsedMs": 170.36199999999917,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 148,
+            "elapsedMs": 151.6875999999993,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 156,
+            "elapsedMs": 152.9769499999984,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 164.5,
+            "elapsedMs": 164.96839999999975,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 39,
+            "elapsedMs": 47.56464999999844,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 47.736000000000786,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 49.94415000000117,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 39,
+            "elapsedMs": 49.32954999999856,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 46.5,
+            "elapsedMs": 50.62089999999989,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 70.1923076923077
+    },
+    {
+      "scenario": "official-affiliations",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 45951,
+      "baseline": {
+        "medianCpuMs": 70,
+        "cold": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 80016,
+          "sourceJsonBytes": 726376,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceCells": 80008,
+          "sourceJsonBytes": 726248,
+          "logicalReads": 2,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 47,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 80008,
+          "sourceJsonBytes": 726249,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 2,
+          "sourceCells": 80008,
+          "sourceJsonBytes": 726249,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 67.87145000000055,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 69.20479999999952,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 70.08064999999988,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78.5,
+            "elapsedMs": 76.12334999999985,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78,
+            "elapsedMs": 75.31355000000076,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 47,
+            "elapsedMs": 47.46780000000035,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 51.495850000001155,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 55.759799999999814,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 46.5,
+            "elapsedMs": 49.6232,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 50.19419999999991,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 32.85714285714286
+    },
+    {
+      "scenario": "actors-summary",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 576,
+      "baseline": {
+        "medianCpuMs": 27.25,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 300030,
+          "sourceJsonBytes": 2419529,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 23.5,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 5,
+          "sourceCells": 300030,
+          "sourceJsonBytes": 2419529,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceCells": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 1,
+          "requestedSheets": [
+            "ATHLETES",
+            "COACHS",
+            "OFFICIELS",
+            "MEDECINS",
+            "ARBITRES"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 33.58340000000074,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 23.90114999999969,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 27.25,
+            "elapsedMs": 27.217775000000074,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 26,
+            "elapsedMs": 26.817699999999604,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 36.333333333333336,
+            "elapsedMs": 38.5625999999999,
+            "iterations": 3
+          }
+        ],
+        [
+          {
+            "cpuMs": 18.8,
+            "elapsedMs": 19.364400000000025,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 27.25,
+            "elapsedMs": 24.63864999999987,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 26.333333333333332,
+            "elapsedMs": 29.099233333333057,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 21.8,
+            "elapsedMs": 19.527279999999884,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 21.757924999999886,
+            "iterations": 4
+          }
+        ]
+      ],
+      "cpuReductionPercent": 13.761467889908252
+    },
+    {
+      "scenario": "federation-contacts",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "responseBytes": 135930,
+      "baseline": {
+        "medianCpuMs": 2578,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 10,
+          "sourceCells": 450336,
+          "sourceJsonBytes": 3854342,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 160016,
+          "sourceJsonBytes": 1387662,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "TYPES_ACTEURS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 94,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 9,
+          "sourceCells": 450332,
+          "sourceJsonBytes": 3854311,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 2,
+          "sourceCells": 160016,
+          "sourceJsonBytes": 1387662,
+          "logicalReads": 4,
+          "requestedSheets": [
+            "PERSONNES_CONTACT_ENTITES",
+            "ENTITES",
+            "FEDERATIONS",
+            "COACHS",
+            "MEDECINS",
+            "ARBITRES",
+            "OFFICIELS",
+            "AUTRES",
+            "OFFICIELS_AFFILIATIONS"
+          ],
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 2578,
+            "elapsedMs": 2653.2911999999997,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 2312.5,
+            "elapsedMs": 2380.359199999999,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 2875.5,
+            "elapsedMs": 2985.800299999999,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 2648.5,
+            "elapsedMs": 2780.38465,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 2249.5,
+            "elapsedMs": 2297.3530999999966,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 86,
+            "elapsedMs": 87.77720000000045,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78,
+            "elapsedMs": 80.23664999999892,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 132.5,
+            "elapsedMs": 134.69804999999906,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 125,
+            "elapsedMs": 119.7551999999996,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 89.57949999999983,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 96.35376260667184
+    }
+  ],
+  "concurrency": [
+    {
+      "scenario": "federation-structure",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 62,
+        "elapsedMs": 62.53599999999278,
+        "googleReadRequests": 2,
+        "googleRanges": 14,
+        "sourceCells": 31334,
+        "sourceJsonBytes": 282649,
+        "logicalReads": 2,
+        "requestedSheets": [
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 31,
+        "elapsedMs": 27.31140000000596,
+        "googleReadRequests": 2,
+        "googleRanges": 7,
+        "sourceCells": 25033,
+        "sourceJsonBytes": 207748,
+        "logicalReads": 2,
+        "requestedSheets": [
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "other-actor-detail",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 48,
+        "elapsedMs": 42.0393999999942,
+        "googleReadRequests": 2,
+        "googleRanges": 5,
+        "sourceCells": 5302,
+        "sourceJsonBytes": 53419,
+        "logicalReads": 2,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 0,
+        "elapsedMs": 10.146200000002864,
+        "googleReadRequests": 2,
+        "googleRanges": 5,
+        "sourceCells": 5302,
+        "sourceJsonBytes": 53419,
+        "logicalReads": 2,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "official-affiliations",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 15,
+        "elapsedMs": 12.784500000008848,
+        "googleReadRequests": 2,
+        "googleRanges": 2,
+        "sourceCells": 8016,
+        "sourceJsonBytes": 70876,
+        "logicalReads": 2,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 0,
+        "elapsedMs": 6.139100000000326,
+        "googleReadRequests": 1,
+        "googleRanges": 2,
+        "sourceCells": 8008,
+        "sourceJsonBytes": 70749,
+        "logicalReads": 1,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "federation-contacts-display",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 125,
+        "elapsedMs": 63.88940000000002,
+        "googleReadRequests": 4,
+        "googleRanges": 10,
+        "sourceCells": 45336,
+        "sourceJsonBytes": 374421,
+        "logicalReads": 4,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 16,
+        "elapsedMs": 16.479100000011385,
+        "googleReadRequests": 3,
+        "googleRanges": 3,
+        "sourceCells": 14178,
+        "sourceJsonBytes": 112338,
+        "logicalReads": 3,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "federation-structure",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 312,
+        "elapsedMs": 299.5770000000048,
+        "googleReadRequests": 2,
+        "googleRanges": 14,
+        "sourceCells": 31334,
+        "sourceJsonBytes": 282649,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 62,
+        "elapsedMs": 60.64999999999418,
+        "googleReadRequests": 2,
+        "googleRanges": 7,
+        "sourceCells": 25033,
+        "sourceJsonBytes": 207748,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "other-actor-detail",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 125,
+        "elapsedMs": 103.09219999999914,
+        "googleReadRequests": 9,
+        "googleRanges": 12,
+        "sourceCells": 40337,
+        "sourceJsonBytes": 410020,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 47,
+        "elapsedMs": 46.31999999999243,
+        "googleReadRequests": 9,
+        "googleRanges": 12,
+        "sourceCells": 40337,
+        "sourceJsonBytes": 410020,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "official-affiliations",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 47,
+        "elapsedMs": 50.333500000007916,
+        "googleReadRequests": 16,
+        "googleRanges": 16,
+        "sourceCells": 64128,
+        "sourceJsonBytes": 567008,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 46,
+        "elapsedMs": 48.52939999999944,
+        "googleReadRequests": 8,
+        "googleRanges": 16,
+        "sourceCells": 64064,
+        "sourceJsonBytes": 565992,
+        "logicalReads": 8,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "federation-contacts-display",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 282,
+        "elapsedMs": 281.75019999999495,
+        "googleReadRequests": 18,
+        "googleRanges": 24,
+        "sourceCells": 157448,
+        "sourceJsonBytes": 1319505,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 156,
+        "elapsedMs": 96.70789999999397,
+        "googleReadRequests": 10,
+        "googleRanges": 10,
+        "sourceCells": 70234,
+        "sourceJsonBytes": 562186,
+        "logicalReads": 24,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "federation-structure",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 797,
+        "elapsedMs": 620.4000999999989,
+        "googleReadRequests": 2,
+        "googleRanges": 14,
+        "sourceCells": 31334,
+        "sourceJsonBytes": 282649,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES",
+          "ENTITES",
+          "SPORTS",
+          "FEDERATIONS",
+          "PROVINCES",
+          "VILLES",
+          "TYPES_STRUCTURE",
+          "CATEGORIES_CLUB",
+          "CATEGORIES_ENTITES",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "CERCLES",
+          "EQUIPES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 141,
+        "elapsedMs": 118.64600000000792,
+        "googleReadRequests": 2,
+        "googleRanges": 7,
+        "sourceCells": 25033,
+        "sourceJsonBytes": 207748,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES",
+          "TYPES_STRUCTURE",
+          "HIERARCHIE",
+          "LIGUES",
+          "ENTENTES",
+          "CERCLES",
+          "CLUBS",
+          "EQUIPES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "other-actor-detail",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 327,
+        "elapsedMs": 286.28210000001127,
+        "googleReadRequests": 17,
+        "googleRanges": 20,
+        "sourceCells": 80377,
+        "sourceJsonBytes": 817564,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 79,
+        "elapsedMs": 67.09829999999783,
+        "googleReadRequests": 17,
+        "googleRanges": 20,
+        "sourceCells": 80377,
+        "sourceJsonBytes": 817564,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES",
+          "AUTRES",
+          "ENTITES",
+          "FEDERATIONS",
+          "CATEGORIES_ENTITES",
+          "SEXES"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "official-affiliations",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 110,
+        "elapsedMs": 117.65020000000368,
+        "googleReadRequests": 32,
+        "googleRanges": 32,
+        "sourceCells": 128256,
+        "sourceJsonBytes": 1134016,
+        "logicalReads": 32,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 61,
+        "elapsedMs": 70.27120000000286,
+        "googleReadRequests": 16,
+        "googleRanges": 32,
+        "sourceCells": 128128,
+        "sourceJsonBytes": 1131984,
+        "logicalReads": 16,
+        "requestedSheets": [
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "federation-contacts-display",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 500,
+        "elapsedMs": 498.0139000000054,
+        "googleReadRequests": 34,
+        "googleRanges": 40,
+        "sourceCells": 285576,
+        "sourceJsonBytes": 2399601,
+        "logicalReads": 64,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 156,
+        "elapsedMs": 101.6186000000016,
+        "googleReadRequests": 18,
+        "googleRanges": 18,
+        "sourceCells": 134298,
+        "sourceJsonBytes": 1076298,
+        "logicalReads": 48,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    }
+  ],
+  "sourceHashes": {
+    "lib/federations/structure.ts": {
+      "baseline": "f0b551d6c8bad8bc0e0e330b39141064b57bfcebdf4eb53966bab4df04f69476",
+      "candidate": "cc942115e499f61211ce81ed3500af567c19be9d3ff11d2c0b0690dae0e56dcf"
+    },
+    "lib/federations/data.ts": {
+      "baseline": "aa41e5c990f8eefb734d0a5c6fcc59ef4153acf53dcf21c27246508dfdfbcd70",
+      "candidate": "36117a7e774537faf5a5cde0ff14193136393f664ecb955c888584608c046788"
+    },
+    "lib/federations/creation.ts": {
+      "baseline": "b584037dc863bed17829e193b59908726aa25710e8bb9003479b8215c3967966",
+      "candidate": "3f38914057dd319b5af408930330799ab8916bff5b4ffb3a58221faa6b75b61f"
+    },
+    "lib/federations/creation-model.ts": {
+      "baseline": "f8477ea2b4dc9182390a5f9acfdfee87e64142024adac50c4013da3337e727bb",
+      "candidate": "500ddbbc735981ba65a392e54fd8ef4983abe8d658c72ea7d449236184f070bc"
+    },
+    "lib/federations/entity-contacts.ts": {
+      "baseline": "90764fd8dbd6e5a1d02f30c7a1d188c7687fd23200b7d8cacd74c5f26cc0f3b9",
+      "candidate": "3898dab721b2d4bd610daa5e44436c8ae7e3971eabc4f6825746b89ff039873a"
+    },
+    "lib/acteurs/autres-data.ts": {
+      "baseline": "887fa7c4611c5d6672ef9cb54762270ea078da758e4d85f01e9261606194f22a",
+      "candidate": "37fbabbb1cf3cf139a72505eaa9da85a3ecc847c837d2a6c2ebccc2b38f041b1"
+    },
+    "lib/acteurs/official-affiliations.ts": {
+      "baseline": "b5f9fd24483c4ccbede5e730b7921b0181b06015785566a754e770f0d8720df7",
+      "candidate": "f56374280cbabb689ea014f126f6bbcfb9b13d886504e191c27b2ea72a9b79f3"
+    },
+    "lib/acteurs/dashboard.ts": {
+      "baseline": "9fbe38b5cca47b34441ce9a7a10b7f47a8590b53ecfbd7cb5ff23df5ea3605f0",
+      "candidate": "2d7fc8cbb9e398c667ec5d5c78d57918b5e8d6db49a5861c2b7bf9629129554a"
+    }
+  },
+  "contactDisplay": [
+    {
+      "rowsPerSource": 100,
+      "baseline": {
+        "responseBytes": 1613,
+        "googleReadRequests": 4,
+        "googleRanges": 10,
+        "sourceCells": 4836,
+        "sourceJsonBytes": 38756,
+        "logicalReads": 4,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "responseBytes": 1032,
+        "googleReadRequests": 3,
+        "googleRanges": 3,
+        "sourceCells": 1578,
+        "sourceJsonBytes": 12417,
+        "logicalReads": 3,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "rowsPerSource": 1000,
+      "baseline": {
+        "responseBytes": 13382,
+        "googleReadRequests": 4,
+        "googleRanges": 10,
+        "sourceCells": 45336,
+        "sourceJsonBytes": 374421,
+        "logicalReads": 4,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "responseBytes": 7028,
+        "googleReadRequests": 3,
+        "googleRanges": 3,
+        "sourceCells": 14178,
+        "sourceJsonBytes": 112338,
+        "logicalReads": 3,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    },
+    {
+      "rowsPerSource": 10000,
+      "baseline": {
+        "responseBytes": 135930,
+        "googleReadRequests": 4,
+        "googleRanges": 10,
+        "sourceCells": 450336,
+        "sourceJsonBytes": 3854342,
+        "logicalReads": 4,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "FEDERATIONS",
+          "TYPES_ACTEURS",
+          "COACHS",
+          "MEDECINS",
+          "ARBITRES",
+          "OFFICIELS",
+          "AUTRES",
+          "OFFICIELS_AFFILIATIONS"
+        ],
+        "writes": 0
+      },
+      "candidate": {
+        "responseBytes": 68985,
+        "googleReadRequests": 3,
+        "googleRanges": 3,
+        "sourceCells": 140178,
+        "sourceJsonBytes": 1146868,
+        "logicalReads": 3,
+        "requestedSheets": [
+          "PERSONNES_CONTACT_ENTITES",
+          "ENTITES",
+          "COACHS"
+        ],
+        "writes": 0
+      }
+    }
+  ]
+}

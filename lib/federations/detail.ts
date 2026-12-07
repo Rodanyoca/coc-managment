@@ -9,6 +9,7 @@ export type FederationDetailData = {
   national?: FederationLinkedEntity
   continental?: FederationLinkedEntity
   international?: FederationLinkedEntity
+  editReferences: import("./edit-model").FederationEditReferences
   contactsAvailable: boolean
 }
 
@@ -35,16 +36,20 @@ export async function loadFederationDetail(id: string): Promise<FederationDetail
       nom_federation: nationalEntity?.nom_entite || "",
       sigle_federation: nationalEntity?.sigle_entite || "",
       nom_sport: sports.get(source.id_sport) || "",
+      id_categorie_entite: nationalEntity?.id_categorie_entite || "",
       categorie_entite: categories.get(nationalEntity?.id_categorie_entite || "") || "",
       adresse_siege: nationalEntity?.adresse_siege || "",
       telephone: nationalEntity?.telephone || "",
       email: nationalEntity?.email || "",
       site_web: nationalEntity?.site_web || "",
+      nom_entite_continentale: entities.get(source.id_entite_continentale)?.nom_entite || "",
+      nom_entite_internationale: entities.get(source.id_entite_internationale)?.nom_entite || "",
       observations: source.observations || nationalEntity?.observations || "",
     },
     national: linkedEntity(source.id_entite),
     continental: linkedEntity(source.id_entite_continentale),
     international: linkedEntity(source.id_entite_internationale),
+    editReferences: { categories: referential.CATEGORIES_ENTITES.filter(row=>row.id_categorie_entite).map(row=>({id:row.id_categorie_entite,label:row.nom_categorie_entite})) },
     contactsAvailable: true,
   }
 }

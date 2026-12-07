@@ -2,22 +2,17 @@ import { notFound, redirect } from "next/navigation"
 import { Building2 } from "lucide-react"
 import { canAccess } from "@/lib/auth"
 import { loadOtherActor } from "@/lib/acteurs/autres-data"
+import { actorInitials, shownValue } from "@/lib/acteurs/detail-presentation"
 import { OtherActorDetailClient } from "./other-actor-detail-client"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import type { OtherActorFormValue } from "@/components/dashboard/other-actor-form"
 import { OtherActorEditor } from "../other-actor-editor"
 
 export const dynamic = "force-dynamic"
 
-const neutral = (value?: string) => value || "Non renseigné"
-const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "AA"
-
 export default async function OtherActorDetailPage({ params }: { params: Promise<{ id: string }> }) {
   if (!(await canAccess("AUT-SPT", "READ"))) redirect("/dashboard")
   const { id } = await params
-  let data
-  try { data = await loadOtherActor(decodeURIComponent(id)) } catch { notFound() }
-  const { actor, references } = data
+  const { actor, references } = await loadOtherActor(decodeURIComponent(id))
   if (!actor) notFound()
   const entity = references.entities.find((item) => item.id === actor.id_entite)
   const federation = references.federations.find((item) => item.entityId === actor.id_entite)
@@ -33,19 +28,58 @@ export default async function OtherActorDetailPage({ params }: { params: Promise
     statut: actor.statut, observations: actor.observations,
   }
 
-  return <OtherActorDetailClient actor={actor} sex={sex} initials={initials(actor.nom_complet)}
-    subtitle={[actor.type_autre_acteur, entity?.acronym || entity?.name].filter(Boolean).join(" · ") || "Autre acteur"}
-    actions={canWrite ? <OtherActorEditor presentation="sheet" actorId={actor.id_autre_acteur_coc} initialValue={editValue} references={references} /> : null}
-    identifierFields={[
-      { label: "Identifiant technique", value: neutral(actor.id_autre_acteur_coc) },
-      { label: "Identifiant dans l’entité", value: neutral(actor.id_autre_acteur_entite) },
-      { label: "Identifiant international", value: neutral(actor.id_international) },
-      { label: "Entité de rattachement", value: neutral(entity?.acronym || entity?.name) },
-      { label: "Fédération concernée", value: neutral(federation?.acronym || federation?.name) },
-      { label: "Catégorie d’entité", value: neutral(entity?.category) },
-    ]}
-    linkedEntity={linkedInternationalEntity && <Card className="mt-6"><CardHeader><CardTitle className="flex items-center gap-2 text-base"><Building2 className="h-4 w-4" />Entité liée</CardTitle></CardHeader><CardContent className="grid gap-4 text-sm sm:grid-cols-2"><Info label="Nom" value={entity?.name} /><Info label="Sigle" value={entity?.acronym} /><Info label="Catégorie" value={entity?.category} /><Info label="Adresse" value={entity?.address} /><Info label="Téléphone" value={entity?.phone} /><Info label="E-mail" value={entity?.email} />{entity?.website && <div><p className="text-muted-foreground">Site web</p><a className="break-all text-primary underline" href={entity.website} target="_blank" rel="noreferrer">{entity.website}</a></div>}</CardContent></Card>}
-  />
+  return (
+    <OtherActorDetailClient
+      actor={actor}
+      sex={sex}
+      initials={actorInitials(actor.nom_complet, "AA")}
+      subtitle={[actor.type_autre_acteur, entity?.acronym || entity?.name].filter(Boolean).join(" · ") || "Autre acteur"}
+      entityLabel={entity?.acronym || entity?.name || ""}
+      federationLabel={federation?.acronym || federation?.name || ""}
+      entityCategory={entity?.category || ""}
+      actions={canWrite ? <OtherActorEditor presentation="sheet" actorId={actor.id_autre_acteur_coc} initialValue={editValue} references={references} /> : null}
+      identifierFields={[
+        { label: "Identifiant technique", value: shownValue(actor.id_autre_acteur_coc), mono: true },
+        { label: "Identifiant dans l’entité", value: shownValue(actor.id_autre_acteur_entite), mono: true },
+        { label: "Identifiant international", value: shownValue(actor.id_international), mono: true },
+      ]}
+      linkedEntity={
+        linkedInternationalEntity ? (
+          <section id="entite-liee" aria-labelledby="entite-liee-title" className="min-w-0 space-y-2.5 border-t border-border/50 pt-5">
+            <h2 id="entite-liee-title" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <Building2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span>Entité liée</span>
+            </h2>
+            <dl className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
+              <LinkedInfo label="Nom" value={entity?.name} />
+              <LinkedInfo label="Sigle" value={entity?.acronym} />
+              <LinkedInfo label="Catégorie" value={entity?.category} />
+              <LinkedInfo label="Téléphone" value={entity?.phone} />
+              <LinkedInfo label="E-mail" value={entity?.email} />
+              <LinkedInfo label="Adresse" value={entity?.address} fullWidth />
+              {entity?.website && (
+                <div className="grid min-w-0 grid-cols-1 gap-1 border-b border-border/40 py-1.5 text-sm sm:col-span-2 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-2 xl:col-span-3">
+                  <dt className="text-xs text-muted-foreground sm:text-sm">Site web</dt>
+                  <dd className="min-w-0 break-all font-medium">
+                    <a className="text-primary underline underline-offset-4" href={entity.website} target="_blank" rel="noreferrer">
+                      {entity.website}
+                    </a>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+        ) : null
+      }
+    />
+  )
 }
 
-function Info({ label, value }: { label: string; value?: string }) { return <div><p className="text-muted-foreground">{label}</p><p className="break-words font-medium">{neutral(value)}</p></div> }
+function LinkedInfo({ label, value, fullWidth = false }: { label: string; value?: string; fullWidth?: boolean }) {
+  return (
+    <div className={`grid min-w-0 grid-cols-1 gap-1 border-b border-border/40 py-1.5 text-sm sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:items-baseline sm:gap-2 ${fullWidth ? "sm:col-span-2 xl:col-span-3" : ""}`}>
+      <dt className="text-xs text-muted-foreground sm:text-sm">{label}</dt>
+      <dd className="min-w-0 break-words font-medium text-foreground">{shownValue(value)}</dd>
+    </div>
+  )
+}

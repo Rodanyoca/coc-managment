@@ -4,12 +4,13 @@ import { useCanWrite } from "@/components/dashboard/access-context"
 
 import { apiFetch } from "@/lib/api/client"
 
-import { Contact, Fingerprint, Info, User } from "lucide-react"
+import { Building2, CalendarDays, Contact, Fingerprint, Info, Shield, User } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
 import type { FederationOption } from "@/lib/federations/options"
-import { ActorInfoCard, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { ActorFieldSection, ActorPassportCard, ActorRecordLayout } from "@/components/dashboard/actor-record-layout"
+import { actorInitials, formatActorDate, formatActorSex, shownValue } from "@/lib/acteurs/detail-presentation"
 import { getAthleteAge } from "@/lib/athletes/presentation"
 import { ActorActivities } from "@/components/dashboard/actor-activities"
 import { ActorNationalTeams } from "@/components/dashboard/actor-national-teams"
@@ -18,7 +19,6 @@ import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetT
 import { ArbitreFields, emptyArbitreForm, type ArbitreForm, type GradeOption } from "../arbitres-client"
 
 export type ArbitreDetail = { id: string; idFederation: string; idFederal: string; idNational: string; idInternational: string; nomComplet: string; sexe: string; dateNaissance: string; lieuNaissance: string; nationalite: string; federation: string; idGrade: string; grade: string; dateAffiliation: string; telephone: string; email: string; adresse: string; observations?: string; numeroPasseport: string; dateDelivrancePasseport: string; dateExpirationPasseport: string; statut: "actif" | "inactif"; avatarUrl: string | null; urlPasseport: string | null }
-const initials = (name: string) => name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase()
 const sexId = (value: string) => ["f", "femme", "féminin", "feminin"].includes(value.trim().toLowerCase()) ? "F" : "M"
 
 export function ArbitreDetailClient({ arbitre: initial, federations, grades }: { arbitre: ArbitreDetail; federations: FederationOption[]; grades: GradeOption[] }) {
@@ -53,40 +53,49 @@ export function ArbitreDetailClient({ arbitre: initial, federations, grades }: {
   ]
   return <><ActorRecordLayout
     backHref="/dashboard/acteurs/arbitres" backLabel="Retour aux arbitres"
+    categoryLabel="Arbitre"
     title={arbitre.nomComplet} subtitle={arbitre.federation || undefined}
-    avatarInitials={initials(arbitre.nomComplet)} avatarUrl={arbitre.avatarUrl} status={arbitre.statut}
+    birthDate={arbitre.dateNaissance}
+    avatarInitials={actorInitials(arbitre.nomComplet, "AR")} avatarUrl={arbitre.avatarUrl} status={arbitre.statut}
+    summaryItems={[
+      { label: "Fédération", value: arbitre.federation },
+      { label: "Grade", value: arbitre.grade },
+      { label: "ID fédéral", value: arbitre.idFederal, mono: true },
+    ]}
     onEdit={() => setOpen(true)}
-    generalContent={<div className="grid gap-6 md:grid-cols-2">
-      <ActorInfoCard title="Identité" icon={User} fields={[
+    generalContent={<div className="min-w-0 space-y-6">
+      <ActorFieldSection id="identite" title="Identité" icon={User} fields={[
         { label: "Nom complet", value: arbitre.nomComplet },
-        { label: "Sexe", value: arbitre.sexe },
-        { label: "Date de naissance", value: arbitre.dateNaissance },
-        { label: "Âge", value: age === null ? "—" : `${age} ans` },
+        { label: "Sexe", value: formatActorSex(arbitre.sexe) },
+        { label: "Date de naissance", value: formatActorDate(arbitre.dateNaissance) },
+        { label: "Âge", value: age === null ? "Non renseigné" : `${age} ans` },
         { label: "Lieu de naissance", value: arbitre.lieuNaissance },
         { label: "Nationalité", value: arbitre.nationalite },
-        { label: "Grade", value: arbitre.grade },
-        { label: "Date d’affiliation", value: arbitre.dateAffiliation },
       ]} />
-      <ActorInfoCard title="Contact" icon={Contact} fields={[
+      <ActorFieldSection id="coordonnees" title="Coordonnées" icon={Contact} borderTop fields={[
         { label: "Téléphone", value: arbitre.telephone },
         { label: "E-mail", value: arbitre.email },
-        { label: "Adresse", value: arbitre.adresse },
+        { label: "Adresse", value: arbitre.adresse, fullWidth: true },
       ]} />
-      <ActorInfoCard title="Identifiants" icon={Fingerprint} fields={[
-        { label: "ID national", value: arbitre.idNational },
-        { label: "ID fédéral", value: arbitre.idFederal },
-        { label: "ID international", value: arbitre.idInternational },
+      <ActorFieldSection id="identifiants" title="Identifiants" icon={Fingerprint} borderTop fields={[
+        { label: "ID national", value: arbitre.idNational, mono: true },
+        { label: "ID fédéral", value: arbitre.idFederal, mono: true },
+        { label: "ID international", value: arbitre.idInternational, mono: true },
+      ]} />
+      <ActorFieldSection id="rattachement" title="Rattachement sportif et qualification" icon={Building2} borderTop fields={[
         { label: "Fédération", value: arbitre.federation },
+        { label: "Grade", value: arbitre.grade },
+        { label: "Date d’affiliation", value: formatActorDate(arbitre.dateAffiliation) },
       ]} />
-      <ActorInfoCard title="Observations" icon={Info} fields={[{ label: "Remarques", value: arbitre.observations || "Aucune observation enregistrée." }]} />
     </div>}
-    documents={<ActorPassportCard actorType="arbitres" actorId={arbitre.id} number={arbitre.numeroPasseport} issued={arbitre.dateDelivrancePasseport} expires={arbitre.dateExpirationPasseport} url={arbitre.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setArbitre(current => ({ ...current, urlPasseport: url })); router.refresh() }} />}
+    documents={<ActorPassportCard actorType="arbitres" actorId={arbitre.id} number={arbitre.numeroPasseport} issued={arbitre.dateDelivrancePasseport} expires={arbitre.dateExpirationPasseport} url={arbitre.urlPasseport} identityFields={identityFields} onUploaded={(url) => { setArbitre((current) => ({ ...current, urlPasseport: url })); router.refresh() }} />}
     additionalSections={activitySections(arbitre.id)}
+    observations={<ActorFieldSection id="observations" title="Informations complémentaires" icon={Info} borderTop fields={[{ label: "Observations", value: shownValue(arbitre.observations, "Non renseignée"), multiline: true, fullWidth: true }]} />}
   />
     <Sheet open={canWrite && open} onOpenChange={setOpen}><SheetContent className="w-full overflow-y-auto sm:max-w-2xl"><SheetHeader><SheetTitle>Modifier l’arbitre</SheetTitle><SheetDescription>Le grade est alimenté par le référentiel GRADES_ARBITRE.</SheetDescription></SheetHeader><ArbitreFields form={form} update={update} federations={federations} grades={grades} pick={pick} /><SheetFooter><Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button><Button disabled={saving} onClick={save}>{saving ? "Enregistrement..." : "Enregistrer"}</Button></SheetFooter></SheetContent></Sheet></>
 }
 
 const activitySections = (actorId: string) => [
-  { id: "equipes-nationales", label: "Équipes nationales", content: <ActorNationalTeams actorId={actorId} /> },
-  { id: "activites", label: "Activités", content: <ActorActivities actorId={actorId} /> },
+  { id: "equipes-nationales", label: "Équipes nationales", icon: Shield, content: <ActorNationalTeams actorId={actorId} /> },
+  { id: "activites", label: "Activités", icon: CalendarDays, content: <ActorActivities actorId={actorId} /> },
 ]
