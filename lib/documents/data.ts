@@ -92,9 +92,9 @@ export async function getDocumentReferences(selection: { entityTypes?: readonly 
 }
 
 async function validateReferences(row: ReturnType<typeof validateDocumentInput>) {
-  const references = await getDocumentReferences({ entityTypes: row.type_entite_liee ? [row.type_entite_liee as DocumentEntityType] : [] })
+  const references = await getDocumentReferences({ entityTypes: row.type_entite_liee && row.id_entite_liee ? [row.type_entite_liee as DocumentEntityType] : [] })
   if (references.hasDocumentTypeReferential && !references.documentTypes.some((type) => type.id === row.id_type_document)) throw new Error("Type de document inconnu.")
-  if (row.type_entite_liee) {
+  if (row.type_entite_liee && row.id_entite_liee) {
     const options = references.entities[row.type_entite_liee as DocumentEntityType]
     if (!options.some((option) => option.id === row.id_entite_liee)) throw new Error("Objet lié introuvable.")
   }

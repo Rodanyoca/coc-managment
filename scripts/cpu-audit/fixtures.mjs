@@ -10,7 +10,7 @@ export async function documentsModule(root, rows) {
   const forbidden = () => { throw new Error('Write forbidden in this offline fixture') }
   const empty = name => async () => { state.referenceCalls.push(name); return state.referenceValues?.[name] ?? [] }
   const namespace = await loadServerModule(root, 'lib/documents/data.ts', {
-    '@/lib/google/sheets': { appendSheetRow: async input => { if(!state.allowWrites) return forbidden();state.writes.push(input) }, updateSheetCells: forbidden, getSheetRows: async options => { state.sheetCalls.push(options); if (state.failSheet) throw new Error('Sheets offline'); return rows }, getSheetHeaders: async () => state.failHeaders ? [] : documentHeaders },
+    '@/lib/google/sheets': { appendSheetRow: async input => { if(!state.allowWrites) return forbidden();state.writes.push(input) }, updateSheetCells: async input => { if(!state.allowWrites) return forbidden();state.writes.push(input) }, getSheetRows: async options => { state.sheetCalls.push(options); if (state.failSheet) throw new Error('Sheets offline'); return rows }, getSheetHeaders: async () => state.failHeaders ? [] : documentHeaders },
     '@/lib/google/drive': { deleteDriveFile: forbidden, uploadPrivateFileToDrive: forbidden, getDriveFileSize: async id => { state.sizeCalls.push(id); if (state.failSize) throw new Error('Drive offline'); return String(1000 + Number(id.replace('FILE', ''))) } },
     '@/lib/federations/config': { getReferentialSpreadsheetId: () => 'REF-SYNTHETIC' },
     '@/lib/federations/options': { getFederationOptions: empty('federations') },

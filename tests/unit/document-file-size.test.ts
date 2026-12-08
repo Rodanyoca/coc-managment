@@ -19,6 +19,6 @@ test("affiche la taille dans la liste, le stockage total et la fiche", async () 
     readFile(new URL("../../app/dashboard/documents/[id]/document-detail-client.tsx", import.meta.url), "utf8"),
   ])
   assert.match(list, /<TableHead>Taille<\/TableHead>/)
-  assert.match(list, /\["Stockage",formatSize\(String\(storage\)\)\]/)
+  assert.match(list, /Stockage\s*:\s*\{formatSize\(String\(filteredStorage\)\)\}/)
   assert.match(detail, /\["Taille", formatSize\(document\.taille\)\]/)
 })

@@ -14,7 +14,7 @@ export function validateDocumentInput(input: Record<string, unknown>) {
   }
   if (!row.nom_document) throw new Error("Le nom du document est obligatoire.")
   if (!row.id_type_document) throw new Error("Le type de document est obligatoire.")
-  if (!!row.type_entite_liee !== !!row.id_entite_liee) throw new Error("Le type de rattachement et l’objet lié doivent être renseignés ensemble.")
+  if (row.id_entite_liee && !row.type_entite_liee) throw new Error("La catégorie de rattachement est obligatoire lorsqu’un objet lié est précisé.")
   if (row.type_entite_liee && !DOCUMENT_ENTITY_TYPES.includes(row.type_entite_liee as DocumentEntityType)) throw new Error("Type de rattachement non pris en charge.")
   return row
 }
