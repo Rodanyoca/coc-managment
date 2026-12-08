@@ -27,7 +27,7 @@ async function fixture() {
 
 test('pending module lookup covers descendants without disabling federation-specific settings', async () => {
   const { getComingSoonModule: lookup } = await loadServerModule(root, 'lib/navigation/coming-soon.ts', {})
-  for (const id of ['competitions', 'equipes-nationales', 'parametres']) {
+  for (const id of ['activites', 'competitions', 'equipes-nationales', 'parametres']) {
     assert.equal(lookup(`/dashboard/${id}`)?.id, id)
     assert.equal(lookup(`/dashboard/${id}/EXAMPLE/modifier`)?.id, id)
     assert.equal(lookup(`/api/${id}/EXAMPLE`)?.id, id)
@@ -38,7 +38,7 @@ test('pending module lookup covers descendants without disabling federation-spec
 
 test('authorized direct pages are rewritten to Coming soon, while active modules remain reachable', async () => {
   const f = await fixture()
-  for (const id of ['competitions', 'equipes-nationales', 'parametres']) {
+  for (const id of ['activites', 'competitions', 'equipes-nationales', 'parametres']) {
     const response = await f.invoke(`/dashboard/${id}/EXAMPLE`)
     assert.equal(response.kind, 'rewrite')
     assert.equal(new URL(response.url).pathname, '/dashboard/a-venir')
@@ -49,13 +49,13 @@ test('authorized direct pages are rewritten to Coming soon, while active modules
 
 test('pending APIs block both reads and writes before a business handler can run', async () => {
   const f = await fixture()
-  for (const id of ['competitions', 'equipes-nationales', 'parametres']) for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
+  for (const id of ['activites', 'competitions', 'equipes-nationales', 'parametres']) for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
     const response = await f.invoke(`/api/${id}/EXAMPLE`, { method })
     assert.equal(response.kind, 'json')
     assert.equal(response.status, 503)
     assert.equal(response.body.code, 'MODULE_COMING_SOON')
   }
-  assert.equal(f.state.authorizations, 12)
+  assert.equal(f.state.authorizations, 16)
 })
 
 test('Coming soon never bypasses authentication or authorization', async () => {

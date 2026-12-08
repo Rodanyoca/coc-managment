@@ -26,7 +26,7 @@ export default async function DashboardPage() {
     loaders: [
       () => canReadSport ? loadFederationDashboardBundle() : Promise.resolve(undefined),
       () => canReadSport ? loadActorsDashboardStats() : Promise.resolve(undefined),
-      () => canReadAdministration ? loadActivitiesDashboardStats() : Promise.resolve(undefined),
+      () => canReadAdministration && !getComingSoonModule("/dashboard/activites") ? loadActivitiesDashboardStats() : Promise.resolve(undefined),
       () => canReadSport && !getComingSoonModule("/dashboard/competitions") ? loadCompetitionsDashboardStats() : Promise.resolve(undefined),
       () => canReadSport && !getComingSoonModule("/dashboard/equipes-nationales") ? loadNationalTeamsDashboardStats() : Promise.resolve(undefined),
       () => canReadAdministration ? loadDocumentsDashboardStats() : Promise.resolve(undefined),
