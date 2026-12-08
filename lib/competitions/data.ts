@@ -95,15 +95,25 @@ async function getOptions(sheetName: string, idColumn: string, labelColumn: stri
 
 export async function getNationalTeams(): Promise<{ teams: NationalTeamOption[]; available: boolean }> {
   const [rows, references] = await Promise.all([getCentralNationalTeams(), getNationalTeamReferences()])
-  const teams = rows.map((row) => ({
-    id: row.id_equipe_nationale,
-    label: row.nom_equipe_nationale || row.id_equipe_nationale,
-    federationId: row.id_federation,
-    federation: references.federations.find((item) => item.id === row.id_federation)?.label || row.id_federation,
-    sportId: row.id_sport,
-    sport: references.sports.find((item) => item.id === row.id_sport)?.label || row.id_sport,
-    discipline: references.disciplines.find((item) => item.id === row.id_discipline)?.label || row.id_discipline,
-  }))
+  const fedMap = new Map(references.federations.map((item) => [item.id, item]))
+  const sportMap = new Map(references.sports.map((item) => [item.id, item.label]))
+  const teams = rows.map((row) => {
+    const fedIds = row.federation_ids || []
+    const fedLabels = fedIds.map((id) => fedMap.get(id)?.label || id)
+    const sportIds = [...new Set(fedIds.map((id) => fedMap.get(id)?.parentId || "").filter(Boolean))]
+    const sportLabels = sportIds.map((id) => sportMap.get(id) || id)
+    return {
+      id: row.id_equipe_nationale,
+      label: row.nom_equipe_nationale || row.id_equipe_nationale,
+      competitionId: row.id_competition,
+      federationId: fedIds.length === 1 ? fedIds[0] : "",
+      federationIds: fedIds,
+      federation: fedLabels.join(", "),
+      sportId: sportIds.length === 1 ? sportIds[0] : "",
+      sport: sportLabels.join(", "),
+      discipline: row.id_discipline ? references.disciplines.find((item) => item.id === row.id_discipline)?.label || row.id_discipline : "",
+    }
+  })
   return { teams: teams.sort((a, b) => a.label.localeCompare(b.label, "fr")), available: true }
 }
 
@@ -223,7 +233,7 @@ export async function getCampaignEngagements(filters: { competitionId?: string; 
   const programMap = new Map(programs.map((row) => [row.id_programme_competition, row])), campaignMap = new Map(campaigns.map((row) => [row.id_campagne, row])), teamMap = new Map(teams.map((row) => [row.id_equipe_nationale, row]))
   return engagements.filter((row) => clean(row.id_engagement_campagne) && (!filters.competitionId || programMap.get(clean(row.id_programme_competition))?.id_competition === filters.competitionId) && (!filters.teamId || clean(campaignMap.get(row.id_campagne)?.id_equipe_nationale) === filters.teamId)).map((row) => {
     const campaign = campaignMap.get(row.id_campagne), team = teamMap.get(campaign?.id_equipe_nationale || "")
-    return { ...Object.fromEntries(TEAM_SHEET_HEADERS.map((header) => [header, clean(row[header])])), id_equipe_nationale: clean(campaign?.id_equipe_nationale), nom_equipe_nationale: clean(team?.nom_equipe_nationale), nom_campagne: clean(campaign?.nom_campagne), id_federation_responsable: clean(team?.id_federation) } as CampaignEngagement
+    return { ...Object.fromEntries(TEAM_SHEET_HEADERS.map((header) => [header, clean(row[header])])), id_equipe_nationale: clean(campaign?.id_equipe_nationale), id_competition_delegation: clean(team?.id_competition), nom_equipe_nationale: clean(team?.nom_equipe_nationale), nom_campagne: clean(campaign?.nom_campagne), id_federation_responsable: clean(row.id_federation_source), federation_ids: team?.federation_ids || [], campaign_missing: !campaign, team_missing: Boolean(campaign && !team) } as CampaignEngagement
   })
 }
 
@@ -233,20 +243,21 @@ export async function getEngagementReferences() {
     getSheetRows({ sheetName: "STATUTS_ENGAGEMENT_PROGRAMME", spreadsheetId: getReferentialSpreadsheetId() }), getFederationOptions(), getCentralNationalTeams(),
   ])
   const teamMap = new Map(teams.map((row) => [row.id_equipe_nationale, row]))
-  return { campaigns: campaigns.filter((row) => row.id_campagne).map((row) => { const team = teamMap.get(row.id_equipe_nationale); return { id: row.id_campagne, label: row.nom_campagne || row.id_campagne, teamId: row.id_equipe_nationale, teamName: team?.nom_equipe_nationale || row.id_equipe_nationale, federationId: team?.id_federation || "", dateStart: row.date_debut || "", dateEnd: row.date_fin || "", status: row.id_statut_campagne || row.statut } }), statuses: statuses.filter((row) => row.id_statut_engagement).map((row) => ({ id: row.id_statut_engagement, label: row.nom_statut_engagement || row.id_statut_engagement })), federations: federations.map((row) => ({ id: row.id, label: row.sigle || row.nom })) }
+  return { campaigns: campaigns.filter((row) => row.id_campagne).map((row) => { const team = teamMap.get(row.id_equipe_nationale); const fedIds = team?.federation_ids || []; return { id: row.id_campagne, label: row.nom_campagne || row.id_campagne, teamId: row.id_equipe_nationale, teamName: team?.nom_equipe_nationale || row.id_equipe_nationale, competitionId: team?.id_competition || "", federationId: fedIds.length === 1 ? fedIds[0] : "", federationIds: fedIds, dateStart: row.date_debut || "", dateEnd: row.date_fin || "", status: row.id_statut_campagne || row.statut } }), statuses: statuses.filter((row) => row.id_statut_engagement).map((row) => ({ id: row.id_statut_engagement, label: row.nom_statut_engagement || row.id_statut_engagement })), federations: federations.map((row) => ({ id: row.id, label: row.sigle || row.nom })) }
 }
 
 async function prepareEngagement(competitionId: string, input: Record<string, unknown>, immutable?: { id_programme_competition: string; id_campagne: string }) {
   const row = validateEngagementInput({ ...input, ...immutable })
-  const [competition, programs, references, teams] = await Promise.all([getCompetition(competitionId), getCompetitionPrograms(competitionId), getEngagementReferences(), getCentralNationalTeams()])
+  const [competition, programs, references, teams] = await Promise.all([getCompetition(competitionId), getCompetitionPrograms(competitionId), getEngagementReferences(), getCentralNationalTeams({ fresh: true })])
   if (!competition) throw new Error("Compétition introuvable.")
   const program = programs.find((item) => item.id_programme_competition === row.id_programme_competition); if (!program) throw new Error("Programme étranger à la compétition.")
   const campaign = references.campaigns.find((item) => item.id === row.id_campagne); if (!campaign) throw new Error("Campagne introuvable.")
-  const team = teams.find((item) => item.id_equipe_nationale === campaign.teamId); if (!team) throw new Error("Équipe nationale de la campagne introuvable.")
+  const team = teams.find((item) => item.id_equipe_nationale === campaign.teamId); if (!team) throw new Error("Délégation de la campagne introuvable.")
+  if (team.id_competition && team.id_competition !== competitionId) throw new Error("Cette campagne appartient à une délégation constituée pour une autre compétition.")
   if (!references.statuses.some((item) => item.id === row.id_statut_engagement) || !ENGAGEMENT_STATUSES.includes(row.id_statut_engagement as (typeof ENGAGEMENT_STATUSES)[number])) throw new Error("Statut d’engagement inconnu.")
-  const start = program.date_debut || competition.date_debut, end = program.date_fin || competition.date_fin
-  if ((campaign.dateEnd && campaign.dateEnd < start) || (end && campaign.dateStart > end)) throw new Error("La campagne est hors de la période du programme.")
-  if (row.date_engagement < start || (end && row.date_engagement > end)) throw new Error("La date d’engagement est hors de la période du programme.")
+  const end = program.date_fin || competition.date_fin
+  if (end && campaign.dateStart && campaign.dateStart > end) throw new Error("La campagne commence après la fin du programme.")
+  if (end && row.date_engagement > end) throw new Error("La date d’engagement est postérieure à la fin du programme.")
   return row
 }
 
@@ -290,7 +301,7 @@ export async function getCompetitionParticipants(competitionId:string, fresh=fal
   const engagementMap=new Map(engagements.map(row=>[row.id_engagement_campagne,row])), campaignMap=new Map(campaigns.map(row=>[row.id_campagne,row])), teamMap=new Map(teams.map(row=>[row.id_equipe_nationale,row]))
   const sportMap=new Map((references.sports||[]).map(row=>[row.id,row.label])), assignmentMap=new Map(assignments.map(row=>[row.id_affectation_staff,row])), roleMap=new Map(roles.map(row=>[row.id_role_staff,row.nom_role_staff||row.id_role_staff]))
   const actorMap=new Map<string,string>(actorGroups.flatMap(([type,actors])=>actors.map(actor=>[`${type}:${actor.id}`,actor.label] as [string,string])))
-  return participants.map(row=>{const engagement=engagementMap.get(row.id_engagement_campagne),campaign=campaignMap.get(engagement?.id_campagne||""),team=teamMap.get(campaign?.id_equipe_nationale||""),assignment=assignmentMap.get(row.id_affectation_staff),sportId=team?.id_sport||"NON_RENSEIGNE";return {...row,actor_label:actorMap.get(`${row.id_type_acteur}:${row.id_acteur_coc}`)||row.athlete_label||row.id_acteur_coc,sport_id:sportId,sport_label:sportMap.get(sportId)||team?.id_sport||"Sport non renseigné",actor_type_label:ACTOR_TYPE_LABELS[row.id_type_acteur]||row.id_type_acteur,role_label:roleMap.get(assignment?.id_role_staff||"")||assignment?.id_role_staff||"",campaign_label:engagement?.nom_campagne||campaign?.nom_campagne||engagement?.id_campagne||""}})
+  return participants.map(row=>{const engagement=engagementMap.get(row.id_engagement_campagne),campaign=campaignMap.get(engagement?.id_campagne||""),team=teamMap.get(campaign?.id_equipe_nationale||""),assignment=assignmentMap.get(row.id_affectation_staff),sportId=team?.id_sport||"NON_RENSEIGNE",campaignMissing=Boolean(engagement?.campaign_missing||(!campaign&&engagement?.id_campagne));return {...row,actor_label:actorMap.get(`${row.id_type_acteur}:${row.id_acteur_coc}`)||row.athlete_label||row.id_acteur_coc,sport_id:sportId,sport_label:sportMap.get(sportId)||team?.id_sport||"Sport non renseigné",actor_type_label:ACTOR_TYPE_LABELS[row.id_type_acteur]||row.id_type_acteur,role_label:roleMap.get(assignment?.id_role_staff||"")||assignment?.id_role_staff||"",campaign_label:campaignMissing?`Référence introuvable (${engagement?.id_campagne||"campagne"})`:engagement?.nom_campagne||campaign?.nom_campagne||engagement?.id_campagne||"Référence introuvable"}})
 }
 
 export async function getCocParticipantReferences(actorType?:string) {
@@ -307,12 +318,12 @@ export async function createCocParticipant(competitionId:string,input:Record<str
   if(!engagementId||!actorId||!dateStart)throw new Error("L’engagement, l’acteur et la date de début sont obligatoires.")
   if(dateEnd&&dateEnd<dateStart)throw new Error("La date de fin doit être postérieure à la date de début.")
   const [engagements,actors,participantRows,assignmentRows,statusRows]=await Promise.all([getCampaignEngagements({competitionId,fresh:true}),getActors(type,{fresh:true}),getSheetRows({sheetName:"PARTICIPATIONS_ACTEURS_COMPETITION",spreadsheetId:getCompetitionsSpreadsheetId(),bypassCache:true}),getSheetRows({sheetName:"AFFECTATIONS_STAFF",spreadsheetId:getNationalTeamsSpreadsheetId(),bypassCache:true}),getSheetRows({sheetName:"STATUTS_PARTICIPATION_ATHLETE",spreadsheetId:getReferentialSpreadsheetId()})])
-  const engagement=engagements.find(row=>row.id_engagement_campagne===engagementId);if(!engagement)throw new Error("Engagement étranger à la compétition.")
+  const engagement=engagements.find(row=>row.id_engagement_campagne===engagementId);if(!engagement)throw new Error("Engagement étranger à la compétition.");if(engagement.campaign_missing||engagement.team_missing||!engagement.id_equipe_nationale)throw new Error("Impossible d’ajouter un participant : la campagne ou l’équipe nationale liée à cet engagement est introuvable.")
   if(!actors.some(row=>row.id===actorId))throw new Error("Acteur introuvable ou type incohérent.")
   if(dateStart<engagement.date_engagement)throw new Error("La date de début est antérieure à la date d’engagement.")
   const duplicate=participantRows.find(row=>row.id_engagement_campagne===engagementId&&row.id_acteur_coc===actorId&&row.id_type_acteur===type);if(duplicate)return (await getCompetitionParticipants(competitionId,true)).find(row=>row.id_participation_acteur===duplicate.id_participation_acteur)
   let assignment=assignmentRows.find(row=>row.id_campagne===engagement.id_campagne&&row.id_acteur_coc===actorId&&row.id_type_acteur===type)
-  if(!assignment){if(type!=="ARBITRE"&&!roleId)throw new Error("Le rôle est obligatoire pour ce type d’acteur.");assignment={id_affectation_staff:nextId(assignmentRows.map(row=>row.id_affectation_staff),"AFF"),id_campagne:engagement.id_campagne,id_acteur_coc:actorId,id_type_acteur:type,id_role_staff:roleId,date_debut:dateStart,date_fin:dateEnd,observation};await appendSheetRow({sheetName:"AFFECTATIONS_STAFF",spreadsheetId:getNationalTeamsSpreadsheetId(),row:assignment})}
+  if(!assignment){if(type!=="ARBITRE"&&!roleId)throw new Error("Le rôle est obligatoire pour ce type d’acteur.");const teamSelections=await getSheetRows({sheetName:"SELECTIONS_EQUIPES_NATIONALES",spreadsheetId:getNationalTeamsSpreadsheetId(),bypassCache:true}).catch(()=>[]);const matchedSelection=teamSelections.find(row=>clean(row.id_equipe_nationale)===engagement.id_equipe_nationale&&clean(row.id_acteur)===actorId);assignment={id_affectation_staff:nextId(assignmentRows.map(row=>row.id_affectation_staff),"AFF"),id_campagne:engagement.id_campagne,id_acteur_coc:actorId,id_type_acteur:type,id_role_staff:roleId,date_debut:dateStart,date_fin:dateEnd,observation,id_equipe_nationale:engagement.id_equipe_nationale,id_selection_equipe:clean(matchedSelection?.id_selection_equipe)};await appendSheetRow({sheetName:"AFFECTATIONS_STAFF",spreadsheetId:getNationalTeamsSpreadsheetId(),row:assignment})}
   const participantStatus=statusRows.find(row=>row.id_statut_participation==="PARTICIPANT")?.id_statut_participation||statusRows.find(row=>row.id_statut_participation)?.id_statut_participation;if(!participantStatus)throw new Error("Statut initial de participation indisponible.")
   const physical={id_participation_acteur:nextId(participantRows.map(row=>row.id_participation_acteur),"PAR"),id_engagement_campagne:engagementId,id_acteur_coc:actorId,id_type_acteur:type,id_selection:"",id_affectation_staff:assignment.id_affectation_staff,id_statut_participation:participantStatus,date_statut:dateStart,id_participation_remplacement:"",observation}
   await appendSheetRow({sheetName:"PARTICIPATIONS_ACTEURS_COMPETITION",spreadsheetId:getCompetitionsSpreadsheetId(),row:physical})
@@ -323,6 +334,7 @@ export async function getParticipationReferences(){const [statuses,selections]=a
 
 async function prepareParticipation(competitionId:string,input:Record<string,unknown>,immutable?:{id_engagement_campagne:string;id_selection:string}){
   const row=validateAthleteParticipationInput({...input,...immutable}),[engagements,refs]=await Promise.all([getCampaignEngagements({competitionId}),getParticipationReferences()]),engagement=engagements.find((item)=>item.id_engagement_campagne===row.id_engagement_campagne);if(!engagement)throw new Error("Engagement étranger à la compétition.")
+  if(engagement.campaign_missing||engagement.team_missing)throw new Error("Impossible d’enregistrer une participation : la campagne ou l’équipe nationale liée à cet engagement est introuvable.")
   const selection=refs.selections.find((item)=>item.id_selection===row.id_selection);if(!selection||selection.id_campagne!==engagement.id_campagne)throw new Error("La sélection n’appartient pas à la campagne engagée.")
   if(!refs.statuses.some((item)=>item.id===row.id_statut_participation))throw new Error("Statut de participation absent du référentiel.")
   if(row.id_selection_remplacement){const replacement=refs.selections.find((item)=>item.id_selection===row.id_selection_remplacement);if(!replacement||replacement.id_campagne!==selection.id_campagne||replacement.id_statut_selection!=="REMPLACANT")throw new Error("La sélection remplaçante est invalide.")}

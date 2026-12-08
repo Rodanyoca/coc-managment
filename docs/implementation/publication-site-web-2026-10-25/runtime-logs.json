@@ -1,0 +1,23 @@
+{
+    "since":  "2026-10-25T17:56:00Z",
+    "until":  "2026-10-25T17:56:34Z",
+    "exitCode":  0,
+    "records":  1,
+    "summary":  [
+                    {
+                        "type":  "summary",
+                        "recordsReturned":  0,
+                        "timeRange":  {
+                                          "start":  "2026-10-25T17:56:00.000Z",
+                                          "end":  "2026-10-25T17:56:34.000Z"
+                                      },
+                        "pagination":  {
+                                           "hasMore":  false,
+                                           "next":  null
+                                       },
+                        "excludedIntervals":  [
+
+                                              ]
+                    }
+                ]
+}

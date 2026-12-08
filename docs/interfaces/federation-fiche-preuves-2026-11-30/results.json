@@ -1,0 +1,15 @@
+{
+  "viewports": [
+    1440,
+    1024,
+    390,
+    320
+  ],
+  "errors": [],
+  "requests": [
+    "GET /api/federations/contacts",
+    "GET /api/federations/contacts",
+    "GET /api/federations/contacts",
+    "GET /api/federations/contacts"
+  ]
+}

@@ -1,5 +1,10 @@
 import type { V1Row } from "@/lib/competitions/v1-model"
 
+const isAthleteType = (value: string) => {
+  const key = String(value ?? "").trim().toUpperCase()
+  return key === "TYPACT001" || key === "ATHLETE" || key === "ATHLETES"
+}
+
 export type AthleteTeamHistoryRow = {
   id_equipe_nationale: string
   nom_equipe_nationale: string
@@ -31,6 +36,7 @@ export type AthleteSportHistory = {
 
 type Graph = {
   EQUIPES_NATIONALES: V1Row<"EQUIPES_NATIONALES">[]
+  SELECTIONS_EQUIPES_NATIONALES?: V1Row<"SELECTIONS_EQUIPES_NATIONALES">[]
   CAMPAGNES_EQUIPES_NATIONALES: V1Row<"CAMPAGNES_EQUIPES_NATIONALES">[]
   SELECTIONS_ATHLETES: V1Row<"SELECTIONS_ATHLETES">[]
   PARTICIPATIONS_ACTEURS_COMPETITION: V1Row<"PARTICIPATIONS_ACTEURS_COMPETITION">[]
@@ -63,7 +69,21 @@ export function projectAthleteSportHistory(athleteId: string, graph: Graph, labe
   }
 
   const selections = graph.SELECTIONS_ATHLETES.filter((row) => row.id_athlete === athleteId)
+  const teamSelections = (graph.SELECTIONS_EQUIPES_NATIONALES || []).filter(
+    (row) => row.id_acteur === athleteId && isAthleteType(row.id_type_acteur),
+  )
   const teamsById = new Map<string, AthleteTeamHistoryRow>()
+  for (const selection of [...teamSelections].sort((a, b) => b.date_selection.localeCompare(a.date_selection))) {
+    const team = equipesById.get(selection.id_equipe_nationale)
+    if (team && !teamsById.has(team.id_equipe_nationale)) teamsById.set(team.id_equipe_nationale, {
+      id_equipe_nationale: team.id_equipe_nationale,
+      nom_equipe_nationale: team.nom_equipe_nationale,
+      role_equipe: "ATHLETE",
+      date_debut: selection.date_selection,
+      date_fin: "",
+      statut: labels.selections?.get(selection.id_statut_selection) || selection.id_statut_selection,
+    })
+  }
   for (const selection of [...selections].sort((a, b) => b.date_selection.localeCompare(a.date_selection))) {
     const campaign = campaignsById.get(selection.id_campagne)
     const team = campaign && equipesById.get(campaign.id_equipe_nationale)

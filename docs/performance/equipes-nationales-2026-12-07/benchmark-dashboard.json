@@ -1,0 +1,395 @@
+{
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "createdAt": "2026-12-07T21:29:53.283Z",
+    "metric": "process.cpuUsage user+system; not production Active CPU or latency",
+    "network": "offline; actual domain modules and Sheets adapter; Google SDK transport mocked; no credentials",
+    "rounds": 5,
+    "warmups": 2,
+    "sampleMinElapsedMs": 80,
+    "order": "AB/BA alternating",
+    "serialization": "outside CPU timing; measured separately as UTF-8 JSON bytes"
+  },
+  "sourceHashes": {
+    "lib/equipes-nationales/data.ts": {
+      "baseline": "28be4557144f0035dfb739abf1bd191adff1b5582347496bcd978d3a4ed78ef7",
+      "candidate": "df631f662650c41a017ad09405f4a56f9c844db2199cb3e24d09b670a574fa75"
+    },
+    "lib/equipes-nationales/dashboard.ts": {
+      "baseline": "4d317f1d5327050dac34fac9d2aa93e52c93e837898b1dda1884a7947b78ba2f",
+      "candidate": "4d317f1d5327050dac34fac9d2aa93e52c93e837898b1dda1884a7947b78ba2f"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 9.4,
+        "responseBytes": 884,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 47169,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 7.153846153846154,
+        "responseBytes": 884,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 47169,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 12.222222222222221,
+            "elapsedMs": 9.573155555555559,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 10.416666666666666,
+            "elapsedMs": 9.000675000000001,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 9.4,
+            "elapsedMs": 8.689589999999999,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 7.833333333333333,
+            "elapsedMs": 6.830516666666672,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 6.5,
+            "elapsedMs": 6.840350000000001,
+            "iterations": 12
+          }
+        ],
+        [
+          {
+            "cpuMs": 6.714285714285714,
+            "elapsedMs": 5.984835714285713,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 6,
+            "elapsedMs": 6.626100000000004,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 7.153846153846154,
+            "elapsedMs": 6.474676923076931,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 9.4,
+            "elapsedMs": 8.486460000000012,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 8.333333333333334,
+            "elapsedMs": 5.575833333333336,
+            "iterations": 15
+          }
+        ]
+      ],
+      "cpuReductionPercent": 23.895253682487727
+    },
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 31.2,
+        "responseBytes": 928,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 421356,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 31.25,
+        "responseBytes": 928,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 421356,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 23.76397499999996,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 45.37220000000002,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78.33333333333333,
+            "elapsedMs": 31.38916666666667,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 20.18470000000002,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31.2,
+            "elapsedMs": 19.81828000000005,
+            "iterations": 5
+          }
+        ],
+        [
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 37.42060000000007,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 52,
+            "elapsedMs": 39.241199999999935,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 27.25,
+            "elapsedMs": 22.12662499999999,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31.25,
+            "elapsedMs": 21.49087499999996,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 27.5,
+            "elapsedMs": 23.48767500000008,
+            "iterations": 4
+          }
+        ]
+      ],
+      "cpuReductionPercent": -0.1602564102564097
+    },
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 296.5,
+        "responseBytes": 972,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 4303945,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 289.5,
+        "responseBytes": 972,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 4303945,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 296.5,
+            "elapsedMs": 274.66984999999977,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 289,
+            "elapsedMs": 298.59200000000055,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 304.5,
+            "elapsedMs": 308.68274999999994,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 320.5,
+            "elapsedMs": 287.87194999999974,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 218.5,
+            "elapsedMs": 223.05069999999978,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 360,
+            "elapsedMs": 330.13004999999976,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 327.5,
+            "elapsedMs": 313.3445499999998,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 289.5,
+            "elapsedMs": 340.1827000000003,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 273.5,
+            "elapsedMs": 243.06484999999975,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 248.09105,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 2.360876897133224
+    }
+  ],
+  "concurrency": [
+    {
+      "scenario": "dashboard",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 109,
+        "elapsedMs": 92.38659999999982,
+        "googleReadRequests": 8,
+        "googleRanges": 21,
+        "sourceJsonBytes": 421356,
+        "logicalReads": 11,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 219,
+        "elapsedMs": 126.44750000000022,
+        "googleReadRequests": 8,
+        "googleRanges": 21,
+        "sourceJsonBytes": 421356,
+        "logicalReads": 11,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "dashboard",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 375,
+        "elapsedMs": 350.46650000000045,
+        "googleReadRequests": 22,
+        "googleRanges": 35,
+        "sourceJsonBytes": 422616,
+        "logicalReads": 88,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 516,
+        "elapsedMs": 465.0212999999985,
+        "googleReadRequests": 22,
+        "googleRanges": 35,
+        "sourceJsonBytes": 422616,
+        "logicalReads": 88,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "dashboard",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 671,
+        "elapsedMs": 489.6821,
+        "googleReadRequests": 38,
+        "googleRanges": 51,
+        "sourceJsonBytes": 424056,
+        "logicalReads": 176,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 611,
+        "elapsedMs": 518.4004000000004,
+        "googleReadRequests": 38,
+        "googleRanges": 51,
+        "sourceJsonBytes": 424056,
+        "logicalReads": 176,
+        "writes": 0
+      }
+    }
+  ],
+  "campaignCounts": []
+}

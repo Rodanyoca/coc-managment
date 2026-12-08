@@ -71,17 +71,17 @@ _Éviter_: Modèle récurrent, compétition par sport
 Déclinaison d’une compétition par épreuve, et éventuellement par catégorie d’âge et sexe. Il porte le contexte sportif dans lequel une campagne s’engage et un résultat est obtenu.
 _Éviter_: Nouvelle compétition, discipline recopiée
 
-**Équipe nationale**:
-Unité relativement stable rattachée à une fédération, un sport et, le cas échéant, une discipline, une catégorie d’âge et un sexe.
-_Éviter_: Sélection, campagne, délégation ponctuelle
+**Équipe nationale (Délégation de compétition COC)**:
+Délégation constituée pour une compétition et une saison précises (par exemple `TEAM LÉOPARD — JA ACCRA 2024`), regroupant une ou plusieurs fédérations représentées via `FEDERATIONS_EQUIPES_NATIONALES`. Les noms techniques `EQUIPES_NATIONALES` et `id_equipe_nationale` sont conservés dans le classeur.
+_Éviter_: Équipe permanente unique par fédération, délégation scindée par fédération
 
-**Campagne d’équipe nationale**:
-Mobilisation datée d’une équipe nationale pour un objectif déterminé. Elle contient les sélections d’athlètes et les affectations de staff.
-_Éviter_: Équipe nationale, compétition
+**Campagne de délégation**:
+Opération datée et localisée d’une délégation (préparation, stage, déplacement ou compétition) héritant de la saison de la délégation. Les participants (athlètes et encadrement) y sont affectés explicitement à partir des sélections initiales de la délégation (`SELECTIONS_EQUIPES_NATIONALES`).
+_Éviter_: Affectation automatique à toutes les campagnes, compétition
 
 **Engagement de campagne**:
-Relation temporelle et sourcée par laquelle une campagne d’équipe nationale est engagée dans un programme de compétition.
-_Éviter_: Participation de l’équipe permanente, rattachement compétition-équipe
+Relation temporelle par laquelle une campagne d’une délégation est engagée dans un programme appartenant à la compétition de référence de cette délégation.
+_Éviter_: Participation effective implicite, programme d’une autre compétition
 
 **Sélection d’athlète**:
 Décision datée de retenir ou d’écarter un athlète dans une campagne. Elle ne prouve jamais sa présence effective dans une compétition.

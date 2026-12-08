@@ -1,0 +1,9 @@
+{
+  "scenarios": [
+    "Les dix champs éditables sont transmis avec leurs valeurs et sans perte des autres champs"
+  ],
+  "errors": [],
+  "unexpectedApi": [],
+  "realWrites": 0,
+  "scope": "Actual components, synthetic data, mocked server dependencies and router"
+}

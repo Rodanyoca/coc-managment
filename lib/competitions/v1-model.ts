@@ -11,9 +11,12 @@ export const COMPETITION_V1_SHEETS = {
 
 export const TEAM_V1_SHEETS = {
   teams: "EQUIPES_NATIONALES",
+  teamFederations: "FEDERATIONS_EQUIPES_NATIONALES",
+  teamSelections: "SELECTIONS_EQUIPES_NATIONALES",
   campaigns: "CAMPAGNES_EQUIPES_NATIONALES",
   selections: "SELECTIONS_ATHLETES",
   staff: "AFFECTATIONS_STAFF",
+  evolutions: "EVOLUTIONS_EQUIPES_NATIONALES",
 } as const
 
 export const V1_HEADERS = {
@@ -25,10 +28,14 @@ export const V1_HEADERS = {
   MEMBRES_UNITES_PARTICIPANTES: ["id_membre_unite", "id_unite_participante", "id_participation_acteur", "role_membre", "observation"],
   RESULTATS: ["id_resultat", "id_resultat_logique", "numero_version", "id_resultat_precedent", "est_version_courante", "id_engagement_campagne", "id_programme_competition", "id_unite_participante", "date_resultat", "phase", "type_adversaire", "nom_adversaire", "pays_adversaire", "id_resultat_synthetique", "valeur_coc", "valeur_adversaire", "id_unite_mesure", "id_decision_resultat", "id_statut_resultat", "motif_correction", "observation"],
   MEDAILLES: ["id_medaille", "id_resultat_logique", "id_distinction", "date_obtention", "observation"],
-  EQUIPES_NATIONALES: ["id_equipe_nationale", "id_federation", "id_sport", "id_discipline", "nom_equipe_nationale", "id_categorie_age", "id_saison", "statut", "observation"],
-  CAMPAGNES_EQUIPES_NATIONALES: ["id_campagne", "id_equipe_nationale", "nom_campagne", "date_debut", "date_fin", "objectif", "id_statut_campagne", "observation"],
-  SELECTIONS_ATHLETES: ["id_selection", "id_campagne", "id_athlete", "id_poste", "id_categorie_poids", "id_grade_sportif", "date_selection", "id_statut_selection", "observation"],
-  AFFECTATIONS_STAFF: ["id_affectation_staff", "id_campagne", "id_acteur_coc", "id_type_acteur", "id_role_staff", "date_debut", "date_fin", "observation"],
+  // Modèle Délégations COC : EQUIPES_NATIONALES représente les délégations de compétition.
+  EQUIPES_NATIONALES: ["id_equipe_nationale", "id_saison", "nom_equipe_nationale", "statut", "observation", "id_competition"],
+  FEDERATIONS_EQUIPES_NATIONALES: ["id_rattachement_equipe", "id_equipe_nationale", "id_federation", "observation"],
+  SELECTIONS_EQUIPES_NATIONALES: ["id_selection_equipe", "id_equipe_nationale", "id_type_acteur", "id_acteur", "date_selection", "id_statut_selection", "observation", "id_federation"],
+  CAMPAGNES_EQUIPES_NATIONALES: ["id_campagne", "id_equipe_nationale", "nom_campagne", "date_debut", "date_fin", "objectif", "id_statut_campagne", "observation", "lieu", "id_saison", "id_discipline", "id_categorie_age", "id_sexe"],
+  SELECTIONS_ATHLETES: ["id_selection", "id_campagne", "id_athlete", "id_poste", "id_categorie_poids", "id_grade_sportif", "date_selection", "id_statut_selection", "observation", "id_selection_equipe"],
+  AFFECTATIONS_STAFF: ["id_affectation_staff", "id_campagne", "id_acteur_coc", "id_type_acteur", "id_role_staff", "date_debut", "date_fin", "observation", "id_equipe_nationale", "id_selection_equipe"],
+  EVOLUTIONS_EQUIPES_NATIONALES: ["id_evolution", "id_equipe_nationale", "id_saison", "nom_equipe_historique", "id_sport", "id_discipline", "id_categorie_age", "id_sexe", "statut_historique", "id_equipe_nationale_historique", "observation"],
 } as const
 
 type Headers = typeof V1_HEADERS

@@ -4,9 +4,10 @@ import {readFileSync} from "node:fs"
 import {validateAthleteParticipationInput} from "../../lib/competitions/validation.ts"
 import {selectionCampaignDateError,validateSelectionInput} from "../../lib/equipes-nationales/validation.ts"
 
-test("la période de campagne borne la date de sélection",()=>{
-  assert.equal(selectionCampaignDateError("2024-01-01","2024-01-02","2024-03-03"),"La sélection doit être datée entre le 2024-01-02 et le 2024-03-03.")
-  assert.equal(selectionCampaignDateError("2024-02-01","2024-01-02","2024-03-03"),"")
+test("une décision de mobilisation peut précéder le début de la campagne mais exige une date ISO",()=>{
+  assert.equal(selectionCampaignDateError("2024-01-01"),"")
+  assert.equal(selectionCampaignDateError("2024-02-01"),"")
+  assert.match(selectionCampaignDateError("01/01/2024"),/AAAA-MM-JJ/)
 })
 
 test("une sélection est valide sans participation",()=>{const row=validateSelectionInput({id_campagne:"CAM1",id_athlete:"ATH1",date_selection:"2028-06-01",id_statut_selection:"SELECTIONNE"});assert.equal(row.id_athlete,"ATH1")})

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { Activity, BadgeCheck, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, FileText, Flag, Globe2, Landmark, LayoutDashboard, Stethoscope, Trophy, UserCog, Users, type LucideIcon } from "lucide-react"
 import { useState } from "react"
 import { dashboardNavigation, visibleDashboardNavigation } from "@/lib/navigation/dashboard-navigation"
+import { getComingSoonModule } from "@/lib/navigation/coming-soon"
 import { cn } from "@/lib/utils"
 
 const icons = { dashboard: LayoutDashboard, landmark: Landmark, users: Users, trophy: Trophy, shield: Flag, calendar: Activity, file: FileText, globe: Globe2 }
@@ -13,6 +14,15 @@ const actorIcons: Record<string, LucideIcon> = { athletes: Users, entraineurs: U
 type NavigationItem = { name: string; href: string; icon: LucideIcon; prefetch?: boolean }
 
 function NavigationLink({ item, collapsed, pathname }: { item: NavigationItem; collapsed: boolean; pathname: string }) {
+  if (getComingSoonModule(item.href)) return <div
+    aria-disabled="true"
+    aria-label={`${item.name} — Coming soon`}
+    title={`${item.name} — Coming soon`}
+    className="flex cursor-default items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-muted opacity-60"
+  >
+    <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+    {!collapsed && <span className="min-w-0 flex-1"><span className="block">{item.name}</span><span className="text-[10px] font-normal">Coming soon</span></span>}
+  </div>
   const exact = item.href === "/dashboard" || item.href === "/dashboard/acteurs"
   const active = exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`)
   return <Link

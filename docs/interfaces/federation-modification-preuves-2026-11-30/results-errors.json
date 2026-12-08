@@ -1,0 +1,11 @@
+{
+  "scenarios": [
+    "Refus 400 : saisie conservée et panneau ouvert",
+    "Refus 403 : saisie conservée et panneau ouvert",
+    "Refus 503 : saisie conservée et panneau ouvert"
+  ],
+  "errors": [],
+  "unexpectedApi": [],
+  "realWrites": 0,
+  "scope": "Actual components, synthetic data, mocked server dependencies and router"
+}

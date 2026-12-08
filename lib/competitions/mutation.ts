@@ -13,12 +13,14 @@ import { UsersRepository } from "@/lib/users/repository"
 type MutationResult<T> = { row: T; objectId: string }
 type SportMutationBody = Record<string, unknown> & { id?: unknown; row?: Record<string, unknown> }
 
+const nowMs = () => (typeof performance !== "undefined" ? performance.now() : Date.now())
+
 export async function runSportMutation<T>(
   request: Request,
   meta: { action: string; typeObjet: string },
   operation: (body: SportMutationBody) => Promise<MutationResult<T>>,
 ) {
-  const startedAt = performance.now()
+  const startedAt = nowMs()
   const session = await getSession()
   if (!session) {
     const failure = apiErrorPayload(new Error("Authentification requise."), randomUUID(), 401)
@@ -46,7 +48,7 @@ export async function runSportMutation<T>(
     .update(`${session.idUser}|${request.method}|${request.url}|${await request.clone().text()}|${Math.floor(Date.now() / 30_000)}`)
     .digest("hex")
   const adapter = createGoogleUsersSheetsAdapter()
-  const processed = (await new UsersRepository(adapter).getAuditLog()).some((entry) => entry.requestId === requestId)
+  const processed = (await new UsersRepository(adapter).getAuditLog()).some((entry) => entry.requestId === requestId && entry.resultat === "SUCCES")
   if (processed) {
     const failure = apiErrorPayload(new Error("Cette requête a déjà été traitée."), requestId, 409)
     return NextResponse.json({ ...failure.payload, alreadyProcessed: true }, { status: failure.status })
@@ -55,19 +57,31 @@ export async function runSportMutation<T>(
   try {
     const body = await request.json() as SportMutationBody
     const result = await operation(body)
-    await writeAudit({ adapter, actorId: session.idUser, action: meta.action, typeObjet: meta.typeObjet, objectId: result.objectId, result: "SUCCES", requestId })
-    const duration = Math.round(performance.now() - startedAt)
+    // The business operation has committed: a logging failure must not report
+    // that the write failed and prompt the user to submit it again.
+    await writeAudit({ adapter, actorId: session.idUser, action: meta.action, typeObjet: meta.typeObjet, objectId: result.objectId, result: "SUCCES", requestId }).catch(() => {
+      console.error("Journalisation indisponible après mutation réussie", { requestId, action: meta.action, objectId: result.objectId })
+    })
+    const duration = Math.round(nowMs() - startedAt)
     return NextResponse.json(
       { ok: true, row: result.row, requestId, request_id: requestId, server_timing_ms: duration },
       { headers: { "x-request-id": requestId, "server-timing": `app;dur=${duration}` } },
     )
   } catch (error) {
-    const failure = apiErrorPayload(error, requestId)
+    const structured = error as { status?: number; code?: string; details?: Record<string, unknown> }
+    const failure = apiErrorPayload(error, requestId, structured?.status)
     await writeAudit({ adapter, actorId: session.idUser, action: meta.action, typeObjet: meta.typeObjet, result: "ECHEC", requestId, details: { message: failure.payload.message } }).catch(() => undefined)
-    const duration = Math.round(performance.now() - startedAt)
-    return NextResponse.json(failure.payload, {
-      status: failure.status,
-      headers: { "x-request-id": requestId, "server-timing": `app;dur=${duration}` },
-    })
+    const duration = Math.round(nowMs() - startedAt)
+    return NextResponse.json(
+      {
+        ...failure.payload,
+        ...(structured?.code ? { code: structured.code } : {}),
+        ...(structured?.details ? { details: structured.details } : {}),
+      },
+      {
+        status: failure.status,
+        headers: { "x-request-id": requestId, "server-timing": `app;dur=${duration}` },
+      },
+    )
   }
 }

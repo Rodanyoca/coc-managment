@@ -16,7 +16,7 @@ test('a failed source retains a display menu but never bypasses fresh authentica
     '@/lib/users/data': { getUserById: async () => { userReads++; if (offline) throw Error('Synthetic unavailable'); return revoked ? { ...user, sessionVersion: 2 } : user }, getAuthorizationsForUser: async () => { authorizationReads++; return assignments } },
   })
   const request = (route, method = 'GET') => { const url = new URL(route, 'https://example.invalid'); return { url: url.href, nextUrl: url, method, cookies: { get: name => name === 'coc_session' ? { value: 'synthetic-session' } : name === 'coc_navigation' && navigationCookie ? { value: navigationCookie } : undefined } } }
-  const allowed = await proxy(request('/dashboard/competitions'))
+  const allowed = await proxy(request('/dashboard/federations'))
   assert.equal(allowed.kind, 'next')
   assert(allowed.values.has('coc_navigation'))
   navigationCookie = allowed.values.get('coc_navigation')

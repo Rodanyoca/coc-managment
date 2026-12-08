@@ -8,6 +8,7 @@ import { getAuthorizationsForUser, getUserById } from "@/lib/users/data"
 import { authenticationFailurePath } from "@/lib/auth/failure-navigation"
 import { createNavigationSnapshot, NAVIGATION_COOKIE_NAME } from "@/lib/navigation/snapshot"
 import type { UserAuthorization } from "@/lib/users/types"
+import { getComingSoonModule } from "@/lib/navigation/coming-soon"
 
 function isPublicRoute(pathname: string, method = "GET") {
   return pathname === "/login" || pathname === "/service-indisponible" || pathname === "/api/auth/login" || (["GET", "HEAD"].includes(method) && /^\/api\/site-web\/media\/[a-z]+\/[^/]+\/[a-z_]+$/.test(pathname))
@@ -55,6 +56,15 @@ export async function proxy(request: NextRequest) {
     return authorizations
   } })
   if (!decision.allowed) return deny(request, decision.reason === "SOURCE_UNAVAILABLE" ? 503 : 403)
+  const pendingModule = getComingSoonModule(pathname)
+  if (pendingModule) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json({ error: "Coming soon", code: "MODULE_COMING_SOON", module: pendingModule.id }, { status: 503 })
+    }
+    const destination = new URL("/dashboard/a-venir", request.url)
+    destination.searchParams.set("module", pendingModule.id)
+    return NextResponse.rewrite(destination)
+  }
   const response = NextResponse.next()
   if (/^\/dashboard(?:\/|$)/.test(pathname)) {
     response.cookies.set(NAVIGATION_COOKIE_NAME, createNavigationSnapshot({ user: resolution.user, authorizations, sessionToken: token, expires: resolution.payload.exp, secret }), {

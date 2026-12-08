@@ -1,0 +1,65 @@
+{
+  "start": "2026-10-25T17:56:13.097Z",
+  "end": "2026-10-25T17:56:20.185Z",
+  "readyUtc": "2026-10-25T17:55:43.733Z",
+  "sha": "29f7149570924bdb116afa368b434efb912d8b1c",
+  "deployment": "dpl_2iDignCCnpFJwNiun1i17Vmv7sEE",
+  "results": [
+    {
+      "path": "/login",
+      "status": 200,
+      "expected": 200,
+      "pass": true,
+      "location": null
+    },
+    {
+      "path": "/dashboard/site-web",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "path": "/dashboard/site-web/actualites",
+      "status": 307,
+      "expected": 307,
+      "pass": true,
+      "location": "/login"
+    },
+    {
+      "path": "/api/site-web/actualites",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "location": null
+    },
+    {
+      "path": "/api/site-web/photos?galerie=verification-anonyme",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "location": null
+    },
+    {
+      "path": "/api/site-web/uploads",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "location": null
+    },
+    {
+      "path": "/api/users",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "location": null
+    },
+    {
+      "path": "/api/documents",
+      "status": 401,
+      "expected": 401,
+      "pass": true,
+      "location": null
+    }
+  ]
+}

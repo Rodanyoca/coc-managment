@@ -1,0 +1,40 @@
+{
+  "createdAt": "2026-12-07T21:31:44.990Z",
+  "node": "v24.16.0",
+  "results": [
+    {
+      "name": "cpu",
+      "command": "node --experimental-vm-modules --test tests/cpu/*.test.mjs",
+      "exitCode": 0,
+      "elapsedMs": 2533,
+      "log": "cpu-tests.log",
+      "tests": 91,
+      "pass": 91,
+      "fail": 0
+    },
+    {
+      "name": "unit",
+      "command": "node --experimental-vm-modules --test tests/unit/*.test.ts",
+      "exitCode": 1,
+      "elapsedMs": 10176,
+      "log": "unit-tests.log",
+      "tests": 368,
+      "pass": 353,
+      "fail": 15
+    },
+    {
+      "name": "typescript",
+      "command": "node node_modules/typescript/bin/tsc --noEmit --incremental false",
+      "exitCode": 0,
+      "elapsedMs": 32098,
+      "log": "typescript.log"
+    },
+    {
+      "name": "eslint",
+      "command": "node node_modules/eslint/bin/eslint.js lib/equipes-nationales/data.ts lib/equipes-nationales/dashboard.ts lib/equipes-nationales/campaign-counts.ts app/dashboard/equipes-nationales/[id]/page.tsx components/dashboard/national-team-campaigns.tsx",
+      "exitCode": 0,
+      "elapsedMs": 8221,
+      "log": "eslint.log"
+    }
+  ]
+}

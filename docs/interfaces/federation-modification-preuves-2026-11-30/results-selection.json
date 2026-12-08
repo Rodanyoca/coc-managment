@@ -1,0 +1,9 @@
+{
+  "scenarios": [
+    "Fiche : ouverture directe, contexte, sections, largeur et focus"
+  ],
+  "errors": [],
+  "unexpectedApi": [],
+  "realWrites": 0,
+  "scope": "Actual components, synthetic data, mocked server dependencies and router"
+}

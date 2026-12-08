@@ -29,7 +29,10 @@ export function competitionQuality(input: { competition: Competition; programs: 
   if (required.some((value) => !value)) issues.push(issue("COMPETITION_INCOMPLETE", "NON_RENSEIGNE", "general", "Des informations essentielles de la compétition ne sont pas renseignées.", "Compléter le nom, le type, la date de début et le statut.", true))
   if (input.eventsAvailable === false) issues.push(issue("EVENT_REFERENTIAL_EMPTY", "ABSENT", "programmes", "Le référentiel des épreuves est vide.", "Faire valider et renseigner les épreuves fédérales avant de créer un programme.", true))
   const programIds = new Set(programs.map((row) => row.id_programme_competition)), engagementIds = new Set(engagements.map((row) => row.id_engagement_campagne))
-  for (const row of engagements) if (!programIds.has(row.id_programme_competition)) issues.push(issue(`ENGAGEMENT_ORPHAN:${row.id_engagement_campagne}`, "ORPHELIN", "engagements", `L’engagement ${row.id_engagement_campagne} référence un programme inconnu.`, "Rétablir le programme référencé; aucune correction silencieuse n’est appliquée.", true))
+  for (const row of engagements) {
+    if (!programIds.has(row.id_programme_competition)) issues.push(issue(`ENGAGEMENT_ORPHAN:${row.id_engagement_campagne}`, "ORPHELIN", "engagements", `L’engagement ${row.id_engagement_campagne} référence un programme inconnu.`, "Rétablir le programme référencé; aucune correction silencieuse n’est appliquée.", true))
+    if (row.campaign_missing || row.team_missing) issues.push(issue(`ENGAGEMENT_CAMPAIGN_MISSING:${row.id_engagement_campagne}`, "ORPHELIN", "engagements", `L’engagement ${row.id_engagement_campagne} référence une campagne ou délégation introuvable (${row.id_campagne || "ID absent"}).`, "Rétablir la référence dans Équipes nationales avant toute écriture liée.", true))
+  }
   for (const row of participations) if (!engagementIds.has(row.id_engagement_campagne)) issues.push(issue(`PARTICIPATION_ORPHAN:${row.id_participation_athlete}`, "ORPHELIN", "participants", `La participation ${row.id_participation_athlete} référence un engagement inconnu.`, "Rétablir l’engagement ou corriger explicitement la relation.", true))
   for (const row of results) if (!engagementIds.has(row.id_engagement_campagne) || !programIds.has(row.id_programme_competition)) issues.push(issue(`RESULT_ORPHAN:${row.id_resultat}`, "ORPHELIN", "resultats", `Le résultat ${row.id_resultat} possède une relation programme/engagement inconnue.`, "Rétablir les relations avant toute correction du résultat.", true))
   const dated = engagements.filter((row) => row.date_engagement).length
@@ -38,13 +41,14 @@ export function competitionQuality(input: { competition: Competition; programs: 
 
 export function nationalTeamQuality(input: { team: NationalTeam; campaigns: NationalTeamCampaign[]; selections: AthleteSelection[]; members: NationalTeamMember[]; engagements: CampaignEngagement[]; sectionIssues?: DataQualityIssue[] }): DataQualityReport {
   const { team, campaigns, selections, members, engagements } = input, issues = [...(input.sectionIssues || [])]
-  const required = [team.nom_equipe_nationale, team.id_federation, team.id_sport, team.statut]
-  if (required.some((value) => !value)) issues.push(issue("TEAM_INCOMPLETE", "NON_RENSEIGNE", "general", "La fiche de l’équipe nationale est incomplète.", "Compléter le nom, la fédération, le sport et le statut.", true))
+  const hasFederations = Array.isArray(team.federation_ids) && team.federation_ids.length > 0
+  const required = [team.nom_equipe_nationale, team.id_saison, team.id_competition, team.statut, hasFederations ? "OK" : ""]
+  if (required.some((value) => !value)) issues.push(issue("TEAM_INCOMPLETE", "NON_RENSEIGNE", "general", "La fiche de la délégation est incomplète.", "Compléter la saison, la compétition de référence, le nom, le statut et au moins une fédération représentée.", true))
   const campaignIds = new Set(campaigns.map((row) => row.id_campagne))
-  for (const row of selections) if (!campaignIds.has(row.id_campagne)) issues.push(issue(`SELECTION_ORPHAN:${row.id_selection}`, "ORPHELIN", "selections", `La sélection ${row.id_selection} référence une campagne inconnue.`, "Rétablir la campagne avant de modifier la sélection.", true))
+  for (const row of selections) if (!campaignIds.has(row.id_campagne)) issues.push(issue(`SELECTION_ORPHAN:${row.id_selection}`, "ORPHELIN", "mobilisations", `L’affectation ${row.id_selection} référence une campagne inconnue.`, "Rétablir la campagne avant de modifier l’affectation.", true))
   for (const row of engagements) if (!campaignIds.has(row.id_campagne)) issues.push(issue(`ENGAGEMENT_CAMPAIGN_ORPHAN:${row.id_engagement_campagne}`, "ORPHELIN", "engagements", `L’engagement ${row.id_engagement_campagne} référence une campagne inconnue.`, "Rétablir la campagne avant de modifier l’engagement.", true))
   const datedMembers = members.filter((row) => row.date_debut).length
-  if (members.length && datedMembers < members.length) issues.push(issue("STAFF_PERIOD_INCOMPLETE", "NON_RENSEIGNE", "staff", "Certaines affectations du staff n’ont pas de date de début.", "Compléter les périodes des affectations concernées."))
+  if (members.length && datedMembers < members.length) issues.push(issue("STAFF_PERIOD_INCOMPLETE", "NON_RENSEIGNE", "staff", "Certaines affectations d’encadrement n’ont pas de date de début.", "Compléter les périodes des affectations concernées."))
   const dated = engagements.filter((row) => row.date_engagement).length
   return { completeness: percent(required.filter(Boolean).length, required.length), provenance: percent(dated, engagements.length), issues }
 }

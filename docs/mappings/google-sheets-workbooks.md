@@ -115,14 +115,19 @@ Classeur : **07_COMPETITIONS**. Variable : `GOOGLE_SHEETS_COMPETITIONS_SPREADSHE
 - **MEMBRES_UNITES_PARTICIPANTES** : `id_membre_unite`, `id_unite_participante`, `id_participation_acteur`, `role_membre`, `observation`
 - **MEDAILLES** : `id_medaille`, `id_resultat_logique`, `id_distinction`, `date_obtention`, `observation`
 
-## EQUIPES_NATIONALES â€” AUT-SPT
+## EQUIPES_NATIONALES — AUT-SPT (modèle Délégations de compétition COC — mise à jour du 7 décembre 2026)
 
 Classeur : **08_EQUIPES_NATIONALES**. Variable : `GOOGLE_SHEETS_EQUIPES_NATIONALES_SPREADSHEET_ID`.
+Les noms techniques `EQUIPES_NATIONALES` et `id_equipe_nationale` sont conservés dans le classeur, mais portent désormais des **délégations constituées pour une compétition et une saison précises**, regroupant une ou plusieurs fédérations via `FEDERATIONS_EQUIPES_NATIONALES`.
 
-- **EQUIPES_NATIONALES** : `id_equipe_nationale`, `id_federation`, `id_sport`, `id_discipline`, `nom_equipe_nationale`, `id_categorie_age`, `id_sexe`, `id_saison`, `statut`, `observation`
-- **CAMPAGNES_EQUIPES_NATIONALES** : `id_campagne`, `id_equipe_nationale`, `nom_campagne`, `date_debut`, `date_fin`, `objectif`, `id_statut_campagne`, `observation`
-- **SELECTIONS_ATHLETES** : `id_selection`, `id_campagne`, `id_athlete`, `id_poste`, `id_categorie_poids`, `id_grade_sportif`, `date_selection`, `id_statut_selection`, `observation`
-- **AFFECTATIONS_STAFF** : `id_affectation_staff`, `id_campagne`, `id_acteur_coc`, `id_type_acteur`, `id_role_staff`, `date_debut`, `date_fin`, `observation`
+- **EQUIPES_NATIONALES** : `id_equipe_nationale`, `id_saison`, `nom_equipe_nationale`, `statut`, `observation`, `id_competition`
+- **FEDERATIONS_EQUIPES_NATIONALES** : `id_rattachement_equipe`, `id_equipe_nationale`, `id_federation`, `observation`
+- **SELECTIONS_EQUIPES_NATIONALES** : `id_selection_equipe`, `id_equipe_nationale`, `id_type_acteur`, `id_acteur`, `date_selection`, `id_statut_selection`, `observation`, `id_federation`
+- **CAMPAGNES_EQUIPES_NATIONALES** : `id_campagne`, `id_equipe_nationale`, `nom_campagne`, `date_debut`, `date_fin`, `objectif`, `id_statut_campagne`, `observation`, `lieu`, `id_saison`, `id_discipline`, `id_categorie_age`, `id_sexe`
+- **SELECTIONS_ATHLETES** : `id_selection`, `id_campagne`, `id_athlete`, `id_poste`, `id_categorie_poids`, `id_grade_sportif`, `date_selection`, `id_statut_selection`, `observation`, `id_selection_equipe`
+- **AFFECTATIONS_STAFF** : `id_affectation_staff`, `id_campagne`, `id_acteur_coc`, `id_type_acteur`, `id_role_staff`, `date_debut`, `date_fin`, `observation`, `id_equipe_nationale`, `id_selection_equipe`
+- **EVOLUTIONS_EQUIPES_NATIONALES** *(legacy, hors parcours opérationnel)* : `id_evolution`, `id_equipe_nationale`, `id_saison`, `nom_equipe_historique`, `id_sport`, `id_discipline`, `id_categorie_age`, `id_sexe`, `statut_historique`, `id_equipe_nationale_historique`, `observation`
+- **MODELE_DELEGATIONS_COC** *(feuille documentaire)* : `Élément`, `Règle du modèle — 07/12/2026`
 
 ## UTILISATEURS â€” SUPER_ADMIN
 

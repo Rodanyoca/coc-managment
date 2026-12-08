@@ -6,7 +6,7 @@ import type { Competition } from "../../lib/competitions/types.ts"
 
 const source = (path: string) => readFile(new URL(`../../${path}`, import.meta.url), "utf8")
 const competition: Competition = { id_competition: "COM-1", nom_competition: "Jeux", id_type_competition: "TYPE", niveau_competition: "INT", edition: "2026", est_multisport: "OUI", date_debut: "2026-09-01", date_fin: "2026-09-15", pays: "", ville: "", lieu: "", statut: "PLANIFIEE", statut_normalise: "PLANIFIEE", observations: "" }
-const team = { id_equipe_nationale: "EQ-1", id_federation: "FED-1", id_sport: "SP-1", id_discipline: "", nom_equipe_nationale: "RDC", id_categorie_age: "", id_sexe: "", date_debut: "2026-01-01", date_fin: "", statut: "ACTIF", observations: "" }
+const team = { id_equipe_nationale: "EQ-1", id_saison: "SAI-2026", id_competition: "COM-1", nom_equipe_nationale: "TEAM LÉOPARD — Jeux 2026", statut: "ACTIF", observation: "", observations: "", federation_ids: ["FED-1"] }
 
 test("T13: qualifie distinctement non renseigné, inconnu et non applicable", () => {
   assert.deepEqual(qualifiedValue(""), { state: "NON_RENSEIGNE", label: "Non renseigné" })
@@ -31,8 +31,8 @@ test("T13: la complétude et la provenance sont calculées sans inventer de vale
   const complete = competitionQuality({ competition, programs: [], engagements: [], participations: [], results: [], eventsAvailable: true })
   assert.equal(complete.completeness, 100)
   assert.equal(complete.provenance, 100)
-  const incomplete = nationalTeamQuality({ team: { ...team, id_federation: "" }, campaigns: [], selections: [], members: [], engagements: [] })
-  assert.equal(incomplete.completeness, 75)
+  const incomplete = nationalTeamQuality({ team: { ...team, federation_ids: [] }, campaigns: [], selections: [], members: [], engagements: [] })
+  assert.equal(incomplete.completeness, 80)
   assert.equal(incomplete.issues.some((item) => item.code === "TEAM_INCOMPLETE"), true)
 })
 
@@ -46,7 +46,8 @@ test("T13: les fiches affichent le diagnostic sans masquer leurs onglets", async
   assert.match(competitionDetail, /DataQualitySummary/)
   assert.match(teamDetail, /DataQualitySummary/)
   assert.match(competitionDetail, /TabsContent value="general"/)
-  assert.match(teamDetail, /TabsContent value="general"/)
+  assert.match(teamDetail, /id="identite"/)
+  assert.doesNotMatch(teamDetail, /TabsContent/)
 })
 
 test("T13: les mutations réussies invalident toujours les caches concernés", async () => {

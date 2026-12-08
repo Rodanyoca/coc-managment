@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-10-25T17:56:56.230Z",
+  "sha": "29f7149570924bdb116afa368b434efb912d8b1c",
+  "deployment": "dpl_2iDignCCnpFJwNiun1i17Vmv7sEE",
+  "state": "READY",
+  "target": "production",
+  "readyUtc": "2026-10-25T17:55:43.733Z",
+  "alias": "database.coc-rdc.net",
+  "aliasDeploymentVerified": true,
+  "testsPassed": 114,
+  "anonymousChecksPassed": 8,
+  "runtimeWindow": {
+    "start": "2026-10-25T17:56:00Z",
+    "end": "2026-10-25T17:56:34Z",
+    "recordsReturned": 0
+  },
+  "productionDataWrites": false,
+  "articleMoved": false,
+  "authenticatedRecipe": false,
+  "c2Deferred": true,
+  "websiteChanged": false
+}

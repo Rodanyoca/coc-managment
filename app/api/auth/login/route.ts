@@ -1,3 +1,4 @@
+import { LOGIN_MESSAGES, validateLogin } from "@/lib/auth/login-form"
 import { randomUUID } from "node:crypto"
 import { after, NextResponse } from "next/server"
 import { createSession } from "@/lib/auth"
@@ -12,7 +13,7 @@ import { UserCommands } from "@/lib/users/commands"
 import { createGoogleUsersSheetsAdapter } from "@/lib/users/google-adapter"
 import { getAuthenticationSnapshot } from "@/lib/users/data"
 
-const denied = () => NextResponse.json({ error: "Les informations saisies ne permettent pas d’accéder au système." }, { status: 401 })
+const denied = () => NextResponse.json({ error: LOGIN_MESSAGES.credentials }, { status: 401 })
 const dummyHash = hashPassword(randomUUID())
 
 function clientAddress(request: Request) {
@@ -22,8 +23,10 @@ function clientAddress(request: Request) {
 export async function POST(request: Request) {
   let body: { email?: unknown; password?: unknown }
   try { body = await request.json() } catch { return NextResponse.json({ error: "Requête invalide." }, { status: 400 }) }
+  if (!body || typeof body !== "object") return NextResponse.json({ error: "Requête invalide." }, { status: 400 })
   const email = typeof body.email === "string" ? body.email.trim() : "", password = typeof body.password === "string" ? body.password : ""
-  if (!email || !password) return NextResponse.json({ error: "Requête invalide." }, { status: 400 })
+  const fieldErrors = validateLogin(email, password)
+  if (fieldErrors.email || fieldErrors.password) return NextResponse.json({ error: LOGIN_MESSAGES.validation, fieldErrors }, { status: 400 })
 
   const now = new Date(), requestId = request.headers.get("x-request-id")?.trim() || randomUUID()
   try {
@@ -37,10 +40,12 @@ export async function POST(request: Request) {
         writeAudit({ adapter, action: AUDIT_ACTIONS.LOGIN, typeObjet: "SESSION", result: "ECHEC", requestId, details: { motif: "REFUS_GENERIQUE" }, now }).catch(() => undefined),
       ])
       await waitForDelay(state.delayMs)
-      return denied()
+      const retryAfter = state.blockedUntil ? Math.ceil((state.blockedUntil.getTime() - Date.now()) / 1000) : 0
+      return NextResponse.json({ error: LOGIN_MESSAGES.limited }, { status: 429, headers: retryAfter > 0 ? { "Retry-After": String(retryAfter) } : undefined })
     }
 
-    const passwordMatches = await verifyPassword(password, user?.passwordHash ?? await dummyHash)
+    const preparedDummyHash = await dummyHash
+    const passwordMatches = await verifyPassword(password, user?.passwordHash ?? preparedDummyHash)
     const temporaryAccessValid = !user?.doitChangerMotDePasse || Boolean(user.dateExpirationAccesTemporaire && Date.parse(user.dateExpirationAccesTemporaire) > now.getTime())
     const accepted = Boolean(user && user.statut === "ACTIF" && temporaryAccessValid && passwordMatches)
     if (!accepted) {
@@ -53,6 +58,7 @@ export async function POST(request: Request) {
     }
     if (!user) throw new Error("État de connexion incohérent.")
 
+    const redirectTo = postLoginRoute(user, authorizations)
     await createSession({ idUser: user.idUser, sessionVersion: user.sessionVersion })
     after(async () => {
       await Promise.allSettled([
@@ -61,10 +67,10 @@ export async function POST(request: Request) {
         new UserCommands(adapter).replaceUser({ ...user, derniereConnexion: now.toISOString() }),
       ])
     })
-    return NextResponse.json({ ok: true, redirectTo: postLoginRoute(user, authorizations) })
+    return NextResponse.json({ ok: true, redirectTo })
   } catch (error) {
     const failure = describeAuthenticationFailure(error)
-    console.error("[auth/login] Échec de connexion", error)
+    console.error("[auth/login] Service indisponible")
     return NextResponse.json({ error: failure.message }, { status: failure.status })
   }
 }

@@ -9,7 +9,7 @@ import { projectAthleteSportHistory } from "./sport-history"
 
 export async function getAthleteSportHistory(athleteId: string) {
   const competitionSheets = ["COMPETITIONS", "PROGRAMMES_COMPETITION", "ENGAGEMENTS_CAMPAGNES_PROGRAMMES", "PARTICIPATIONS_ACTEURS_COMPETITION"] as const
-  const teamSheets = ["EQUIPES_NATIONALES", "CAMPAGNES_EQUIPES_NATIONALES", "SELECTIONS_ATHLETES"] as const
+  const teamSheets = ["EQUIPES_NATIONALES", "SELECTIONS_EQUIPES_NATIONALES", "CAMPAGNES_EQUIPES_NATIONALES", "SELECTIONS_ATHLETES"] as const
   const [competitionRows, teamRows, references] = await Promise.all([
     getSheetsRows({ sheetNames: [...competitionSheets], spreadsheetId: getCompetitionsSpreadsheetId() }),
     getSheetsRows({ sheetNames: [...teamSheets], spreadsheetId: getNationalTeamsSpreadsheetId() }),

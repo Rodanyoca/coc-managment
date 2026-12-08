@@ -17,13 +17,12 @@ test("les sélections d'athlètes utilisent un tableau responsive", async () => 
   assert.doesNotMatch(code, /overflow-x-auto/)
 })
 
-test("ouvrir l'ajout de staff charge immédiatement les acteurs du type initial", async () => {
+test("l'affectation d'encadrement s'appuie sur les participants sélectionnés dans la délégation et une campagne", async () => {
   const code = await source("app/dashboard/equipes-nationales/[id]/team-detail-client.tsx")
   const route = await source("app/api/equipes-nationales/acteurs/route.ts")
-  assert.match(code, /async function openMemberEditor/)
-  assert.match(code, /await loadActors\(initialType\)/)
-  assert.match(code, /loading=\{actorsLoading\}/)
-  assert.match(code, /actorsLoadError/)
+  assert.match(code, /eligibleStaffSelections/)
+  assert.match(code, /staffSelectionOptions/)
+  assert.match(code, /id_selection_equipe/)
   assert.match(route, /getActorOptions\(type,\s*\{\s*fresh:\s*true\s*\}\)/)
 })
 
@@ -40,7 +39,7 @@ test("une modification de campagne rafraîchit sa période dans le formulaire de
 
 test("la fiche relit les affectations du staff après une modification directe du classeur", async () => {
   const page = await source("app/dashboard/equipes-nationales/[id]/page.tsx")
-  assert.match(page, /getNationalTeamMembers\(id,\s*undefined,\s*undefined,\s*\{\s*fresh:\s*true\s*\}\)/)
+  assert.match(page, /getNationalTeamMembers\(id,\s*undefined,\s*undefined,\s*\{\s*fresh:\s*true,\s*staffOnly:\s*true\s*\}\)/)
 })
 
 test("les membres du staff sont classés alphabétiquement par leur nom affiché", async () => {

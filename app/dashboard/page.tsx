@@ -18,6 +18,7 @@ import { loadCompetitionsDashboardStats } from "@/lib/competitions/dashboard"
 import { loadNationalTeamsDashboardStats } from "@/lib/equipes-nationales/dashboard"
 import { canAccess } from "@/lib/auth"
 import { loadFreshDashboardSections } from "@/lib/dashboard/fresh-load"
+import { getComingSoonModule } from "@/lib/navigation/coming-soon"
 
 export default async function DashboardPage() {
   const [canReadAdministration, canReadSport] = await Promise.all([canAccess("AUT-ADM", "READ"), canAccess("AUT-SPT", "READ")])
@@ -26,8 +27,8 @@ export default async function DashboardPage() {
       () => canReadSport ? loadFederationDashboardBundle() : Promise.resolve(undefined),
       () => canReadSport ? loadActorsDashboardStats() : Promise.resolve(undefined),
       () => canReadAdministration ? loadActivitiesDashboardStats() : Promise.resolve(undefined),
-      () => canReadSport ? loadCompetitionsDashboardStats() : Promise.resolve(undefined),
-      () => canReadSport ? loadNationalTeamsDashboardStats() : Promise.resolve(undefined),
+      () => canReadSport && !getComingSoonModule("/dashboard/competitions") ? loadCompetitionsDashboardStats() : Promise.resolve(undefined),
+      () => canReadSport && !getComingSoonModule("/dashboard/equipes-nationales") ? loadNationalTeamsDashboardStats() : Promise.resolve(undefined),
       () => canReadAdministration ? loadDocumentsDashboardStats() : Promise.resolve(undefined),
     ],
   })

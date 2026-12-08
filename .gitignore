@@ -15,6 +15,7 @@ node_modules
 .next/
 .next-t14/
 .next-dev/
+.next-ui-verify/
 .cache/
 .DS_Store
 .vercel

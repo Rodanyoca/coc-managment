@@ -1,0 +1,147 @@
+(node:10244) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10244) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ activity scoped reads retain normalized order, actor filter, missing and empty states (819.8099ms)
+✔ activity references batch cold reads, deduplicate concurrent requests and propagate source failure (320.9333ms)
+✔ activity list references retain form options and omit unused relation tables (55.3421ms)
+✔ binary document lookup keeps fresh Sheets and skips only unused size metadata (21.3377ms)
+✔ unlinked document creation avoids all entity reference sources and confirms one write (18.3769ms)
+✔ linked document validates the selected family, rejecting unknown links before writing (20.2106ms)
+✔ activity detail recomputes from invalidated source after a confirmed mutation (51.9253ms)
+✔ scoped activity readers still reject incomplete schemas and propagate required source errors (85.1944ms)
+(node:6672) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6672) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ competition detail and programs project only selected records, preserving normalization and freshness (490.0859ms)
+✔ results filter competition/history before projection; missing and orphaned relations stay excluded (202.4298ms)
+✔ unit members are indexed once, preserving duplicates, source order, direct composition and label failure (284.4714ms)
+✔ form references read only the three consumed tables and preserve returned labels (38.2736ms)
+✔ delegation counts scan athletes once and preserve union across campaigns and competitions (39.9249ms)
+✔ units route refuses absent, unassigned, expired and unavailable access before any business read (83.6997ms)
+✔ competition and program mutations re-read their changes without changing identity or unrelated editions (43.0229ms)
+(node:18500) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18500) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ activity dashboard loads only the displayed reference, preserving all statuses and unknown types (636.585ms)
+✔ independent unused reference failure does not break the activity dashboard (156.1927ms)
+✔ required activity source error propagates without an aggregate fallback (42.7952ms)
+✔ narrow activity types retain the exact options returned to editing forms (141.6817ms)
+✔ concurrent dashboards share raw reads, never memoize aggregates across mutations (196.283ms)
+✔ a two-workbook mutation fences old reads and conservatively refreshes all raw workbooks (83.6433ms)
+✔ partial failure across workbooks invalidates all raw caches on either attempted write (69.1964ms)
+(node:3180) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3180) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ Drive size shares in-flight metadata, clears rejected requests, and retains TTL hits (386.7901ms)
+(node:6664) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6664) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ detail preserves full document output but reads size only for the selected file (469.3615ms)
+✔ missing detail never enriches unrelated files (29.7698ms)
+✔ entity selection normalizes fields before enrichment and preserves order (65.2009ms)
+✔ list keeps all sizes, missing file and Drive failure semantics (17.4672ms)
+✔ creation scans fresh document identifiers without reading unrelated Drive sizes (110.637ms)
+(node:10728) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10728) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ federation structure reads only its seven required ranges and retains hierarchy and aliases (896.2953ms)
+✔ narrow federation structure equals the full legacy projection even with historical cross-links and padded identifiers (254.185ms)
+✔ unrelated reference failure no longer breaks federation structure; required source failures still propagate (97.744ms)
+✔ other actor detail and missing record preserve all editing options without building the full actor list (96.2445ms)
+✔ official affiliations use one fresh batch, with schema validation and no stale fallback (76.5059ms)
+✔ actor aggregate preserves unknown sexes/statuses, ignores blank IDs, and uses raw cache only (74.7084ms)
+✔ successful mutation invalidates federation raw caches; no aggregate is memoized across writes (67.7872ms)
+✔ concurrent federation readers reuse in-flight raw reads, but fresh official readers remain independent (101.9424ms)
+✔ display-only federation contacts preserve every displayed field and read only referenced actor families (96.8436ms)
+✔ empty display-only contact list reads no actor or affiliation workbook (76.9677ms)
+✔ contact indexes preserve first matching actor and historical labels (63.147ms)
+✔ contacts API keeps server rights checks before reads and writes, and explicitly selects display mode (18.4879ms)
+(node:8580) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8580) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ the fresh table preserves schema validation of headers beyond column Z (659.4352ms)
+✔ an audit write must not reject a fresh account snapshot from another sheet (48.0983ms)
+✔ fresh rows rejects an old result after a write to its actual source sheet (27.3566ms)
+✔ fresh headers rejects an old result after a write to its actual source sheet (56.6412ms)
+✔ fresh batch rejects an old result after a write to its actual source sheet (14.8727ms)
+✔ fresh table rejects an old result after a write to its actual source sheet (15.7388ms)
+✔ an audit append conservatively invalidates all raw workbook caches (18.4279ms)
+✔ fresh adapter reads cannot return a cached revoked account or stale fallback (53.9441ms)
+✔ targeted invalidation fences old reads without cancelling another workbook pending read (14.0509ms)
+✔ fresh read interrupted by local invalidation rejects instead of returning old grants (22.6099ms)
+✔ appendSheetRow: success fences all raw workbook ranges (15.46ms)
+✔ appendSheetRow: uncertain error fences all raw workbook ranges (15.998ms)
+✔ appendSheetRows: success fences all raw workbook ranges (25.7156ms)
+✔ appendSheetRows: uncertain error fences all raw workbook ranges (18.5152ms)
+✔ updateSheetCell: success fences all raw workbook ranges (16.9227ms)
+✔ updateSheetCell: uncertain error fences all raw workbook ranges (18.6572ms)
+✔ updateSheetCells: success fences all raw workbook ranges (18.9727ms)
+✔ updateSheetCells: uncertain error fences all raw workbook ranges (16.7268ms)
+✔ deleteSheetRow: success fences all raw workbook ranges (19.5461ms)
+✔ deleteSheetRow: uncertain error fences all raw workbook ranges (31.4296ms)
+✔ targeted invalidation fences headers and batch, preserving a different workbook (19.7032ms)
+✔ fresh table uses one response for headers and rows, never shares or falls back (14.8798ms)
+✔ repository prefers coherent table snapshots and propagates source errors (24.8088ms)
+✔ Google adapter through repository and policy never regrants a revoked VIEWER block on source failure (46.6851ms)
+(node:18728) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18728) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a team detail projects only the selected team and preserves full header validation (771.5287ms)
+✔ campaign and roster project only the selected delegation; order and labels stay intact (171.3888ms)
+✔ fresh summary and members batch their four ranges without populating a stale cache (308.5621ms)
+✔ member filtering precedes projection and keeps legacy and staff campaign fallbacks (110.6352ms)
+✔ staff-only projection equals the historical staff view and never reads athlete mobilizations (76.2939ms)
+✔ fresh batched read preserves per-sheet fallback when one optional member source is unavailable (63.9965ms)
+✔ detail shares roster and campaign promises while preserving mobilization enrichment (94.6626ms)
+✔ mutations keep writes and next reads fresh after invalidation (85.4644ms)
+✔ scoped actor labels keep requested aliases and last duplicate without exporting unrelated people (74.3703ms)
+✔ detail starts mobilization I/O before shared campaigns and roster have resolved (71.9123ms)
+✔ dashboard keeps distinct people, multisport unions, unknown sport, duplicate teams and orphan totals (9.127ms)
+✔ unfiltered member loading does not normalize actor families in both filter and projection (57.3275ms)
+(node:8480) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8480) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ server navigation and canAccess enforce assigned VIEWER blocks and fail closed (586.2315ms)
+Document preview error Error: Synthetic Drive failure
+    at downloadDriveFile (file:///C:/Projets/SNDS-RDC/data/multisport/coc-managment/tests/cpu/private-documents.test.mjs:24:89)
+    at Module.GET (C:\Projets\SNDS-RDC\data\multisport\coc-managment\app\api\documents\[id]\preview\route.ts:13:24)
+    at async TestContext.<anonymous> (file:///C:/Projets/SNDS-RDC/data/multisport/coc-managment/tests/cpu/private-documents.test.mjs:48:17)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+Document download error Error: Synthetic Drive failure
+    at downloadDriveFile (file:///C:/Projets/SNDS-RDC/data/multisport/coc-managment/tests/cpu/private-documents.test.mjs:24:89)
+    at Module.GET (C:\Projets\SNDS-RDC\data\multisport\coc-managment\app\api\documents\[id]\download\route.ts:13:24)
+    at async TestContext.<anonymous> (file:///C:/Projets/SNDS-RDC/data/multisport/coc-managment/tests/cpu/private-documents.test.mjs:48:17)
+    at async Test.run (node:internal/test_runner/test:1313:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:897:7)
+(node:19932) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19932) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ private preview: assigned VIEWER only, missing files, size and binary cache headers (684.212ms)
+✔ private download: assigned VIEWER only, missing files, size and binary cache headers (133.9636ms)
+(node:13500) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13500) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ batch reads only missing unique ranges, preserves the complete result (488.7532ms)
+✔ overlapping batches and individual readers share in-flight missing ranges (78.6839ms)
+✔ invalidating an in-flight single read prevents stale cache resurrection (18.2513ms)
+✔ successful write invalidates a batch already in flight, without cancelling its caller (68.9322ms)
+✔ headers finishing after invalidation do not poison subsequent reads (21.6036ms)
+✔ ordinary error fallback is kept, explicit fresh reads fail closed and never cache (18.0748ms)
+✔ different workbooks remain isolated; expiry triggers another read; empty batch does no I/O (41.7503ms)
+✔ old completion cannot replace a new cache entry or remove its in-flight read (14.5236ms)
+✔ failed shared batch cleans its promises so a later request can retry (37.8427ms)
+✔ hot batches do no I/O, fresh batches do not share promises or populate caches (20.0219ms)
+✔ separate process contexts do not share cache entries or invalidations (32.3326ms)
+(node:21172) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21172) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+✔ a failed source retains a display menu but never bypasses fresh authentication or authorization (316.7592ms)
+ℹ tests 91
+ℹ suites 0
+ℹ pass 91
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2414.2308

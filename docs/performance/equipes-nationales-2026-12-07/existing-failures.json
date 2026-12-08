@@ -1,0 +1,51 @@
+{
+  "createdAt": "2026-12-07T21:31:00.691Z",
+  "method": "saved pre-audit lib snapshot; detail-page orchestration restored; unchanged app/components sources copied; only failed unit test files rerun",
+  "expectedFailures": [
+    "T11: chaque engagement résout sa discipline depuis l’épreuve de son programme",
+    "T11: la fiche équipe navigue par programme et engagement, jamais par participation directe",
+    "T11: la liste des équipes nationales réduit ses colonnes sur mobile",
+    "T11: les erreurs secondaires des détails restent isolées",
+    "T11: les vues qualifient les valeurs et relations absentes",
+    "T12: l'enveloppe serveur distingue 401/403, bloque les doublons et journalise",
+    "la fiche compétition relit les engagements directement après une écriture",
+    "la liste finale masque les cérémonies et conserve une action accessible",
+    "la liste fédérations utilise le format tableau des ligues sans colonne identifiant",
+    "les chargements concernés utilisent un gris léger",
+    "les engagements de la fiche équipe nationale sont affichés en tableau",
+    "les listes principales conservent seules l’accès aux fiches détaillées",
+    "les écritures restent contextuelles et masquées sans droit",
+    "l’administration du site regroupe toutes les anciennes entrées du sous-menu",
+    "une mise à jour Sheets réutilise les lignes et en-têtes mis en cache"
+  ],
+  "baselineFailures": [
+    "T11: chaque engagement résout sa discipline depuis l’épreuve de son programme",
+    "T11: la fiche équipe navigue par programme et engagement, jamais par participation directe",
+    "T11: la liste des équipes nationales réduit ses colonnes sur mobile",
+    "T11: les erreurs secondaires des détails restent isolées",
+    "T11: les vues qualifient les valeurs et relations absentes",
+    "T12: l'enveloppe serveur distingue 401/403, bloque les doublons et journalise",
+    "la fiche compétition relit les engagements directement après une écriture",
+    "la liste finale masque les cérémonies et conserve une action accessible",
+    "la liste fédérations utilise le format tableau des ligues sans colonne identifiant",
+    "les chargements concernés utilisent un gris léger",
+    "les engagements de la fiche équipe nationale sont affichés en tableau",
+    "les listes principales conservent seules l’accès aux fiches détaillées",
+    "les écritures restent contextuelles et masquées sans droit",
+    "l’administration du site regroupe toutes les anciennes entrées du sous-menu",
+    "une mise à jour Sheets réutilise les lignes et en-têtes mis en cache"
+  ],
+  "sameFailures": true,
+  "baselineExitCode": 1,
+  "testFiles": [
+    "tests/unit/competition-engagements-freshness.test.ts",
+    "tests/unit/competition-team-tables.test.ts",
+    "tests/unit/competitions-final-interfaces.test.ts",
+    "tests/unit/competitions-t11.test.ts",
+    "tests/unit/competitions-t12.test.ts",
+    "tests/unit/federations-responsive-ui.test.ts",
+    "tests/unit/national-team-campaign-mutation-resilience.test.ts",
+    "tests/unit/performance-paths.test.ts",
+    "tests/unit/site-web-administration.test.ts"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-10-25T17:55:12.917Z",
+  "repository": "Rodanyoca/coc-managment",
+  "branch": "main",
+  "sha": "29f7149570924bdb116afa368b434efb912d8b1c",
+  "previousSha": "21822f51acf51667d27acee3107716e3c5b06210",
+  "previousDeployment": "dpl_3SfWTtJqZJfDtcM7AkQQV7fXcxWk",
+  "deployment": "dpl_2iDignCCnpFJwNiun1i17Vmv7sEE",
+  "stateAtFirstCheck": "BUILDING",
+  "tests": 114,
+  "pass": 114,
+  "c2Deferred": true,
+  "forcePush": false,
+  "productionDataWrites": false,
+  "articleMoved": false,
+  "websiteRepositoryChanged": false
+}

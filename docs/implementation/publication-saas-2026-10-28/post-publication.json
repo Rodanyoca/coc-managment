@@ -1,0 +1,54 @@
+{
+  "sha": "60ca688124ca4e1ff71cdf03df99b89a9cb9bf05",
+  "branch": "main",
+  "pushUtc": "2026-10-28T11:13:00.544Z",
+  "previousSha": "29f7149570924bdb116afa368b434efb912d8b1c",
+  "previousDeployment": "dpl_5NcZZThbeqNZjQRHBwt8gSRWkdBn",
+  "isolatedCheckout": "C:\\Projets\\SNDS-HARMONISATION\\coc-cible\\.cache\\push-saas-20261028",
+  "c2Excluded": true,
+  "websiteUntouched": true,
+  "deploymentId": "dpl_Cp6vuzHF5e6YJ9Pqx9pJUaasXDgN",
+  "state": "READY",
+  "readyUtc": "2026-10-28T11:13:25.268Z",
+  "alias": "database.coc-rdc.net",
+  "anonymousChecks": {
+    "startUtc": "2026-10-28T11:13:56.535Z",
+    "endUtc": "2026-10-28T11:14:01.250Z",
+    "results": [
+      {
+        "path": "/login",
+        "status": 200,
+        "location": null,
+        "elapsedMs": 3104
+      },
+      {
+        "path": "/dashboard/site-web",
+        "status": 307,
+        "location": "/login",
+        "elapsedMs": 551
+      },
+      {
+        "path": "/api/site-web/communiques",
+        "status": 401,
+        "location": null,
+        "elapsedMs": 751
+      },
+      {
+        "path": "/api/users",
+        "status": 401,
+        "location": null,
+        "elapsedMs": 307
+      }
+    ]
+  },
+  "authenticatedRecipe": false,
+  "workbookChanged": false,
+  "runtimeErrors": {
+    "sinceUtc": "2026-10-28T11:13:25Z",
+    "untilUtc": "2026-10-28T11:14:25Z",
+    "recordsReturned": 0,
+    "limit": 20,
+    "query": "level:error OR level:fatal",
+    "scope": "current deployment only"
+  }
+}

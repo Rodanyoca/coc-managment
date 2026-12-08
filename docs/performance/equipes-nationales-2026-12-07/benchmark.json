@@ -1,0 +1,3740 @@
+{
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "win32",
+    "createdAt": "2026-12-07T21:26:31.325Z",
+    "metric": "process.cpuUsage user+system; not production Active CPU or latency",
+    "network": "offline; actual domain modules and Sheets adapter; Google SDK transport mocked; no credentials",
+    "rounds": 5,
+    "warmups": 2,
+    "sampleMinElapsedMs": 80,
+    "order": "AB/BA alternating",
+    "serialization": "outside CPU timing; measured separately as UTF-8 JSON bytes",
+    "dashboardRerun": {
+      "createdAt": "2026-12-07T21:29:53.283Z",
+      "source": "docs/performance/equipes-nationales-2026-12-07/benchmark-dashboard.json",
+      "reason": "dashboard aggregation rewrite removed after unfavorable CPU measurements; unchanged data.ts; all other scenarios retained from the full run"
+    }
+  },
+  "sourceHashes": {
+    "lib/equipes-nationales/data.ts": {
+      "baseline": "28be4557144f0035dfb739abf1bd191adff1b5582347496bcd978d3a4ed78ef7",
+      "candidate": "df631f662650c41a017ad09405f4a56f9c844db2199cb3e24d09b670a574fa75"
+    },
+    "lib/equipes-nationales/dashboard.ts": {
+      "baseline": "4d317f1d5327050dac34fac9d2aa93e52c93e837898b1dda1884a7947b78ba2f",
+      "candidate": "4d317f1d5327050dac34fac9d2aa93e52c93e837898b1dda1884a7947b78ba2f"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "list",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 5.571428571428571,
+        "responseBytes": 63139,
+        "cold": {
+          "googleReadRequests": 14,
+          "googleRanges": 25,
+          "sourceJsonBytes": 47508,
+          "logicalReads": 14,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 11,
+          "googleRanges": 22,
+          "sourceJsonBytes": 47225,
+          "logicalReads": 14,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 6.266666666666667,
+        "responseBytes": 63139,
+        "cold": {
+          "googleReadRequests": 11,
+          "googleRanges": 25,
+          "sourceJsonBytes": 47508,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 8,
+          "googleRanges": 22,
+          "sourceJsonBytes": 47225,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 6,
+            "elapsedMs": 6.4266923076923055,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 5.2,
+            "elapsedMs": 5.560493333333337,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 5.571428571428571,
+            "elapsedMs": 5.725357142857149,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 5.571428571428571,
+            "elapsedMs": 5.938871428571425,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 7.833333333333333,
+            "elapsedMs": 7.091325000000002,
+            "iterations": 12
+          }
+        ],
+        [
+          {
+            "cpuMs": 5.571428571428571,
+            "elapsedMs": 5.971757142857143,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 6.266666666666667,
+            "elapsedMs": 5.769293333333334,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 4.428571428571429,
+            "elapsedMs": 5.851099999999998,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 6.714285714285714,
+            "elapsedMs": 5.735178571428572,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 6.5,
+            "elapsedMs": 6.727475000000008,
+            "iterations": 12
+          }
+        ]
+      ],
+      "cpuReductionPercent": -12.478632478632479
+    },
+    {
+      "scenario": "team",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 2.3636363636363638,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 12802,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12622,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 2.2285714285714286,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 12802,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12622,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 2.4375,
+            "elapsedMs": 2.5646656250000035,
+            "iterations": 32
+          },
+          {
+            "cpuMs": 2.3636363636363638,
+            "elapsedMs": 2.445536363636365,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 2.257142857142857,
+            "elapsedMs": 2.33079142857143,
+            "iterations": 35
+          },
+          {
+            "cpuMs": 2.5161290322580645,
+            "elapsedMs": 2.583296774193543,
+            "iterations": 31
+          },
+          {
+            "cpuMs": 2.1666666666666665,
+            "elapsedMs": 2.235500000000002,
+            "iterations": 36
+          }
+        ],
+        [
+          {
+            "cpuMs": 2.2285714285714286,
+            "elapsedMs": 2.289117142857146,
+            "iterations": 35
+          },
+          {
+            "cpuMs": 3.0277777777777777,
+            "elapsedMs": 2.259274999999996,
+            "iterations": 36
+          },
+          {
+            "cpuMs": 2.1666666666666665,
+            "elapsedMs": 2.28105555555556,
+            "iterations": 36
+          },
+          {
+            "cpuMs": 2.8181818181818183,
+            "elapsedMs": 2.436472727272723,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 2,
+            "elapsedMs": 2.0943487179487223,
+            "iterations": 39
+          }
+        ]
+      ],
+      "cpuReductionPercent": 5.714285714285716
+    },
+    {
+      "scenario": "missing-team",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 2.108108108108108,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 12802,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12622,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 2.0789473684210527,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 12802,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12622,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 2.108108108108108,
+            "elapsedMs": 2.1653972972972904,
+            "iterations": 37
+          },
+          {
+            "cpuMs": 2.8484848484848486,
+            "elapsedMs": 2.515945454545462,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 1.878787878787879,
+            "elapsedMs": 2.4857969696969726,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 1.9375,
+            "elapsedMs": 2.5217124999999925,
+            "iterations": 32
+          },
+          {
+            "cpuMs": 2.5161290322580645,
+            "elapsedMs": 2.6558225806451623,
+            "iterations": 31
+          }
+        ],
+        [
+          {
+            "cpuMs": 2.0789473684210527,
+            "elapsedMs": 2.1258368421052567,
+            "iterations": 38
+          },
+          {
+            "cpuMs": 1.7714285714285714,
+            "elapsedMs": 2.2944742857142826,
+            "iterations": 35
+          },
+          {
+            "cpuMs": 2.1666666666666665,
+            "elapsedMs": 2.366297222222215,
+            "iterations": 36
+          },
+          {
+            "cpuMs": 1.75,
+            "elapsedMs": 2.261841666666669,
+            "iterations": 36
+          },
+          {
+            "cpuMs": 2.2285714285714286,
+            "elapsedMs": 2.3523771428571436,
+            "iterations": 35
+          }
+        ]
+      ],
+      "cpuReductionPercent": 1.3832658569500556
+    },
+    {
+      "scenario": "campaigns",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 1.5918367346938775,
+        "responseBytes": 845,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 9938,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 9938,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 0.7878787878787878,
+        "responseBytes": 845,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 9938,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 9938,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 0.6046511627906976,
+            "elapsedMs": 0.6244713178294561,
+            "iterations": 129
+          },
+          {
+            "cpuMs": 1.1142857142857143,
+            "elapsedMs": 1.1527900000000044,
+            "iterations": 70
+          },
+          {
+            "cpuMs": 1.6491228070175439,
+            "elapsedMs": 1.4318070175438566,
+            "iterations": 57
+          },
+          {
+            "cpuMs": 1.813953488372093,
+            "elapsedMs": 1.9050581395348842,
+            "iterations": 43
+          },
+          {
+            "cpuMs": 1.5918367346938775,
+            "elapsedMs": 1.6416877551020421,
+            "iterations": 49
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.6554621848739496,
+            "elapsedMs": 0.6764579831932785,
+            "iterations": 119
+          },
+          {
+            "cpuMs": 0.8478260869565217,
+            "elapsedMs": 0.8727163043478284,
+            "iterations": 92
+          },
+          {
+            "cpuMs": 0.7878787878787878,
+            "elapsedMs": 0.8129010101010082,
+            "iterations": 99
+          },
+          {
+            "cpuMs": 0.75,
+            "elapsedMs": 0.780793269230768,
+            "iterations": 104
+          },
+          {
+            "cpuMs": 1,
+            "elapsedMs": 0.8605404255319162,
+            "iterations": 94
+          }
+        ]
+      ],
+      "cpuReductionPercent": 50.505050505050505
+    },
+    {
+      "scenario": "roster",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 6.076923076923077,
+        "responseBytes": 976,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12327,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 9275,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 1.3389830508474576,
+        "responseBytes": 976,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 12327,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 9275,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 10.5,
+            "elapsedMs": 7.1056666666666315,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 6.076923076923077,
+            "elapsedMs": 6.356730769230755,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 6,
+            "elapsedMs": 6.178615384615359,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 5.2,
+            "elapsedMs": 5.591506666666646,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 8.454545454545455,
+            "elapsedMs": 7.853472727272674,
+            "iterations": 11
+          }
+        ],
+        [
+          {
+            "cpuMs": 1.56,
+            "elapsedMs": 1.6055360000000019,
+            "iterations": 50
+          },
+          {
+            "cpuMs": 1.3220338983050848,
+            "elapsedMs": 1.374642372881357,
+            "iterations": 59
+          },
+          {
+            "cpuMs": 1.5,
+            "elapsedMs": 1.3105709677419357,
+            "iterations": 62
+          },
+          {
+            "cpuMs": 1.1126760563380282,
+            "elapsedMs": 1.137073239436612,
+            "iterations": 71
+          },
+          {
+            "cpuMs": 1.3389830508474576,
+            "elapsedMs": 1.3710457627118666,
+            "iterations": 59
+          }
+        ]
+      ],
+      "cpuReductionPercent": 77.96610169491525
+    },
+    {
+      "scenario": "members",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 4.588235294117647,
+        "responseBytes": 2165,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 2.888888888888889,
+        "responseBytes": 2165,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 4.588235294117647,
+            "elapsedMs": 4.7850529411764855,
+            "iterations": 17
+          },
+          {
+            "cpuMs": 4.105263157894737,
+            "elapsedMs": 4.4170473684210405,
+            "iterations": 19
+          },
+          {
+            "cpuMs": 5.2,
+            "elapsedMs": 5.567633333333348,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 7.777777777777778,
+            "elapsedMs": 4.483838888888891,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 3.9,
+            "elapsedMs": 4.17167499999996,
+            "iterations": 20
+          }
+        ],
+        [
+          {
+            "cpuMs": 3.6153846153846154,
+            "elapsedMs": 3.1490923076923116,
+            "iterations": 26
+          },
+          {
+            "cpuMs": 2.3636363636363638,
+            "elapsedMs": 2.467660606060621,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 4.333333333333333,
+            "elapsedMs": 4.560211111111079,
+            "iterations": 18
+          },
+          {
+            "cpuMs": 2.888888888888889,
+            "elapsedMs": 3.0247444444444396,
+            "iterations": 27
+          },
+          {
+            "cpuMs": 2.423076923076923,
+            "elapsedMs": 3.1971769230769427,
+            "iterations": 26
+          }
+        ]
+      ],
+      "cpuReductionPercent": 37.03703703703704
+    },
+    {
+      "scenario": "actor-members",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 5.529411764705882,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 3.25,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 32934,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 9.8125,
+            "elapsedMs": 5.034400000000005,
+            "iterations": 16
+          },
+          {
+            "cpuMs": 6.714285714285714,
+            "elapsedMs": 5.975985714285733,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 5.529411764705882,
+            "elapsedMs": 5.134458823529392,
+            "iterations": 17
+          },
+          {
+            "cpuMs": 3.590909090909091,
+            "elapsedMs": 3.747718181818155,
+            "iterations": 22
+          },
+          {
+            "cpuMs": 3.25,
+            "elapsedMs": 3.4715916666666544,
+            "iterations": 24
+          }
+        ],
+        [
+          {
+            "cpuMs": 3.25,
+            "elapsedMs": 3.4194041666666712,
+            "iterations": 24
+          },
+          {
+            "cpuMs": 3,
+            "elapsedMs": 3.1823000000000112,
+            "iterations": 26
+          },
+          {
+            "cpuMs": 3.7142857142857144,
+            "elapsedMs": 3.861671428571407,
+            "iterations": 21
+          },
+          {
+            "cpuMs": 3.72,
+            "elapsedMs": 3.3447160000000076,
+            "iterations": 25
+          },
+          {
+            "cpuMs": 2.764705882352941,
+            "elapsedMs": 2.383949999999994,
+            "iterations": 34
+          }
+        ]
+      ],
+      "cpuReductionPercent": 41.22340425531915
+    },
+    {
+      "scenario": "mobilizations",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 11.75,
+        "responseBytes": 1053,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 32130,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 26278,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 6.5,
+        "responseBytes": 1053,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 32130,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 26278,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 8.857142857142858,
+            "elapsedMs": 11.820971428571413,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 11.471387499999992,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 9.75,
+            "elapsedMs": 10.87371250000001,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 15.666666666666666,
+            "elapsedMs": 13.342199999999897,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 13.428571428571429,
+            "elapsedMs": 12.322542857142773,
+            "iterations": 7
+          }
+        ],
+        [
+          {
+            "cpuMs": 9.909090909090908,
+            "elapsedMs": 7.880254545454508,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 6.5,
+            "elapsedMs": 6.700841666666672,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 9.166666666666666,
+            "elapsedMs": 7.055641666666664,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 5.2,
+            "elapsedMs": 5.508113333333373,
+            "iterations": 15
+          },
+          {
+            "cpuMs": 6,
+            "elapsedMs": 6.57350769230771,
+            "iterations": 13
+          }
+        ]
+      ],
+      "cpuReductionPercent": 44.680851063829785
+    },
+    {
+      "scenario": "summary",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 3.7142857142857144,
+        "responseBytes": 6865,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 28399,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 28399,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 3.391304347826087,
+        "responseBytes": 6865,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 28399,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 28399,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 3.391304347826087,
+            "elapsedMs": 3.5459173913043385,
+            "iterations": 23
+          },
+          {
+            "cpuMs": 4.588235294117647,
+            "elapsedMs": 4.8960588235294225,
+            "iterations": 17
+          },
+          {
+            "cpuMs": 3.7142857142857144,
+            "elapsedMs": 3.964628571428572,
+            "iterations": 21
+          },
+          {
+            "cpuMs": 2.888888888888889,
+            "elapsedMs": 3.097118518518511,
+            "iterations": 27
+          },
+          {
+            "cpuMs": 4.2727272727272725,
+            "elapsedMs": 3.7677363636363967,
+            "iterations": 22
+          }
+        ],
+        [
+          {
+            "cpuMs": 2.5833333333333335,
+            "elapsedMs": 3.3966541666666594,
+            "iterations": 24
+          },
+          {
+            "cpuMs": 4.947368421052632,
+            "elapsedMs": 4.357531578947362,
+            "iterations": 19
+          },
+          {
+            "cpuMs": 3.9166666666666665,
+            "elapsedMs": 3.4320708333333036,
+            "iterations": 24
+          },
+          {
+            "cpuMs": 2.888888888888889,
+            "elapsedMs": 3.056548148148135,
+            "iterations": 27
+          },
+          {
+            "cpuMs": 3.391304347826087,
+            "elapsedMs": 3.6111739130435088,
+            "iterations": 23
+          }
+        ]
+      ],
+      "cpuReductionPercent": 8.695652173913048
+    },
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 9.4,
+        "responseBytes": 884,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 47169,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 7.153846153846154,
+        "responseBytes": 884,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 47169,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 12.222222222222221,
+            "elapsedMs": 9.573155555555559,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 10.416666666666666,
+            "elapsedMs": 9.000675000000001,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 9.4,
+            "elapsedMs": 8.689589999999999,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 7.833333333333333,
+            "elapsedMs": 6.830516666666672,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 6.5,
+            "elapsedMs": 6.840350000000001,
+            "iterations": 12
+          }
+        ],
+        [
+          {
+            "cpuMs": 6.714285714285714,
+            "elapsedMs": 5.984835714285713,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 6,
+            "elapsedMs": 6.626100000000004,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 7.153846153846154,
+            "elapsedMs": 6.474676923076931,
+            "iterations": 13
+          },
+          {
+            "cpuMs": 9.4,
+            "elapsedMs": 8.486460000000012,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 8.333333333333334,
+            "elapsedMs": 5.575833333333336,
+            "iterations": 15
+          }
+        ]
+      ],
+      "cpuReductionPercent": 23.895253682487727
+    },
+    {
+      "scenario": "detail",
+      "rowsPerSource": 100,
+      "equivalent": true,
+      "equivalence": "all displayed data and requested staff labels; unrelated actor labels intentionally omitted",
+      "baseline": {
+        "medianCpuMs": 31.333333333333332,
+        "responseBytes": 20567,
+        "cold": {
+          "googleReadRequests": 25,
+          "googleRanges": 38,
+          "sourceJsonBytes": 103422,
+          "logicalReads": 30,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 15,
+          "googleRanges": 19,
+          "sourceJsonBytes": 91047,
+          "logicalReads": 30,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 19.75,
+        "responseBytes": 15171,
+        "cold": {
+          "googleReadRequests": 18,
+          "googleRanges": 32,
+          "sourceJsonBytes": 76999,
+          "logicalReads": 21,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 9,
+          "googleRanges": 14,
+          "sourceJsonBytes": 64769,
+          "logicalReads": 21,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 36.666666666666664,
+            "elapsedMs": 34.405200000000455,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 42.79280000000017,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 36.333333333333336,
+            "elapsedMs": 34.09723333333326,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 31.401499999999942,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 26.333333333333332,
+            "elapsedMs": 32.96863333333325,
+            "iterations": 3
+          }
+        ],
+        [
+          {
+            "cpuMs": 21.6,
+            "elapsedMs": 19.390819999999803,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 15.8,
+            "elapsedMs": 16.50568000000021,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 19.75,
+            "elapsedMs": 20.75427499999978,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 23.25,
+            "elapsedMs": 21.643749999999727,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 15.6,
+            "elapsedMs": 17.950340000000143,
+            "iterations": 5
+          }
+        ]
+      ],
+      "cpuReductionPercent": 36.96808510638297
+    },
+    {
+      "scenario": "list",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 55,
+        "responseBytes": 543134,
+        "cold": {
+          "googleReadRequests": 14,
+          "googleRanges": 25,
+          "sourceJsonBytes": 380075,
+          "logicalReads": 14,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 11,
+          "googleRanges": 22,
+          "sourceJsonBytes": 379792,
+          "logicalReads": 14,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 54.5,
+        "responseBytes": 543134,
+        "cold": {
+          "googleReadRequests": 11,
+          "googleRanges": 25,
+          "sourceJsonBytes": 380075,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 8,
+          "googleRanges": 22,
+          "sourceJsonBytes": 379792,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 78,
+            "elapsedMs": 51.398333333333234,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 46.57900000000063,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 40.51863333333313,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 48.03335000000061,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 42.07244999999966,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 36.27396666666633,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 46.93785000000025,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 51.98735000000033,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 43.98045000000002,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 50.98684999999932,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 0.9090909090909038
+    },
+    {
+      "scenario": "team",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 15.666666666666666,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 84962,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 84782,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 9,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 84962,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 84782,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 15.666666666666666,
+            "elapsedMs": 15.026149999999992,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 10.5,
+            "elapsedMs": 14.43020000000009,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 13,
+            "elapsedMs": 14.616800000000088,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 15.666666666666666,
+            "elapsedMs": 15.406650000000203,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 15.666666666666666,
+            "elapsedMs": 13.659100000000157,
+            "iterations": 6
+          }
+        ],
+        [
+          {
+            "cpuMs": 9,
+            "elapsedMs": 11.763671428571408,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 10.333333333333334,
+            "elapsedMs": 9.438811111111136,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 13.428571428571429,
+            "elapsedMs": 13.357485714285628,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 7.75,
+            "elapsedMs": 11.192275000000109,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 7.875,
+            "elapsedMs": 10.770725000000084,
+            "iterations": 8
+          }
+        ]
+      ],
+      "cpuReductionPercent": 42.553191489361694
+    },
+    {
+      "scenario": "missing-team",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 15.5,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 84962,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 84782,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 11.75,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 84962,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 84782,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 23.333333333333332,
+            "elapsedMs": 14.2180500000001,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 8.777777777777779,
+            "elapsedMs": 9.204111111111262,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 20.666666666666668,
+            "elapsedMs": 15.637333333333117,
+            "iterations": 6
+          },
+          {
+            "cpuMs": 13.428571428571429,
+            "elapsedMs": 14.450814285714191,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 15.5,
+            "elapsedMs": 14.452116666666674,
+            "iterations": 6
+          }
+        ],
+        [
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 11.135837500000207,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 15.571428571428571,
+            "elapsedMs": 12.011314285714045,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 11.25542500000006,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 11.083412499999895,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 8.666666666666666,
+            "elapsedMs": 9.058466666666694,
+            "iterations": 9
+          }
+        ]
+      ],
+      "cpuReductionPercent": 24.193548387096776
+    },
+    {
+      "scenario": "campaigns",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 10.444444444444445,
+        "responseBytes": 7093,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 99718,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 99718,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 7.090909090909091,
+        "responseBytes": 7093,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 99718,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 99718,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 11.75,
+            "elapsedMs": 10.862475000000131,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 9.75,
+            "elapsedMs": 10.707700000000159,
+            "iterations": 8
+          },
+          {
+            "cpuMs": 11.142857142857142,
+            "elapsedMs": 12.113085714285782,
+            "iterations": 7
+          },
+          {
+            "cpuMs": 8.666666666666666,
+            "elapsedMs": 9.678200000000086,
+            "iterations": 9
+          },
+          {
+            "cpuMs": 10.444444444444445,
+            "elapsedMs": 9.659255555555623,
+            "iterations": 9
+          }
+        ],
+        [
+          {
+            "cpuMs": 8.545454545454545,
+            "elapsedMs": 7.553636363636377,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 7.833333333333333,
+            "elapsedMs": 7.217750000000099,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 7.090909090909091,
+            "elapsedMs": 7.473509090909085,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 6.714285714285714,
+            "elapsedMs": 6.064364285714224,
+            "iterations": 14
+          },
+          {
+            "cpuMs": 7.090909090909091,
+            "elapsedMs": 7.767190909090872,
+            "iterations": 11
+          }
+        ]
+      ],
+      "cpuReductionPercent": 32.1083172147002
+    },
+    {
+      "scenario": "roster",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 36.666666666666664,
+        "responseBytes": 8193,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 102214,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 72382,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 8.454545454545455,
+        "responseBytes": 8193,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 102214,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 72382,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 47,
+            "elapsedMs": 45.823599999999715,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 46.218300000000454,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 36.333333333333336,
+            "elapsedMs": 44.27009999999973,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 36.666666666666664,
+            "elapsedMs": 30.831766666666226,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 34.215033333333245,
+            "iterations": 3
+          }
+        ],
+        [
+          {
+            "cpuMs": 10.9,
+            "elapsedMs": 8.739320000000044,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 7.8,
+            "elapsedMs": 8.264320000000044,
+            "iterations": 10
+          },
+          {
+            "cpuMs": 8.545454545454545,
+            "elapsedMs": 7.580418181818128,
+            "iterations": 11
+          },
+          {
+            "cpuMs": 5.166666666666667,
+            "elapsedMs": 7.081833333333331,
+            "iterations": 12
+          },
+          {
+            "cpuMs": 8.454545454545455,
+            "elapsedMs": 7.430372727272697,
+            "iterations": 11
+          }
+        ]
+      ],
+      "cpuReductionPercent": 76.94214876033058
+    },
+    {
+      "scenario": "members",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 41.666666666666664,
+        "responseBytes": 18485,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 27.25,
+        "responseBytes": 18485,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 57.333333333333336,
+            "elapsedMs": 38.38696666666692,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 32.20840000000074,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 33.427366666666785,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 47,
+            "elapsedMs": 40.58929999999964,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 44.82144999999946,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 27.25,
+            "elapsedMs": 26.26025000000027,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 25,
+            "elapsedMs": 19.41450000000041,
+            "iterations": 5
+          },
+          {
+            "cpuMs": 26,
+            "elapsedMs": 27.063066666666902,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 30.55016666666658,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 32.17826666666588,
+            "iterations": 3
+          }
+        ]
+      ],
+      "cpuReductionPercent": 34.599999999999994
+    },
+    {
+      "scenario": "actor-members",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 36.666666666666664,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 26,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 334961,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 26,
+            "elapsedMs": 29.401200000000244,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 33.702766666666626,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 36.666666666666664,
+            "elapsedMs": 34.21990000000005,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 39,
+            "elapsedMs": 40.62105000000156,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 39,
+            "elapsedMs": 41.02694999999949,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 26,
+            "elapsedMs": 29.027200000000448,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 20.666666666666668,
+            "elapsedMs": 27.514833333333325,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 52,
+            "elapsedMs": 34.50963333333251,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 26,
+            "elapsedMs": 34.1852666666673,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 19.5,
+            "elapsedMs": 24.60582499999964,
+            "iterations": 4
+          }
+        ]
+      ],
+      "cpuReductionPercent": 29.09090909090909
+    },
+    {
+      "scenario": "mobilizations",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 78.5,
+        "responseBytes": 8913,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 304277,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 244865,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 39,
+        "responseBytes": 8913,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 304277,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 244865,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 94,
+            "elapsedMs": 88.49634999999944,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78.5,
+            "elapsedMs": 79.06165000000146,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 67.3112000000001,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 89.60315000000082,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 71.90794999999889,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 39,
+            "elapsedMs": 51.387149999998655,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 49.70969999999943,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 52.00895000000128,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 39,
+            "elapsedMs": 42.32944999999927,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 39,
+            "elapsedMs": 48.01035000000047,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 50.318471337579616
+    },
+    {
+      "scenario": "summary",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 27.5,
+        "responseBytes": 69080,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 288806,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 288806,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 31.333333333333332,
+        "responseBytes": 69080,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 288806,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 288806,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 27.5,
+            "elapsedMs": 23.45704999999998,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 30.98286666666657,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 26,
+            "elapsedMs": 30.574899999999616,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 29.921633333333983,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 27.5,
+            "elapsedMs": 25.71112499999981,
+            "iterations": 4
+          }
+        ],
+        [
+          {
+            "cpuMs": 31.5,
+            "elapsedMs": 24.943499999999403,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31,
+            "elapsedMs": 29.35753333333317,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 32.35696666666627,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 31.333333333333332,
+            "elapsedMs": 33.16163333333437,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 19.5,
+            "elapsedMs": 23.565975000000435,
+            "iterations": 4
+          }
+        ]
+      ],
+      "cpuReductionPercent": -13.939393939393941
+    },
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 31.2,
+        "responseBytes": 928,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 421356,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 31.25,
+        "responseBytes": 928,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 421356,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 23.76397499999996,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 45.37220000000002,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78.33333333333333,
+            "elapsedMs": 31.38916666666667,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 23.5,
+            "elapsedMs": 20.18470000000002,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31.2,
+            "elapsedMs": 19.81828000000005,
+            "iterations": 5
+          }
+        ],
+        [
+          {
+            "cpuMs": 41.666666666666664,
+            "elapsedMs": 37.42060000000007,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 52,
+            "elapsedMs": 39.241199999999935,
+            "iterations": 3
+          },
+          {
+            "cpuMs": 27.25,
+            "elapsedMs": 22.12662499999999,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 31.25,
+            "elapsedMs": 21.49087499999996,
+            "iterations": 4
+          },
+          {
+            "cpuMs": 27.5,
+            "elapsedMs": 23.48767500000008,
+            "iterations": 4
+          }
+        ]
+      ],
+      "cpuReductionPercent": -0.1602564102564097
+    },
+    {
+      "scenario": "detail",
+      "rowsPerSource": 1000,
+      "equivalent": true,
+      "equivalence": "all displayed data and requested staff labels; unrelated actor labels intentionally omitted",
+      "baseline": {
+        "medianCpuMs": 218.5,
+        "responseBytes": 103022,
+        "cold": {
+          "googleReadRequests": 25,
+          "googleRanges": 38,
+          "sourceJsonBytes": 902643,
+          "logicalReads": 30,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 15,
+          "googleRanges": 19,
+          "sourceJsonBytes": 836708,
+          "logicalReads": 30,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 78,
+        "responseBytes": 44946,
+        "cold": {
+          "googleReadRequests": 18,
+          "googleRanges": 32,
+          "sourceJsonBytes": 657633,
+          "logicalReads": 21,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 9,
+          "googleRanges": 14,
+          "sourceJsonBytes": 591843,
+          "logicalReads": 21,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 242.5,
+            "elapsedMs": 232.98734999999942,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 226.5,
+            "elapsedMs": 229.13814999999886,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 172,
+            "elapsedMs": 185.30539999999928,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 218.5,
+            "elapsedMs": 225.11384999999973,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 195.5,
+            "elapsedMs": 204.69464999999946,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 78,
+            "elapsedMs": 77.816499999999,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 86,
+            "elapsedMs": 89.11414999999943,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78.5,
+            "elapsedMs": 77.02030000000013,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78,
+            "elapsedMs": 74.97465000000011,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70.5,
+            "elapsedMs": 69.38495000000148,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 64.30205949656751
+    },
+    {
+      "scenario": "list",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 422,
+        "responseBytes": 5386749,
+        "cold": {
+          "googleReadRequests": 14,
+          "googleRanges": 25,
+          "sourceJsonBytes": 3831414,
+          "logicalReads": 14,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 11,
+          "googleRanges": 22,
+          "sourceJsonBytes": 3831131,
+          "logicalReads": 14,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 453,
+        "responseBytes": 5386749,
+        "cold": {
+          "googleReadRequests": 11,
+          "googleRanges": 25,
+          "sourceJsonBytes": 3831414,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 8,
+          "googleRanges": 22,
+          "sourceJsonBytes": 3831131,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 453,
+            "elapsedMs": 427.31294999999955,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 461,
+            "elapsedMs": 445.74935000000187,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 422,
+            "elapsedMs": 443.0470000000023,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 383,
+            "elapsedMs": 359.91975000000093,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 375,
+            "elapsedMs": 362.91985000000204,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 461,
+            "elapsedMs": 436.5381500000003,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 453,
+            "elapsedMs": 422.5741500000004,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 406.5,
+            "elapsedMs": 408.5874999999978,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 460.5,
+            "elapsedMs": 424.28169999999955,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 421.5,
+            "elapsedMs": 401.77520000000004,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": -7.345971563981046
+    },
+    {
+      "scenario": "team",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 101.5,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 842462,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 842282,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 85.5,
+        "responseBytes": 452,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 842462,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 842282,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 141,
+            "elapsedMs": 138.91325000000143,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 101.5,
+            "elapsedMs": 96.04030000000057,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 106.78619999999864,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 133,
+            "elapsedMs": 131.3784999999989,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 101.5,
+            "elapsedMs": 105.33460000000196,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 85.5,
+            "elapsedMs": 86.40029999999751,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70.5,
+            "elapsedMs": 78.57139999999708,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 117,
+            "elapsedMs": 110.83070000000225,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 126.0888500000001,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 63.247849999999744,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 15.763546798029559
+    },
+    {
+      "scenario": "missing-team",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 133,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 842462,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 842282,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 86,
+        "responseBytes": 9,
+        "cold": {
+          "googleReadRequests": 6,
+          "googleRanges": 8,
+          "sourceJsonBytes": 842462,
+          "logicalReads": 6,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 6,
+          "sourceJsonBytes": 842282,
+          "logicalReads": 6,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 109,
+            "elapsedMs": 110.39084999999977,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 133,
+            "elapsedMs": 133.2644999999975,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 102.02984999999899,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 156,
+            "elapsedMs": 149.2412000000004,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 156,
+            "elapsedMs": 133.49435000000085,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 86,
+            "elapsedMs": 80.7564999999995,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 86,
+            "elapsedMs": 85.94354999999996,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 69.37204999999813,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 320.5,
+            "elapsedMs": 134.05679999999847,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 81.3933999999972,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 35.338345864661655
+    },
+    {
+      "scenario": "campaigns",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 117.5,
+        "responseBytes": 71443,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 1015468,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 1015468,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 93.5,
+        "responseBytes": 71443,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 1015468,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 1,
+          "sourceJsonBytes": 1015468,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 117,
+            "elapsedMs": 124.35419999999795,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 117.5,
+            "elapsedMs": 126.02909999999974,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 132.5,
+            "elapsedMs": 127.00125000000116,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 117,
+            "elapsedMs": 119.88690000000133,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 133,
+            "elapsedMs": 155.21694999999818,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 117.5,
+            "elapsedMs": 86.76464999999735,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 70,
+            "elapsedMs": 83.93099999999686,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 78,
+            "elapsedMs": 89.62975000000006,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 94,
+            "elapsedMs": 90.92005000000063,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 93.5,
+            "elapsedMs": 91.57504999999946,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 20.425531914893615
+    },
+    {
+      "scenario": "roster",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 328,
+        "responseBytes": 82669,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 1036928,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 721346,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 55,
+        "responseBytes": 82669,
+        "cold": {
+          "googleReadRequests": 5,
+          "googleRanges": 6,
+          "sourceJsonBytes": 1036928,
+          "logicalReads": 5,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 2,
+          "googleRanges": 3,
+          "sourceJsonBytes": 721346,
+          "logicalReads": 5,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 296.5,
+            "elapsedMs": 307.55425000000105,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 312.5,
+            "elapsedMs": 309.7024500000007,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 336,
+            "elapsedMs": 337.44124999999985,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 351.5,
+            "elapsedMs": 357.00244999999995,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 328,
+            "elapsedMs": 322.1880999999994,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 70.5,
+            "elapsedMs": 65.09174999999959,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 54.5,
+            "elapsedMs": 58.735350000002654,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 58.32525000000169,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 62.5,
+            "elapsedMs": 62.32579999999871,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 55,
+            "elapsedMs": 50.53950000000259,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 83.23170731707317
+    },
+    {
+      "scenario": "members",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 305,
+        "responseBytes": 185007,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 250,
+        "responseBytes": 185007,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 328,
+            "elapsedMs": 337.43095000000176,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 304.5,
+            "elapsedMs": 303.48255000000063,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 305,
+            "elapsedMs": 316.2641000000003,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 305,
+            "elapsedMs": 326.1514500000012,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 312,
+            "elapsedMs": 312.97869999999966,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 265.5,
+            "elapsedMs": 253.3169999999991,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 258,
+            "elapsedMs": 256.12874999999985,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 242,
+            "elapsedMs": 243.66195000000153,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 255.95930000000226,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 226.5,
+            "elapsedMs": 233.60449999999764,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 18.032786885245898
+    },
+    {
+      "scenario": "actor-members",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 328,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 250,
+        "responseBytes": 625,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 3460050,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 312.5,
+            "elapsedMs": 319.50684999999794,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 336,
+            "elapsedMs": 339.90005000000383,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 328,
+            "elapsedMs": 308.6203499999974,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 328,
+            "elapsedMs": 334.7693999999974,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 304.5,
+            "elapsedMs": 302.9866499999989,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 266,
+            "elapsedMs": 259.3578000000016,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 261.70010000000184,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 245.54129999999714,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 281.5,
+            "elapsedMs": 273.6703000000052,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 226.5,
+            "elapsedMs": 228.72984999999608,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 23.78048780487805
+    },
+    {
+      "scenario": "mobilizations",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 703.5,
+        "responseBytes": 90696,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 3130491,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 2499579,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 422,
+        "responseBytes": 90696,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 9,
+          "sourceJsonBytes": 3130491,
+          "logicalReads": 8,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 5,
+          "sourceJsonBytes": 2499579,
+          "logicalReads": 8,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 711,
+            "elapsedMs": 724.8678,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 680,
+            "elapsedMs": 697.2626499999969,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 679.5,
+            "elapsedMs": 701.7416999999987,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 710.5,
+            "elapsedMs": 746.8207000000039,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 703.5,
+            "elapsedMs": 711.5789999999979,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 429.5,
+            "elapsedMs": 429.2688000000053,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 421.5,
+            "elapsedMs": 430.0031999999992,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 422,
+            "elapsedMs": 427.0449000000008,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 398.5,
+            "elapsedMs": 410.16705000000366,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 430,
+            "elapsedMs": 444.0578000000023,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 40.014214641080315
+    },
+    {
+      "scenario": "summary",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 250,
+        "responseBytes": 699195,
+        "cold": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 2982645,
+          "logicalReads": 4,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 4,
+          "googleRanges": 4,
+          "sourceJsonBytes": 2982645,
+          "logicalReads": 4,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 266,
+        "responseBytes": 699195,
+        "cold": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 2982645,
+          "logicalReads": 1,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 1,
+          "googleRanges": 4,
+          "sourceJsonBytes": 2982645,
+          "logicalReads": 1,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 250,
+            "elapsedMs": 256.3217000000004,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 251.72690000000148,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 226.5,
+            "elapsedMs": 219.07539999999426,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 328.5,
+            "elapsedMs": 311.9435999999987,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 257.5,
+            "elapsedMs": 279.08634999999776,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 266,
+            "elapsedMs": 267.5413499999995,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 281,
+            "elapsedMs": 278.80399999999645,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 259.54929999999877,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 258,
+            "elapsedMs": 258.72005000000354,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 273.5,
+            "elapsedMs": 272.9207999999999,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": -6.400000000000006
+    },
+    {
+      "scenario": "dashboard",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "complete JSON output",
+      "baseline": {
+        "medianCpuMs": 296.5,
+        "responseBytes": 972,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 4303945,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 289.5,
+        "responseBytes": 972,
+        "cold": {
+          "googleReadRequests": 8,
+          "googleRanges": 21,
+          "sourceJsonBytes": 4303945,
+          "logicalReads": 11,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 0,
+          "googleRanges": 0,
+          "sourceJsonBytes": 0,
+          "logicalReads": 11,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 296.5,
+            "elapsedMs": 274.66984999999977,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 289,
+            "elapsedMs": 298.59200000000055,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 304.5,
+            "elapsedMs": 308.68274999999994,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 320.5,
+            "elapsedMs": 287.87194999999974,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 218.5,
+            "elapsedMs": 223.05069999999978,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 360,
+            "elapsedMs": 330.13004999999976,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 327.5,
+            "elapsedMs": 313.3445499999998,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 289.5,
+            "elapsedMs": 340.1827000000003,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 273.5,
+            "elapsedMs": 243.06484999999975,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 250,
+            "elapsedMs": 248.09105,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 2.360876897133224
+    },
+    {
+      "scenario": "detail",
+      "rowsPerSource": 10000,
+      "equivalent": true,
+      "equivalence": "all displayed data and requested staff labels; unrelated actor labels intentionally omitted",
+      "baseline": {
+        "medianCpuMs": 1773.5,
+        "responseBytes": 973367,
+        "cold": {
+          "googleReadRequests": 25,
+          "googleRanges": 38,
+          "sourceJsonBytes": 9176160,
+          "logicalReads": 30,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 15,
+          "googleRanges": 19,
+          "sourceJsonBytes": 8538725,
+          "logicalReads": 30,
+          "writes": 0
+        }
+      },
+      "candidate": {
+        "medianCpuMs": 734.5,
+        "responseBytes": 353691,
+        "cold": {
+          "googleReadRequests": 18,
+          "googleRanges": 32,
+          "sourceJsonBytes": 6676436,
+          "logicalReads": 21,
+          "writes": 0
+        },
+        "warm": {
+          "googleReadRequests": 9,
+          "googleRanges": 14,
+          "sourceJsonBytes": 6039146,
+          "logicalReads": 21,
+          "writes": 0
+        }
+      },
+      "samples": [
+        [
+          {
+            "cpuMs": 1968.5,
+            "elapsedMs": 1983.6960499999986,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 1773.5,
+            "elapsedMs": 1835.067750000002,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 1758,
+            "elapsedMs": 1753.9785499999998,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 1953,
+            "elapsedMs": 1827.1135000000068,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 1727,
+            "elapsedMs": 1787.6111999999994,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 828,
+            "elapsedMs": 857.0063000000009,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 734.5,
+            "elapsedMs": 728.1052500000005,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 710.5,
+            "elapsedMs": 695.0237500000003,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 680,
+            "elapsedMs": 690.143250000001,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 781,
+            "elapsedMs": 755.5005000000092,
+            "iterations": 2
+          }
+        ]
+      ],
+      "cpuReductionPercent": 58.58471948125177
+    }
+  ],
+  "concurrency": [
+    {
+      "scenario": "list",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 93,
+        "elapsedMs": 88.68190000002505,
+        "googleReadRequests": 14,
+        "googleRanges": 25,
+        "sourceJsonBytes": 380075,
+        "logicalReads": 14,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 63,
+        "elapsedMs": 77.40049999998882,
+        "googleReadRequests": 11,
+        "googleRanges": 25,
+        "sourceJsonBytes": 380075,
+        "logicalReads": 11,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "detail",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 204,
+        "elapsedMs": 213.13390000001527,
+        "googleReadRequests": 25,
+        "googleRanges": 38,
+        "sourceJsonBytes": 902643,
+        "logicalReads": 30,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 109,
+        "elapsedMs": 121.76959999999963,
+        "googleReadRequests": 18,
+        "googleRanges": 32,
+        "sourceJsonBytes": 657633,
+        "logicalReads": 21,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "members",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 62,
+        "elapsedMs": 42.915600000007544,
+        "googleReadRequests": 4,
+        "googleRanges": 4,
+        "sourceJsonBytes": 334961,
+        "logicalReads": 4,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 47,
+        "elapsedMs": 30.981200000009267,
+        "googleReadRequests": 1,
+        "googleRanges": 4,
+        "sourceJsonBytes": 334961,
+        "logicalReads": 1,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "dashboard",
+      "concurrent": 1,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 109,
+        "elapsedMs": 92.38659999999982,
+        "googleReadRequests": 8,
+        "googleRanges": 21,
+        "sourceJsonBytes": 421356,
+        "logicalReads": 11,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 219,
+        "elapsedMs": 126.44750000000022,
+        "googleReadRequests": 8,
+        "googleRanges": 21,
+        "sourceJsonBytes": 421356,
+        "logicalReads": 11,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "list",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 501,
+        "elapsedMs": 482.4395000000077,
+        "googleReadRequests": 105,
+        "googleRanges": 193,
+        "sourceJsonBytes": 3039879,
+        "logicalReads": 112,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 359,
+        "elapsedMs": 435.0375000000058,
+        "googleReadRequests": 81,
+        "googleRanges": 193,
+        "sourceJsonBytes": 3039879,
+        "logicalReads": 88,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "detail",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 1610,
+        "elapsedMs": 1608.0322999999917,
+        "googleReadRequests": 144,
+        "googleRanges": 185,
+        "sourceJsonBytes": 6760859,
+        "logicalReads": 240,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 766,
+        "elapsedMs": 746.7592000000004,
+        "googleReadRequests": 95,
+        "googleRanges": 144,
+        "sourceJsonBytes": 4801794,
+        "logicalReads": 168,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "members",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 282,
+        "elapsedMs": 275.7494000000006,
+        "googleReadRequests": 32,
+        "googleRanges": 32,
+        "sourceJsonBytes": 2679688,
+        "logicalReads": 32,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 312,
+        "elapsedMs": 302.87880000000587,
+        "googleReadRequests": 8,
+        "googleRanges": 32,
+        "sourceJsonBytes": 2679688,
+        "logicalReads": 8,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "dashboard",
+      "concurrent": 8,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 375,
+        "elapsedMs": 350.46650000000045,
+        "googleReadRequests": 22,
+        "googleRanges": 35,
+        "sourceJsonBytes": 422616,
+        "logicalReads": 88,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 516,
+        "elapsedMs": 465.0212999999985,
+        "googleReadRequests": 22,
+        "googleRanges": 35,
+        "sourceJsonBytes": 422616,
+        "logicalReads": 88,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "list",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 890,
+        "elapsedMs": 895.7972000000009,
+        "googleReadRequests": 209,
+        "googleRanges": 385,
+        "sourceJsonBytes": 6079655,
+        "logicalReads": 224,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 750,
+        "elapsedMs": 836.0800000000163,
+        "googleReadRequests": 161,
+        "googleRanges": 385,
+        "sourceJsonBytes": 6079655,
+        "logicalReads": 176,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "detail",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 3375,
+        "elapsedMs": 3245.69279999999,
+        "googleReadRequests": 280,
+        "googleRanges": 353,
+        "sourceJsonBytes": 13455963,
+        "logicalReads": 480,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 1547,
+        "elapsedMs": 1381.7633000000205,
+        "googleReadRequests": 183,
+        "googleRanges": 272,
+        "sourceJsonBytes": 9537978,
+        "logicalReads": 336,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "members",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 530,
+        "elapsedMs": 553.6316999999981,
+        "googleReadRequests": 64,
+        "googleRanges": 64,
+        "sourceJsonBytes": 5359376,
+        "logicalReads": 64,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 406,
+        "elapsedMs": 415.79060000000754,
+        "googleReadRequests": 16,
+        "googleRanges": 64,
+        "sourceJsonBytes": 5359376,
+        "logicalReads": 16,
+        "writes": 0
+      }
+    },
+    {
+      "scenario": "dashboard",
+      "concurrent": 16,
+      "rowsPerSource": 1000,
+      "baseline": {
+        "cpuMs": 671,
+        "elapsedMs": 489.6821,
+        "googleReadRequests": 38,
+        "googleRanges": 51,
+        "sourceJsonBytes": 424056,
+        "logicalReads": 176,
+        "writes": 0
+      },
+      "candidate": {
+        "cpuMs": 611,
+        "elapsedMs": 518.4004000000004,
+        "googleReadRequests": 38,
+        "googleRanges": 51,
+        "sourceJsonBytes": 424056,
+        "logicalReads": 176,
+        "writes": 0
+      }
+    }
+  ],
+  "campaignCounts": [
+    {
+      "assignmentsPerFamily": 100,
+      "campaigns": 10,
+      "equivalent": true,
+      "baselineAlgorithm": "previous useMemo body from national-team-campaigns.tsx; excludes React rendering",
+      "baselineCpuMs": 0.024208086531032708,
+      "candidateCpuMs": 0.009341569986439657,
+      "samples": [
+        [
+          {
+            "cpuMs": 0.04074555700043346,
+            "iterations": 2307
+          },
+          {
+            "cpuMs": 0.024208086531032708,
+            "iterations": 3883
+          },
+          {
+            "cpuMs": 0.022589052997393572,
+            "iterations": 3453
+          },
+          {
+            "cpuMs": 0.0220014194464159,
+            "iterations": 2818
+          },
+          {
+            "cpuMs": 0.030859375,
+            "iterations": 2560
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.013100436681222707,
+            "iterations": 7099
+          },
+          {
+            "cpuMs": 0.013039117352056168,
+            "iterations": 5982
+          },
+          {
+            "cpuMs": 0.008837525492861998,
+            "iterations": 8826
+          },
+          {
+            "cpuMs": 0.008508346795907378,
+            "iterations": 9285
+          },
+          {
+            "cpuMs": 0.009341569986439657,
+            "iterations": 6637
+          }
+        ]
+      ]
+    },
+    {
+      "assignmentsPerFamily": 1000,
+      "campaigns": 100,
+      "equivalent": true,
+      "baselineAlgorithm": "previous useMemo body from national-team-campaigns.tsx; excludes React rendering",
+      "baselineCpuMs": 2.5161290322580645,
+      "candidateCpuMs": 0.15057915057915058,
+      "samples": [
+        [
+          {
+            "cpuMs": 3.12,
+            "iterations": 25
+          },
+          {
+            "cpuMs": 1.9090909090909092,
+            "iterations": 33
+          },
+          {
+            "cpuMs": 2.5161290322580645,
+            "iterations": 31
+          },
+          {
+            "cpuMs": 2.5161290322580645,
+            "iterations": 31
+          },
+          {
+            "cpuMs": 2.7857142857142856,
+            "iterations": 28
+          }
+        ],
+        [
+          {
+            "cpuMs": 0.1813953488372093,
+            "iterations": 430
+          },
+          {
+            "cpuMs": 0.15057915057915058,
+            "iterations": 518
+          },
+          {
+            "cpuMs": 0.113345521023766,
+            "iterations": 547
+          },
+          {
+            "cpuMs": 0.1525974025974026,
+            "iterations": 616
+          },
+          {
+            "cpuMs": 0.10526315789473684,
+            "iterations": 741
+          }
+        ]
+      ]
+    },
+    {
+      "assignmentsPerFamily": 10000,
+      "campaigns": 1000,
+      "equivalent": true,
+      "baselineAlgorithm": "previous useMemo body from national-team-campaigns.tsx; excludes React rendering",
+      "baselineCpuMs": 218.5,
+      "candidateCpuMs": 1.6595744680851063,
+      "samples": [
+        [
+          {
+            "cpuMs": 219,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 211,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 226.5,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 218.5,
+            "iterations": 2
+          },
+          {
+            "cpuMs": 211,
+            "iterations": 2
+          }
+        ],
+        [
+          {
+            "cpuMs": 1.9787234042553192,
+            "iterations": 47
+          },
+          {
+            "cpuMs": 1.6595744680851063,
+            "iterations": 47
+          },
+          {
+            "cpuMs": 1.3389830508474576,
+            "iterations": 59
+          },
+          {
+            "cpuMs": 1.5,
+            "iterations": 52
+          },
+          {
+            "cpuMs": 1.8431372549019607,
+            "iterations": 51
+          }
+        ]
+      ]
+    }
+  ]
+}

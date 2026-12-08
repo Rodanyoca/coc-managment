@@ -1,0 +1,151 @@
+{
+  "createdAt": "2026-12-07T21:15:43.958Z",
+  "source": "static inventory; not network traffic",
+  "routes": [
+    {
+      "path": "/api/equipes-nationales/acteurs",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/acteurs/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/campagnes",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/documents",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/engagements",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/membres",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH",
+        "PUT"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/selections",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT"
+      ]
+    },
+    {
+      "path": "/api/equipes-nationales/[id]/selections-equipe",
+      "methods": [
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "file": "app/dashboard/equipes-nationales/teams-client.tsx",
+      "apiCalls": [
+        "\"/api/equipes-nationales\", {"
+      ],
+      "refreshSites": 1,
+      "automaticPolling": false
+    },
+    {
+      "file": "app/dashboard/equipes-nationales/[id]/team-detail-client.tsx",
+      "apiCalls": [
+        "\"/api/equipes-nationales\", {"
+      ],
+      "refreshSites": 3,
+      "automaticPolling": false
+    },
+    {
+      "file": "components/dashboard/national-team-form.tsx",
+      "apiCalls": [],
+      "refreshSites": 0,
+      "automaticPolling": false
+    },
+    {
+      "file": "components/dashboard/national-team-campaigns.tsx",
+      "apiCalls": [
+        "`/api/equipes-nationales/${encodeURIComponent(teamId)}/campagnes`, {"
+      ],
+      "refreshSites": 1,
+      "automaticPolling": false
+    },
+    {
+      "file": "components/dashboard/team-selections.tsx",
+      "apiCalls": [
+        "`/api/equipes-nationales/acteurs?${params.toString()}`, { cache: \"no-store\" })",
+        "`/api/equipes-nationales/${encodeURIComponent(teamId)}/selections-equipe`, {"
+      ],
+      "refreshSites": 1,
+      "automaticPolling": false
+    },
+    {
+      "file": "components/dashboard/campaign-selections.tsx",
+      "apiCalls": [
+        "`/api/equipes-nationales/${encodeURIComponent(teamId)}/selections`, {"
+      ],
+      "refreshSites": 1,
+      "automaticPolling": false
+    }
+  ],
+  "counts": {
+    "routeFiles": 10,
+    "methods": 22
+  },
+  "deferredSections": [
+    "GET /api/equipes-nationales/[id]/engagements",
+    "GET /api/equipes-nationales/[id]/documents"
+  ],
+  "sharedBoundaries": [
+    "Google Sheets raw cache and invalidation",
+    "Authorization AUT-SPT / AUT-ADM",
+    "Sport mutation audit / duplicate check",
+    "Competitions engagements API",
+    "Actors options and labels",
+    "Private documents / Google Drive"
+  ],
+  "exclusionsFromCpuTiming": [
+    "Next.js rendering and hydration",
+    "browser DOM",
+    "authorization and audit I/O",
+    "Google SDK HTTP parsing and actual latency",
+    "Drive calls and uploads"
+  ],
+  "freshness": "fresh=true preserved; no persistent derived cache added"
+}
