@@ -47,6 +47,7 @@ export type AthleteListItem = {
   id: string
   idNational: string
   idFederal: string
+  idInternational: string
   nomComplet: string
   sexe: string
   dateNaissance: string
@@ -146,6 +147,7 @@ export function AthletesClient({
           [
             athlete.idNational,
             athlete.idFederal,
+            athlete.idInternational,
             athlete.nomComplet,
             athlete.sexe,
             athlete.dateNaissance,
@@ -279,6 +281,7 @@ export function AthletesClient({
                   <TableRow className="bg-muted/70 hover:bg-muted/70">
                     <TableHead>ID national</TableHead>
                     <TableHead>ID fédéral</TableHead>
+                    <TableHead>ID international</TableHead>
                     <TableHead>Avatar</TableHead>
                     <TableHead>Nom</TableHead>
                     <TableHead className="text-center">Sexe / âge</TableHead>
@@ -292,6 +295,7 @@ export function AthletesClient({
                     <TableRow key={athlete.id} className="hover:bg-muted/30">
                       <TableCell>{athlete.idNational || "—"}</TableCell>
                       <TableCell>{athlete.idFederal || "—"}</TableCell>
+                      <TableCell>{athlete.idInternational || "—"}</TableCell>
                       <TableCell>
                         <Avatar className="h-10 w-10">
                           <AvatarImage src={athlete.avatar || undefined} alt={athlete.nomComplet} />
@@ -317,7 +321,7 @@ export function AthletesClient({
                   ))}
                   {filteredAthletes.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={8} className="h-32 text-center text-muted-foreground">
+                      <TableCell colSpan={9} className="h-32 text-center text-muted-foreground">
                         Aucun athlète trouvé.
                       </TableCell>
                     </TableRow>

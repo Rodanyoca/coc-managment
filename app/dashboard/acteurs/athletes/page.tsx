@@ -26,6 +26,7 @@ export default async function AthletesPage() {
       id: row.id_athlete_coc || row.id_national,
       idNational: row.id_national || "",
       idFederal: row.id_athlete_federation || "",
+      idInternational: row.id_international || row.id_federation_internationale || "",
       nomComplet: row.nom_complet || "",
       sexe: row.nom_sexe || row.id_sexe || "",
       dateNaissance: row.date_de_naissance || "",
