@@ -286,7 +286,7 @@ export function ActorRecordLayout({
                 </div>
               </div>
               {summaryItems.length > 0 && (
-                <dl className="grid gap-x-4 gap-y-2 border-t border-border/50 pt-3 sm:grid-cols-3 lg:min-w-[46%] lg:border-t-0 lg:border-l lg:pl-5 lg:pt-0">
+                <dl className={`grid gap-x-4 gap-y-2 border-t border-border/50 pt-3 ${summaryItems.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4 lg:min-w-[56%]" : "sm:grid-cols-3 lg:min-w-[46%]"} lg:border-t-0 lg:border-l lg:pl-5 lg:pt-0`}>
                   {summaryItems.map((item) => (
                     <div key={item.label} className="min-w-0">
                       <dt className="text-xs text-muted-foreground">{item.label}</dt>

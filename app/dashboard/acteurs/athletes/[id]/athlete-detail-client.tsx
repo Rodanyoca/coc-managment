@@ -219,6 +219,7 @@ export function AthleteDetailClient({
           { label: "Fédération", value: federationLabel },
           { label: "ID national", value: athlete.idNational, mono: true },
           { label: "ID fédéral", value: athlete.idFederal, mono: true },
+          { label: "ID international", value: athlete.idInternational, mono: true },
         ]}
         onEdit={() => setOpen(true)}
         generalContent={
